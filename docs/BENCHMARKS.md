@@ -1,6 +1,6 @@
 # Benchmarks
 
-> First draft (Phase 3). One machine and one run, so treat single numbers as ±10–20%. The raw data is [`python/benchmarks/results/bench-20261206-072057.json`](../python/benchmarks/results/bench-20261206-072057.json).
+> First draft (Phase 3). One machine, one run. Within-run spread (median sample ÷ fastest sample) was 1.5% at the median row, 11% at the 90th percentile and 1.88× at the worst row; run-to-run variation was not measured. The raw data is [`python/benchmarks/results/bench-20261206-072057.json`](../python/benchmarks/results/bench-20261206-072057.json).
 
 ## Summary
 
@@ -11,11 +11,11 @@
   |---|---:|---:|
   | Pure-Python loops (same radix-2 algorithm) | 48 | |
   | fftlab, NumPy-vectorized stages | 1,038 (1,326 Stockham) | ~22–28× |
-  | `numpy.fft` (pocketfft, C) | 4,729 | ~4× |
-  | `scipy.fft` (pocketfft, C++) | 5,542 | ~1.2× |
+  | `numpy.fft` (pocketfft) | 4,729 | ~4× |
+  | `scipy.fft` (pocketfft) | 5,542 | ~1.2× |
   | FFTW 3 via pyFFTW | 23,520 | ~4× |
 
-- **Planning cost is the reverse story.** An fftlab plan costs about as much as one transform (11 ms at 2¹⁶). FFTW's `FFTW_MEASURE` planning costs 2 s at 2¹⁶ and 6 s at 2²⁰ (22 s for the real-input plan), which buys 4–10× faster execution.
+- **Planning cost is the reverse story.** An fftlab plan costs about as much as one transform (11 ms at 2¹⁶). FFTW's `FFTW_MEASURE` planning costs 2 s at 2¹⁶ and 6 s at 2²⁰ (22 s for the real-input plan). FFTW then executes 1.9–36× faster than `numpy.fft`.
 
 ![Time vs N](img/bench_time.png)
 ![MFLOPS vs N](img/bench_mflops.png)
@@ -31,7 +31,7 @@
 | SciPy | 1.18.1 |
 | pyFFTW | 0.15.1, 1 thread, `FFTW_MEASURE` |
 
-The run took 344 s. The laptop's power management and turbo behaviour were not pinned; that is the main noise source.
+The run took 344 s. CPU frequency and power settings were not pinned.
 
 ## Methodology
 
@@ -85,7 +85,7 @@ Cold plan time, µs:
 
 ## What the numbers say
 
-**Small N is dominated by interpreter overhead.** fftlab doesn't get faster than ~50–60 µs, whatever N is. Each stage costs a dozen NumPy calls, at a few µs of dispatch each. At N=16 the *pure-Python loop* version (8.4 µs) beats fftlab (63 µs), and they break even around N=64. numpy and scipy show the same effect with a lower floor of ~7 µs per call, which is the cost of crossing from Python into C.
+**Small N is dominated by interpreter overhead.** fftlab doesn't get faster than ~50–60 µs, whatever N is. Counted from the code, a stage is about 4 (radix-2) to 14 (radix-4 Stockham) NumPy array operations, and one tiny NumPy operation (`a * b` on 8 elements) costs 0.77 µs here. At N=16 the *pure-Python loop* version (8.4 µs) beats fftlab (63 µs), and they break even around N=64. numpy and scipy show the same effect with a lower floor of ~7 µs per call: their fixed per-call overhead.
 
 **Mid-to-large N is memory traffic.** Once arrays are large, every NumPy operation is a full pass over memory, and fftlab makes several passes per stage:
 - twiddle multiply into a temporary
@@ -102,7 +102,7 @@ That puts it at 730–910 MFLOPS from 2¹² to 2¹⁶, dropping to 500–580 MFL
 |---|---|
 | radix-2 faster (0.91–0.99) | 64–512, 2¹⁵–2¹⁸ |
 | Stockham faster (1.05–1.37) | 16, 32, 1,024–8,192, 2²⁰ |
-| outlier | 16,384 at 1.71, likely noise |
+| outlier | 16,384 at 1.71 in this run; re-timed twice afterwards (median of 30), the ratio was 1.02 and 1.03 |
 
 That isn't a strong enough signal to justify a special case. Stockham's radix-4 stages do half the passes of radix-2, but radix-2 is in-place and writes contiguously.
 
@@ -112,15 +112,15 @@ That isn't a strong enough signal to justify a special case. Stockham's radix-4 
 
 On this machine FFTW is 1.9–36× faster than `numpy.fft` (most at small N) and 7–290× faster than fftlab:
 
-1. **Generated codelets.** FFTW's `genfft` compiler emits straight-line C for small transforms (sizes 2–64 and the twiddle versions). It simplifies the arithmetic symbolically and schedules registers. There are no loops or index arithmetic inside a butterfly. fftlab instead pays a NumPy dispatch for each of a butterfly's dozen or so vector operations.
-2. **SIMD.** The codelets are vectorized with AVX2 (and AVX-512 where available), processing 2–4 complex numbers per instruction. NumPy vectorizes each elementwise operation, but every operation still makes a separate pass over memory.
-3. **Fewer passes over memory.** A codelet applies twiddles and a whole high-radix butterfly in one pass, with the data in registers. fftlab makes ~5–8 full-array passes per stage, plus temporaries. At large N that is the entire gap: FFTW is compute-bound where fftlab is bandwidth-bound.
+1. **Generated codelets.** FFTW's `genfft` compiler emits straight-line C for small transforms (sizes 2–64 and the twiddle versions). It simplifies the arithmetic symbolically and schedules registers. There are no loops or index arithmetic inside a butterfly. fftlab instead pays a NumPy dispatch for each array operation in a stage.
+2. **SIMD.** FFTW can generate SIMD codelets (SSE2/AVX/AVX2/AVX-512, depending on how it was built), processing several complex numbers per instruction. I haven't checked which of these the pyFFTW 0.15.1 wheel enables. NumPy vectorizes each elementwise operation, but every operation still makes a separate pass over memory.
+3. **Fewer passes over memory.** A codelet applies twiddles and a whole high-radix butterfly in one pass, with the data in registers. fftlab makes one full-array pass per array operation (about 4–14 per stage, counted from the code), each with a fresh temporary. At large N this is the most likely cause of the flat ~500–900 MFLOPS. It's an explanation, not a profiled result.
 4. **Planning measures the machine.** `FFTW_MEASURE` tries many decompositions (radix choices, buffered vs in-place, recursive vs iterative) and keeps the fastest. That is the 2–22 s of planning above. fftlab's planner is a fixed rule: 4s, then 2, 3, 5.
 5. **Cache-oblivious recursion.** FFTW's recursive decomposition keeps sub-transforms in L1/L2. fftlab's breadth-first stages sweep the whole array at every stage.
 6. **Better algorithms for awkward sizes.** FFTW uses Rader's algorithm for primes and generic codelets with good constants. fftlab's Bluestein runs 2–3 FFTs of length ≥ 2N.
 7. **No allocation and no interpreter.** The timed FFTW call reuses its aligned buffers. Every fftlab call allocates its output and its temporaries.
 
-numpy and scipy (pocketfft) sit in between. They are compiled C/C++ with good radix kernels but limited SIMD, and they have no runtime planning.
+numpy and scipy (both on pocketfft in C++) sit in between: compiled radix kernels, no per-call allocation of temporaries, and no runtime planning.
 
 ## Where fftlab stands
 
