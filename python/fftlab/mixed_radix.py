@@ -41,6 +41,7 @@ import math
 
 import numpy as np
 
+from fftlab.bluestein import BluesteinPlan
 from fftlab.planner import DEFAULT_BLUESTEIN_THRESHOLD, factorize
 from fftlab.planner import plan as plan_spec
 from fftlab.radix2 import _as_complex_vector
@@ -156,8 +157,10 @@ class MixedRadixPlan:
 
 
 def make_plan(n: int, bluestein_threshold: float = DEFAULT_BLUESTEIN_THRESHOLD):
-    """Build the plan the planner chooses for length n."""
+    """Build the plan the planner chooses for length n: mixed-radix or Bluestein."""
     spec = plan_spec(n, bluestein_threshold)
+    if spec.use_bluestein:
+        return BluesteinPlan(n)
     return MixedRadixPlan(n, spec.radices)
 
 
