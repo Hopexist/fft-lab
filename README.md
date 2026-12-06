@@ -4,13 +4,15 @@ Fast Fourier Transforms built from first principles: a tested Python library (`f
 
 ## 🚧 In progress
 
-- [x] Phase 1: Naive DFT + radix-2 FFT in Python, tested against `numpy.fft`
-- [x] Phase 2: Mixed-radix, Bluestein, and real FFT (any N)
-- [ ] Phase 3: TBD (see `FFT_PROJECT_PROMPT.md`)
-- [ ] Phase 4: TBD
-- [ ] Phase 5: TBD
-- [ ] Phase 6: TBD
-- [ ] Phase 7: TBD
+- [x] Phase 1: Python core: naive DFT + radix-2
+- [x] Phase 2: Python mixed-radix + Bluestein + rFFT
+- [ ] Phase 3: Python STFT + benchmarks
+- [ ] Phase 4: TypeScript FFT core (web)
+- [ ] Phase 5: Spectrogram visualizer (web)
+- [ ] Phase 6: In-browser benchmark page + algorithm explainer
+- [ ] Phase 7: CI/CD, GitHub Pages, polish
+
+The full spec is in [FFT_PROJECT_PROMPT.md](FFT_PROJECT_PROMPT.md).
 
 ## Layout
 
