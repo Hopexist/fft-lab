@@ -14,6 +14,7 @@ so it costs N^2 complex multiply-adds.
 """
 
 import numpy as np
+from numpy.typing import ArrayLike
 
 
 def _dft_matrix(n: int, sign: int) -> np.ndarray:
@@ -22,7 +23,7 @@ def _dft_matrix(n: int, sign: int) -> np.ndarray:
     return np.exp(sign * 2j * np.pi * (np.outer(k, k) % n) / n)
 
 
-def dft(x) -> np.ndarray:
+def dft(x: ArrayLike) -> np.ndarray:
     """Forward DFT by direct summation. Accepts any length N >= 1."""
     x = np.asarray(x, dtype=np.complex128)
     if x.ndim != 1 or x.size == 0:
@@ -30,7 +31,7 @@ def dft(x) -> np.ndarray:
     return _dft_matrix(x.size, -1) @ x
 
 
-def idft(X) -> np.ndarray:
+def idft(X: ArrayLike) -> np.ndarray:
     """Inverse DFT by direct summation, scaled by 1/N."""
     X = np.asarray(X, dtype=np.complex128)
     if X.ndim != 1 or X.size == 0:

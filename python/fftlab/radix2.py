@@ -33,6 +33,7 @@ inverse uses the conjugate twiddles and scales by 1/N.
 """
 
 import numpy as np
+from numpy.typing import ArrayLike
 
 
 def _check_power_of_two(n: int) -> None:
@@ -40,7 +41,7 @@ def _check_power_of_two(n: int) -> None:
         raise ValueError(f"radix-2 FFT needs a length that is a power of 2, got {n}")
 
 
-def _as_complex_vector(x) -> np.ndarray:
+def _as_complex_vector(x: ArrayLike) -> np.ndarray:
     # Always copy: the in-place algorithm must never write into the caller's array.
     a = np.array(x, dtype=np.complex128)
     if a.ndim != 1:
@@ -52,7 +53,8 @@ class Radix2Plan:
     """Precomputed tables for a radix-2 FFT of one fixed length N.
 
     Building a plan costs O(N); reusing it for many transforms of the same size
-    skips recomputing the trig functions and the permutation every time.
+    skips recomputing the trig functions and the permutation every time. The
+    plan is never modified after construction, so one plan can be shared.
 
     Attributes:
         n: transform length (a power of 2).
@@ -62,7 +64,7 @@ class Radix2Plan:
         bitrev: bitrev[i] is i with its log2(N) bits reversed.
     """
 
-    def __init__(self, n: int):
+    def __init__(self, n: int) -> None:
         _check_power_of_two(n)
         self.n = n
         bits = n.bit_length() - 1
@@ -74,7 +76,17 @@ class Radix2Plan:
             rev |= ((idx >> b) & 1) << (bits - 1 - b)
         self.bitrev = rev
 
-    def execute(self, a: np.ndarray, inverse: bool = False) -> np.ndarray:
+    def __repr__(self) -> str:
+        return f"Radix2Plan(N={self.n})"
+
+    def execute(self, x: ArrayLike, inverse: bool = False) -> np.ndarray:
+        """Return the DFT (or inverse DFT, scaled by 1/N) of ``x`` as a new array."""
+        a = _as_complex_vector(x)
+        if a.shape != (self.n,):
+            raise ValueError(f"expected a 1-D array of length {self.n}, got shape {a.shape}")
+        return self._execute_inplace(a, inverse)
+
+    def _execute_inplace(self, a: np.ndarray, inverse: bool = False) -> np.ndarray:
         """Transform ``a`` in place and return it.
 
         ``a`` must be a contiguous complex128 array of length ``n``. The inverse
@@ -85,7 +97,7 @@ class Radix2Plan:
         half of every row is E and the right half is O for that block.
         """
         if a.shape != (self.n,) or a.dtype != np.complex128 or not a.flags.c_contiguous:
-            raise ValueError(f"execute expects a contiguous complex128 array of length {self.n}")
+            raise ValueError(f"expected a contiguous complex128 array of length {self.n}")
         n = self.n
         tw = self.twiddles.conj() if inverse else self.twiddles
 
@@ -106,23 +118,23 @@ class Radix2Plan:
         return a
 
 
-def fft(x, plan: Radix2Plan | None = None) -> np.ndarray:
+def fft(x: ArrayLike, plan: Radix2Plan | None = None) -> np.ndarray:
     """Forward FFT of a power-of-2-length sequence. Returns a new array."""
     a = _as_complex_vector(x)
     if plan is None:
         plan = Radix2Plan(a.size)
-    return plan.execute(a)
+    return plan._execute_inplace(a)
 
 
-def ifft(X, plan: Radix2Plan | None = None) -> np.ndarray:
+def ifft(X: ArrayLike, plan: Radix2Plan | None = None) -> np.ndarray:
     """Inverse FFT of a power-of-2-length sequence, scaled by 1/N."""
     a = _as_complex_vector(X)
     if plan is None:
         plan = Radix2Plan(a.size)
-    return plan.execute(a, inverse=True)
+    return plan._execute_inplace(a, inverse=True)
 
 
-def fft_recursive(x) -> np.ndarray:
+def fft_recursive(x: ArrayLike) -> np.ndarray:
     """Textbook recursive radix-2 FFT, written for reading rather than speed.
 
     It is the even/odd split from the module docstring, line for line:

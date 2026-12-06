@@ -4,7 +4,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from hypothesis.extra.numpy import arrays
 
-from fftlab.real_fft import irfft, rfft
+from fftlab import irfft, rfft
 
 rng = np.random.default_rng(11)
 

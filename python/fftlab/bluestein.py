@@ -26,6 +26,7 @@ M-point FFTs (two per call), about O(N log N) for any N, including primes.
 """
 
 import numpy as np
+from numpy.typing import ArrayLike
 
 from fftlab.radix2 import Radix2Plan
 
@@ -40,7 +41,7 @@ class BluesteinPlan:
         kernel_fft: fft_M of the wrapped, zero-padded conj(c).
     """
 
-    def __init__(self, n: int):
+    def __init__(self, n: int) -> None:
         if n < 1:
             raise ValueError(f"FFT length must be >= 1, got {n}")
         self.n = n
@@ -52,12 +53,12 @@ class BluesteinPlan:
         b = np.zeros(self.m, dtype=np.complex128)
         b[:n] = self.chirp.conj()
         b[self.m - n + 1 :] = self.chirp[1:][::-1].conj()
-        self.kernel_fft = self.radix2.execute(b)
+        self.kernel_fft = self.radix2._execute_inplace(b)
 
     def __repr__(self) -> str:
         return f"BluesteinPlan(N={self.n}, M={self.m})"
 
-    def execute(self, a, inverse: bool = False) -> np.ndarray:
+    def execute(self, a: ArrayLike, inverse: bool = False) -> np.ndarray:
         """Return the DFT (or inverse DFT, scaled by 1/N) of ``a`` as a new array."""
         a = np.asarray(a, dtype=np.complex128)
         if a.shape != (self.n,):
@@ -67,7 +68,7 @@ class BluesteinPlan:
 
         buf = np.zeros(self.m, dtype=np.complex128)
         buf[: self.n] = a * self.chirp
-        self.radix2.execute(buf)
+        self.radix2._execute_inplace(buf)
         buf *= self.kernel_fft
-        self.radix2.execute(buf, inverse=True)
+        self.radix2._execute_inplace(buf, inverse=True)
         return self.chirp * buf[: self.n]

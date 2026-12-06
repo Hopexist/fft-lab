@@ -38,24 +38,23 @@ ifft(X) = conj(fft(conj(X))) / N, so there is one set of signs to get right.
 """
 
 import math
+from collections.abc import Sequence
 
 import numpy as np
+from numpy.typing import ArrayLike
 
-from fftlab.bluestein import BluesteinPlan
-from fftlab.planner import DEFAULT_BLUESTEIN_THRESHOLD, factorize
-from fftlab.planner import plan as plan_spec
-from fftlab.radix2 import _as_complex_vector
+from fftlab.planner import factorize
 
 # Forward butterflies: out[t] = sum_s W_p^(s*t) * b[:, s] with W_p = exp(-2*pi*i/p).
 # b has shape (L, p, r); out has shape (p, L, r).
 
 
-def _butterfly2(b, out):
+def _butterfly2(b: np.ndarray, out: np.ndarray) -> None:
     out[0] = b[:, 0] + b[:, 1]
     out[1] = b[:, 0] - b[:, 1]
 
 
-def _butterfly3(b, out):
+def _butterfly3(b: np.ndarray, out: np.ndarray) -> None:
     # W_3 = -1/2 - i*sqrt(3)/2, and W_3^2 is its conjugate.
     b0, b1, b2 = b[:, 0], b[:, 1], b[:, 2]
     s = b1 + b2
@@ -66,7 +65,7 @@ def _butterfly3(b, out):
     out[2] = mid - rot
 
 
-def _butterfly4(b, out):
+def _butterfly4(b: np.ndarray, out: np.ndarray) -> None:
     # W_4 = -i, so the only "multiply" is a swap of real and imaginary parts.
     b0, b1, b2, b3 = b[:, 0], b[:, 1], b[:, 2], b[:, 3]
     a0, a1 = b0 + b2, b0 - b2
@@ -81,7 +80,7 @@ _C1, _C2 = math.cos(2 * math.pi / 5), math.cos(4 * math.pi / 5)
 _S1, _S2 = math.sin(2 * math.pi / 5), math.sin(4 * math.pi / 5)
 
 
-def _butterfly5(b, out):
+def _butterfly5(b: np.ndarray, out: np.ndarray) -> None:
     # Pair inputs symmetrically: W^4 = conj(W) and W^3 = conj(W^2), so outputs
     # t and 5-t share a real part and have opposite imaginary parts.
     b0, b1, b2, b3, b4 = b[:, 0], b[:, 1], b[:, 2], b[:, 3], b[:, 4]
@@ -109,13 +108,13 @@ class MixedRadixPlan:
     without a hand-written butterfly, the p x p DFT matrix.
     """
 
-    def __init__(self, n: int, radices=None):
+    def __init__(self, n: int, radices: Sequence[int] | None = None) -> None:
         radices = factorize(n) if radices is None else list(radices)
         if math.prod(radices) != n:
             raise ValueError(f"radices {radices} do not multiply to {n}")
         self.n = n
         self.radices = tuple(radices)
-        self.stages = []
+        self.stages: list[tuple[int, int, int, np.ndarray | None, np.ndarray | None]] = []
         L, r = 1, n
         for p in radices:
             r //= p
@@ -133,7 +132,7 @@ class MixedRadixPlan:
     def __repr__(self) -> str:
         return f"MixedRadixPlan(N={self.n} → {list(self.radices)})"
 
-    def execute(self, a, inverse: bool = False) -> np.ndarray:
+    def execute(self, a: ArrayLike, inverse: bool = False) -> np.ndarray:
         """Return the DFT (or inverse DFT, scaled by 1/N) of ``a`` as a new array."""
         a = np.asarray(a, dtype=np.complex128)
         if a.shape != (self.n,):
@@ -154,27 +153,3 @@ class MixedRadixPlan:
                 out[:] = np.tensordot(mat, b.transpose(1, 0, 2), axes=1)
             src, dst = dst, src
         return src
-
-
-def make_plan(n: int, bluestein_threshold: float = DEFAULT_BLUESTEIN_THRESHOLD):
-    """Build the plan the planner chooses for length n: mixed-radix or Bluestein."""
-    spec = plan_spec(n, bluestein_threshold)
-    if spec.use_bluestein:
-        return BluesteinPlan(n)
-    return MixedRadixPlan(n, spec.radices)
-
-
-def fft(x, plan=None) -> np.ndarray:
-    """Forward FFT of any length N >= 1."""
-    a = _as_complex_vector(x)
-    if plan is None:
-        plan = make_plan(a.size)
-    return plan.execute(a)
-
-
-def ifft(X, plan=None) -> np.ndarray:
-    """Inverse FFT of any length N >= 1, scaled by 1/N."""
-    a = _as_complex_vector(X)
-    if plan is None:
-        plan = make_plan(a.size)
-    return plan.execute(a, inverse=True)
