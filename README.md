@@ -4,7 +4,7 @@ Fast Fourier Transforms built from first principles: a tested Python library (`f
 
 ## 🚧 In progress
 
-- [ ] Phase 1: Naive DFT + radix-2 FFT in Python, tested against `numpy.fft`
+- [x] Phase 1: Naive DFT + radix-2 FFT in Python, tested against `numpy.fft`
 - [ ] Phase 2: TBD (see `FFT_PROJECT_PROMPT.md`)
 - [ ] Phase 3: TBD
 - [ ] Phase 4: TBD
