@@ -25,7 +25,7 @@
 | | |
 |---|---|
 | CPU | AMD Ryzen AI 9 HX 370 (24 logical CPUs), laptop |
-| OS | Windows 11 (10.0.26300) |
+| OS | Windows 11 |
 | Python | CPython 3.12.10 |
 | NumPy | 2.5.5, OpenBLAS 0.3.34 (scipy-openblas), SIMD baseline X86_V2, X86_V3 found |
 | SciPy | 1.18.1 |
@@ -40,7 +40,7 @@ The run took 344 s. CPU frequency and power settings were not pinned.
 - **Correctness gate.** Before timing, every implementation's output at every size is compared with `numpy.fft`, and the run aborts on a relative error above 1e-9.
 - **Execution time.** 3 warm-up calls, then 30 samples timed with `time.perf_counter_ns`. Each sample runs the call enough times to last at least 0.2 ms, because the timer resolution matters for tiny N. The reported time is the **median** sample divided by that count. The garbage collector is off while sampling.
 - **Plan time**, measured separately. It is the median of up to 5 cold builds, with fftlab's plan cache cleared or FFTW's wisdom forgotten, stopping after 2 s. numpy and scipy expose no planning step; they cache internally, so warm-up absorbs it.
-- **MFLOPS.** The standard estimate is 5 N log₂N / t for complex transforms and 2.5 N log₂N / t for real-input transforms (as in benchFFT). It's a size-normalized speed, not a count of the operations actually performed.
+- **MFLOPS.** The standard estimate is 5 N log₂N / t for complex transforms and 2.5 N log₂N / t for real-input transforms. The real-input convention follows benchFFT and is the agreed convention for this project: a real FFT does about half the work of a complex one of the same N. It's a size-normalized speed, not a count of the operations actually performed.
 - **Slowdown** = time / FFTW time for the same N and kind.
 - **Sizes.** Powers of 2 from 2⁴ to 2²⁰, powers of 3 up to 3¹², powers of 5 up to 5⁸, composites (360 to 100,000), primes (17 to 131,071), and 2 × prime. The pure-Python baseline runs on powers of 2 up to 2¹⁸.
 - **Fairness caveats.**
@@ -50,7 +50,7 @@ The run took 344 s. CPU frequency and power settings were not pinned.
 
 ## Results
 
-Complex FFT, median µs per call (selected sizes; every size is in the JSON):
+Complex FFT, median µs per call (selected sizes; every size is in the JSON). This run predates the routing change described below: here "fftlab" on powers of 2 means radix-2. fftlab now sends powers of 2 through Stockham as well; those times are the `fftlab-stockham` rows in the JSON.
 
 | N | fftlab route | Python loops | fftlab | numpy | scipy | FFTW | fftlab / FFTW | fftlab / numpy |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
@@ -96,15 +96,31 @@ That puts it at 730–910 MFLOPS from 2¹² to 2¹⁶, dropping to 500–580 MFL
 
 **Bluestein has a padding cliff.** The convolution length is the next power of 2 ≥ 2N − 1. So 65,537 (just above 2¹⁶) pads to 262,144, 4× its size, and costs the same as 131,071. FFTW handles primes with Rader's algorithm and its own codelets instead, so it doesn't have this cliff.
 
-**Radix-2 vs Stockham on powers of 2: no consistent winner.** Phase 3 routes powers of 2 to radix-2 because a single Phase 2 measurement showed it faster (6.9 vs 9.3 ms at 2¹⁶). With median-of-30 timing, the radix-2 / Stockham time ratio is:
+**Finding: radix-2 vs Stockham on powers of 2, no consistent winner.** This run routed powers of 2 to the in-place radix-2, because a single Phase 2 measurement had shown it faster (6.9 vs 9.3 ms at 2¹⁶). The median-of-30 times, in µs:
 
-| | Sizes |
-|---|---|
-| radix-2 faster (0.91–0.99) | 64–512, 2¹⁵–2¹⁸ |
-| Stockham faster (1.05–1.37) | 16, 32, 1,024–8,192, 2²⁰ |
-| outlier | 16,384 at 1.71 in this run; re-timed twice afterwards (median of 30), the ratio was 1.02 and 1.03 |
+| N | radix-2 | Stockham | radix-2 / Stockham |
+|---|---:|---:|---:|
+| 2⁴ | 62.6 | 48.6 | 1.29 |
+| 2⁵ | 61.6 | 45.1 | 1.37 |
+| 2⁶ | 77.5 | 81.3 | 0.95 |
+| 2⁷ | 61.3 | 64.7 | 0.95 |
+| 2⁸ | 78.1 | 79.0 | 0.99 |
+| 2⁹ | 96.8 | 100.6 | 0.96 |
+| 2¹⁰ | 135.2 | 123.1 | 1.10 |
+| 2¹¹ | 199.8 | 190.9 | 1.05 |
+| 2¹² | 335.8 | 265.7 | 1.26 |
+| 2¹³ | 585.9 | 523.9 | 1.12 |
+| 2¹⁴ | 1,477.5 | 865.0 | 1.71 |
+| 2¹⁵ | 3,000.8 | 3,299.1 | 0.91 |
+| 2¹⁶ | 6,026.9 | 6,548.2 | 0.92 |
+| 2¹⁷ | 20,972.9 | 21,946.6 | 0.96 |
+| 2¹⁸ | 40,372.3 | 44,228.0 | 0.91 |
+| 2¹⁹ | 94,601.6 | 94,335.4 | 1.00 |
+| 2²⁰ | 210,463.6 | 195,866.7 | 1.07 |
 
-That isn't a strong enough signal to justify a special case. Stockham's radix-4 stages do half the passes of radix-2, but radix-2 is in-place and writes contiguously.
+Radix-2 is faster at 64–512 and 2¹⁵–2¹⁸ (ratios 0.91–0.99). Stockham is faster at 16, 32, 1,024–16,384 and 2²⁰ (1.05–1.71). The 16,384 ratio of 1.71 didn't reproduce: re-timed twice afterwards (median of 30), it was 1.02 and 1.03.
+
+**Decision:** the special case was removed, and every N now goes through the planner (Stockham, or Bluestein for large prime factors). Radix-2 remains Bluestein's convolution engine and the teaching version, and future runs time it as `fftlab-radix2`. Stockham's radix-4 stages make half as many passes as radix-2, but radix-2 is in-place and writes contiguously; on this machine the two effects roughly cancel.
 
 **rfft helps less than "half the work" suggests.** At 2²⁰ it saves 38% (130 vs 210 ms). At N ≤ 1,024 it saves almost nothing, because the pack/unpack step is another handful of NumPy calls on top of an already overhead-bound transform.
 
