@@ -36,7 +36,13 @@ def test_public_api_matches_numpy(n):
 
 def test_exports():
     assert set(fftlab.__all__) == {
-        "fft", "ifft", "rfft", "irfft", "make_plan", "clear_plan_cache", "plan_cache_info"
+        "fft",
+        "ifft",
+        "rfft",
+        "irfft",
+        "make_plan",
+        "clear_plan_cache",
+        "plan_cache_info",
     }
 
 

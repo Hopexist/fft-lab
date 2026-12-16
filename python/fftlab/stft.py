@@ -101,9 +101,7 @@ def stft(
     return np.stack([plan.execute(frame) for frame in frames])
 
 
-def spectrogram_db(
-    X: ArrayLike, floor_db: float = -120.0, ref: float | None = None
-) -> np.ndarray:
+def spectrogram_db(X: ArrayLike, floor_db: float = -120.0, ref: float | None = None) -> np.ndarray:
     """Magnitude of an STFT in dB relative to ref (default: its peak), clipped at floor_db.
 
     20*log10(|X| / ref), so 0 dB is the reference and nothing is below floor_db.

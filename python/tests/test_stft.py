@@ -30,8 +30,12 @@ def test_matches_scipy_stft(n, frame_len, hop, window):
     x = rng.standard_normal(n)
     sp_window = "boxcar" if window == "rectangular" else window
     _, _, Z = scipy.signal.stft(
-        x, window=sp_window, nperseg=frame_len, noverlap=frame_len - hop,
-        boundary="zeros", padded=True,
+        x,
+        window=sp_window,
+        nperseg=frame_len,
+        noverlap=frame_len - hop,
+        boundary="zeros",
+        padded=True,
     )
     w = get_window(window, frame_len)
     X = stft(x, frame_len, hop, window)
@@ -70,9 +74,14 @@ def test_default_hop_is_half_frame():
 )
 def test_check_cola(window, frame_len, hop, cola):
     assert check_cola(window, frame_len, hop) is cola
-    assert bool(scipy.signal.check_COLA(
-        "boxcar" if window == "rectangular" else window, frame_len, frame_len - hop
-    )) is cola
+    assert (
+        bool(
+            scipy.signal.check_COLA(
+                "boxcar" if window == "rectangular" else window, frame_len, frame_len - hop
+            )
+        )
+        is cola
+    )
 
 
 @pytest.mark.parametrize(

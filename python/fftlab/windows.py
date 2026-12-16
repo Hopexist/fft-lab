@@ -45,9 +45,7 @@ def get_window(name: str, n: int, periodic: bool = True) -> np.ndarray:
         return np.ones(1)
     m = n if periodic else n - 1
     phase = 2 * np.pi * np.arange(n) / m
-    return sum(
-        (-1) ** j * a * np.cos(j * phase) for j, a in enumerate(_COSINE_COEFFS[name])
-    )
+    return sum((-1) ** j * a * np.cos(j * phase) for j, a in enumerate(_COSINE_COEFFS[name]))
 
 
 def hann(n: int, periodic: bool = True) -> np.ndarray:

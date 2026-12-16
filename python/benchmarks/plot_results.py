@@ -39,8 +39,18 @@ STYLE = {
         "fftw-rfft": ("FFTW rfft", "#000000", "-"),
     },
 }
-WEB_FIELDS = ("impl", "kind", "family", "n", "route", "plan_ns", "exec_ns_median", "mflops",
-              "slowdown", "slowdown_vs")
+WEB_FIELDS = (
+    "impl",
+    "kind",
+    "family",
+    "n",
+    "route",
+    "plan_ns",
+    "exec_ns_median",
+    "mflops",
+    "slowdown",
+    "slowdown_vs",
+)
 
 
 def latest_results() -> Path:
@@ -57,14 +67,30 @@ def plot(results: list[dict], metric: str, ylabel: str, path: Path, title: str) 
             rows = sorted((r for r in results if r["impl"] == impl), key=lambda r: r["n"])
             if not rows:
                 continue
-            value = (lambda r: r["exec_ns_median"] / 1e3) if metric == "time" else (
-                lambda r: r["mflops"])
+            value = (
+                (lambda r: r["exec_ns_median"] / 1e3)
+                if metric == "time"
+                else (lambda r: r["mflops"])
+            )
             pow2 = [r for r in rows if r["family"] == "pow2"]
             other = [r for r in rows if r["family"] != "pow2"]
-            ax.plot([r["n"] for r in pow2], [value(r) for r in pow2], ls, color=color,
-                    marker="o", ms=3, label=label)
-            ax.plot([r["n"] for r in other], [value(r) for r in other], "x", color=color,
-                    ms=5, alpha=0.8)
+            ax.plot(
+                [r["n"] for r in pow2],
+                [value(r) for r in pow2],
+                ls,
+                color=color,
+                marker="o",
+                ms=3,
+                label=label,
+            )
+            ax.plot(
+                [r["n"] for r in other],
+                [value(r) for r in other],
+                "x",
+                color=color,
+                ms=5,
+                alpha=0.8,
+            )
         ax.set_xscale("log", base=2)
         ax.set_yscale("log")
         ax.set_xlabel("N (lines: powers of 2; x: other sizes)")
@@ -89,10 +115,20 @@ def main() -> None:
     machine = data["machine"]
     subtitle = f"{machine['cpu']}, {machine['python']}, numpy {machine['numpy']}"
 
-    plot(results, "time", "median time per call (µs)", IMG_DIR / "bench_time.png",
-         f"Execution time vs N  ({subtitle})")
-    plot(results, "mflops", "MFLOPS (5 N log2 N / t; 2.5 for real)",
-         IMG_DIR / "bench_mflops.png", f"MFLOPS vs N  ({subtitle})")
+    plot(
+        results,
+        "time",
+        "median time per call (µs)",
+        IMG_DIR / "bench_time.png",
+        f"Execution time vs N  ({subtitle})",
+    )
+    plot(
+        results,
+        "mflops",
+        "MFLOPS (5 N log2 N / t; 2.5 for real)",
+        IMG_DIR / "bench_mflops.png",
+        f"MFLOPS vs N  ({subtitle})",
+    )
 
     WEB_JSON.parent.mkdir(parents=True, exist_ok=True)
     web = {
@@ -103,8 +139,10 @@ def main() -> None:
         "results": [{k: r[k] for k in WEB_FIELDS} for r in results],
     }
     WEB_JSON.write_text(json.dumps(web, indent=1))
-    print(f"read {src}\nwrote {IMG_DIR / 'bench_time.png'}\nwrote {IMG_DIR / 'bench_mflops.png'}"
-          f"\nwrote {WEB_JSON}")
+    print(
+        f"read {src}\nwrote {IMG_DIR / 'bench_time.png'}\nwrote {IMG_DIR / 'bench_mflops.png'}"
+        f"\nwrote {WEB_JSON}"
+    )
 
 
 if __name__ == "__main__":

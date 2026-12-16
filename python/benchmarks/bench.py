@@ -134,14 +134,29 @@ def _pyfftw(kind: str) -> Callable[[np.ndarray], Callable[[], object]]:
 def build_impls() -> list[Impl]:
     route = lambda kind: lambda n: repr(fftlab.make_plan(n, kind))  # noqa: E731
     impls = [
-        Impl("fftlab", "complex", _fftlab("complex"), reset=fftlab.clear_plan_cache,
-             route=route("complex")),
+        Impl(
+            "fftlab",
+            "complex",
+            _fftlab("complex"),
+            reset=fftlab.clear_plan_cache,
+            route=route("complex"),
+        ),
         Impl("fftlab-radix2", "complex", _radix2, applies=is_pow2, reset=lambda: None),
-        Impl("python-loops", "complex", _loops,
-             applies=lambda n: is_pow2(n) and n <= LOOP_MAX_N, reset=lambda: None),
+        Impl(
+            "python-loops",
+            "complex",
+            _loops,
+            applies=lambda n: is_pow2(n) and n <= LOOP_MAX_N,
+            reset=lambda: None,
+        ),
         Impl("numpy", "complex", lambda x: lambda: np.fft.fft(x)),
-        Impl("fftlab-rfft", "real", _fftlab("real"), reset=fftlab.clear_plan_cache,
-             route=route("real")),
+        Impl(
+            "fftlab-rfft",
+            "real",
+            _fftlab("real"),
+            reset=fftlab.clear_plan_cache,
+            route=route("real"),
+        ),
         Impl("numpy-rfft", "real", lambda x: lambda: np.fft.rfft(x)),
     ]
     if scipy is not None:
@@ -292,10 +307,16 @@ def run_benchmarks(sizes: dict[str, list[int]], runs: int) -> list[dict]:
 
 
 def add_slowdown(results: list[dict]) -> None:
-    ref_name = {"complex": "fftw", "real": "fftw-rfft"} if pyfftw else {
-        "complex": "numpy", "real": "numpy-rfft"}
-    ref = {(r["kind"], r["n"]): r["exec_ns_median"] for r in results
-           if r["impl"] == ref_name[r["kind"]]}
+    ref_name = (
+        {"complex": "fftw", "real": "fftw-rfft"}
+        if pyfftw
+        else {"complex": "numpy", "real": "numpy-rfft"}
+    )
+    ref = {
+        (r["kind"], r["n"]): r["exec_ns_median"]
+        for r in results
+        if r["impl"] == ref_name[r["kind"]]
+    }
     for r in results:
         r["slowdown_vs"] = ref_name[r["kind"]]
         r["slowdown"] = r["exec_ns_median"] / ref[(r["kind"], r["n"])]

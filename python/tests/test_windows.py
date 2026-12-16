@@ -16,8 +16,12 @@ def test_matches_scipy(name, periodic, n):
 
 
 def test_shortcuts():
-    for f, name in [(hann, "hann"), (hamming, "hamming"), (blackman, "blackman"),
-                    (rectangular, "rectangular")]:
+    for f, name in [
+        (hann, "hann"),
+        (hamming, "hamming"),
+        (blackman, "blackman"),
+        (rectangular, "rectangular"),
+    ]:
         np.testing.assert_array_equal(f(16), get_window(name, 16))
         np.testing.assert_array_equal(f(16, periodic=False), get_window(name, 16, False))
 
