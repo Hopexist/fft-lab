@@ -1,8 +1,10 @@
 """Public entry points: plan routing, the plan cache, and fft/ifft/rfft/irfft.
 
-Routing for a complex plan of length N:
-    N a power of 2              -> Radix2Plan (fastest path here)
-    else, per fftlab.planner    -> MixedRadixPlan or BluesteinPlan
+Routing for a complex plan of length N, per fftlab.planner:
+    MixedRadixPlan (Stockham), or BluesteinPlan for large prime factors.
+Powers of 2 are not special-cased: median-of-30 timing showed no consistent
+winner between Radix2Plan and Stockham (docs/BENCHMARKS.md). Radix2Plan stays
+as Bluestein's convolution engine and as the teaching version.
 A real plan wraps the complex plan of length N/2 (even N) or N (odd N).
 
 Plans are cached (LRU, keyed on N, kind and Bluestein threshold) and never
@@ -20,11 +22,10 @@ from fftlab.bluestein import BluesteinPlan
 from fftlab.mixed_radix import MixedRadixPlan
 from fftlab.planner import DEFAULT_BLUESTEIN_THRESHOLD
 from fftlab.planner import plan as plan_spec
-from fftlab.radix2 import Radix2Plan
 from fftlab.real_fft import RealFFTPlan
 
 Kind = Literal["complex", "real"]
-Plan = Radix2Plan | MixedRadixPlan | BluesteinPlan | RealFFTPlan
+Plan = MixedRadixPlan | BluesteinPlan | RealFFTPlan
 
 PLAN_CACHE_SIZE = 64
 
@@ -50,8 +51,6 @@ def _cached_plan(n: int, kind: Kind, bluestein_threshold: float) -> Plan:
     if kind == "real":
         inner_n = n // 2 if n % 2 == 0 else n
         return RealFFTPlan(n, _cached_plan(inner_n, "complex", bluestein_threshold))
-    if n & (n - 1) == 0:
-        return Radix2Plan(n)
     spec = plan_spec(n, bluestein_threshold)
     if spec.use_bluestein:
         return BluesteinPlan(n)

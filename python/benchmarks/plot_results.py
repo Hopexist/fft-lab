@@ -26,7 +26,8 @@ STYLE = {
     "complex": {
         "python-loops": ("pure-Python loops", "#9e9e9e", ":"),
         "fftlab": ("fftlab (auto)", "#d62728", "-"),
-        "fftlab-stockham": ("fftlab Stockham", "#ff9896", "--"),
+        "fftlab-stockham": ("fftlab Stockham", "#ff9896", "--"),  # runs before the routing change
+        "fftlab-radix2": ("fftlab radix-2", "#ff9896", "--"),
         "numpy": ("numpy.fft", "#1f77b4", "-"),
         "scipy": ("scipy.fft", "#2ca02c", "-"),
         "fftw": ("FFTW (pyfftw)", "#000000", "-"),

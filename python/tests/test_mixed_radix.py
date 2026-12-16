@@ -10,7 +10,6 @@ from fftlab import fft, ifft, make_plan
 from fftlab.bluestein import BluesteinPlan
 from fftlab.mixed_radix import MixedRadixPlan
 from fftlab.naive_dft import dft
-from fftlab.radix2 import Radix2Plan
 
 rng = np.random.default_rng(7)
 
@@ -65,7 +64,7 @@ def test_named_sizes(n):
 def test_routes_are_what_the_planner_says():
     assert isinstance(make_plan(1009), BluesteinPlan)
     assert isinstance(make_plan(1000), MixedRadixPlan)
-    assert isinstance(make_plan(1024), Radix2Plan)
+    assert repr(make_plan(1024)) == "MixedRadixPlan(N=1024 → [4, 4, 4, 4, 4])"
     assert isinstance(make_plan(1009, bluestein_threshold=float("inf")), MixedRadixPlan)
     assert repr(make_plan(1500)) == "MixedRadixPlan(N=1500 → [4, 3, 5, 5, 5])"
     assert repr(make_plan(1009)) == "BluesteinPlan(N=1009, M=2048)"

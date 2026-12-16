@@ -7,7 +7,6 @@ import fftlab
 from fftlab import clear_plan_cache, fft, ifft, irfft, make_plan, plan_cache_info, rfft
 from fftlab.bluestein import BluesteinPlan
 from fftlab.mixed_radix import MixedRadixPlan
-from fftlab.radix2 import Radix2Plan
 from fftlab.real_fft import RealFFTPlan
 
 rng = np.random.default_rng(3)
@@ -47,8 +46,8 @@ def test_exports():
 @pytest.mark.parametrize(
     "n,kind,cls",
     [
-        (1, "complex", Radix2Plan),
-        (1024, "complex", Radix2Plan),
+        (1, "complex", MixedRadixPlan),
+        (1024, "complex", MixedRadixPlan),
         (1000, "complex", MixedRadixPlan),
         (1009, "complex", BluesteinPlan),
         (1024, "real", RealFFTPlan),

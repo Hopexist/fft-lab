@@ -43,7 +43,7 @@ import numpy as np
 
 import fftlab
 from benchmarks.loop_radix2 import LoopRadix2Plan
-from fftlab.mixed_radix import MixedRadixPlan
+from fftlab.radix2 import Radix2Plan
 
 try:
     import scipy
@@ -109,8 +109,8 @@ def _fftlab(kind: str) -> Callable[[np.ndarray], Callable[[], object]]:
     return make
 
 
-def _stockham(x: np.ndarray) -> Callable[[], object]:
-    plan = MixedRadixPlan(x.size)
+def _radix2(x: np.ndarray) -> Callable[[], object]:
+    plan = Radix2Plan(x.size)
     return lambda: plan.execute(x)
 
 
@@ -136,7 +136,7 @@ def build_impls() -> list[Impl]:
     impls = [
         Impl("fftlab", "complex", _fftlab("complex"), reset=fftlab.clear_plan_cache,
              route=route("complex")),
-        Impl("fftlab-stockham", "complex", _stockham, applies=is_pow2, reset=lambda: None),
+        Impl("fftlab-radix2", "complex", _radix2, applies=is_pow2, reset=lambda: None),
         Impl("python-loops", "complex", _loops,
              applies=lambda n: is_pow2(n) and n <= LOOP_MAX_N, reset=lambda: None),
         Impl("numpy", "complex", lambda x: lambda: np.fft.fft(x)),
@@ -239,7 +239,7 @@ def machine_info() -> dict:
     return {
         "cpu": cpu_name(),
         "logical_cpus": os.cpu_count(),
-        "os": platform.platform(),
+        "os": f"{platform.system()} {platform.release()}",  # no build number
         "arch": platform.machine(),
         "python": f"{platform.python_implementation()} {platform.python_version()}",
         "numpy": np.__version__,
