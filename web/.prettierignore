@@ -3,3 +3,4 @@ node_modules/
 package-lock.json
 public/bench-results.json
 tests/fixtures/
+src/ui/colormaps.ts
