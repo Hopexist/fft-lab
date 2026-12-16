@@ -180,6 +180,9 @@ fft-lab/
   - Badges: CI status, Pages deploy, license
 - `docs/ALGORITHMS.md`: DFT definition; Cooley–Tukey derivation; bit reversal; twiddle factors; mixed-radix decomposition; Bluestein identity `nk = (n² + k² − (k−n)²)/2`; real-FFT packing trick; STFT, windows, and COLA; numerical error growth (O(log N) for FFT vs. O(N) for naive DFT), backed by a measured error plot.
 - Lighthouse check: accessible color contrast, keyboard-usable controls, responsive layout.
+- Polish list (carried over from Phase 5):
+  - Decode non-WAV files at their native sample rate (read the rate from the file header). Today only WAV is read at its own rate; other formats decode at 44.1 kHz.
+  - Label the hover readout as a peak value: it shows the loudest grid value under the pixel, not one bin.
 
 **Done when:** pushing to `main` deploys the site automatically, the live URL works, and the README looks good to a recruiter in 30 seconds.
 
