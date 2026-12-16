@@ -2,28 +2,32 @@
  * Canvas spectrogram: an image canvas holding the coloured pixels of the plot area, under
  * an overlay canvas with the axes, colorbar, playhead and crosshair. Moving the playhead
  * or the cursor only repaints the overlay.
+ *
+ * The dB grid itself stays in the worker (a 3-minute track at N = 8192, 87.5 % overlap is
+ * 32 M values; pooling it on the main thread blocked for ~0.7 s). The view asks for a
+ * width x height pooled image through `requestPool` whenever the data, size or frequency
+ * scale changes, and colours what `setPooled` hands back.
  */
 
 import {
   binAt,
   colorize,
   colormapLut,
+  colormapLut32,
   formatHz,
-  frameAt,
   freqAt,
   linearTicks,
   logMinFreq,
   logTicks,
   nyquist,
-  poolToPixels,
   yOfFreq,
   type ColormapName,
   type FreqScale,
   type Geometry,
 } from './scale';
 
-export interface SpectrogramData {
-  db: Float32Array;
+/** Shape of the spectrogram the worker holds. */
+export interface SpectrogramMeta {
   frames: number;
   bins: number;
   sampleRate: number;
@@ -66,12 +70,16 @@ function context2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
 export class SpectrogramView {
   onSeek: (t: number) => void = () => undefined;
   onReadout: (r: Readout | null) => void = () => undefined;
+  requestPool: (width: number, height: number, scale: FreqScale) => void = () => undefined;
   private readonly imageCtx: CanvasRenderingContext2D;
   private readonly overlayCtx: CanvasRenderingContext2D;
-  private data: SpectrogramData | null = null;
+  private data: SpectrogramMeta | null = null;
   private lut: Uint8ClampedArray;
+  private lut32: Uint32Array;
+  /** Pooled dB per image pixel, row-major; null until the worker answers for this data. */
   private pooled: Float32Array | null = null;
   private pixels: ImageData | null = null;
+  private pixels32: Uint32Array | null = null;
   private plot: Rect = { x: 0, y: 0, w: 1, h: 1 };
   private cssW = 1;
   private cssH = 1;
@@ -89,6 +97,7 @@ export class SpectrogramView {
     this.imageCtx = context2d(image);
     this.overlayCtx = context2d(overlay);
     this.lut = colormapLut(display.colormap);
+    this.lut32 = colormapLut32(display.colormap);
     new ResizeObserver(() => this.layout()).observe(root);
     overlay.addEventListener('pointermove', (e) => this.point(e.offsetX, e.offsetY));
     overlay.addEventListener('pointerdown', (e) => this.point(e.offsetX, e.offsetY));
@@ -115,14 +124,35 @@ export class SpectrogramView {
     this.paintOverlay();
   }
 
-  setData(data: SpectrogramData): void {
+  setData(data: SpectrogramMeta): void {
     this.data = data;
+    this.pooled = null; // the old image stays on screen until the new one arrives
     this.repool();
+  }
+
+  /** A pooled image from the worker; ignored if the size or scale changed since the request. */
+  setPooled(pooled: Float32Array, width: number, height: number, scale: FreqScale): void {
+    if (
+      width !== this.image.width ||
+      height !== this.image.height ||
+      scale !== this.display.scale
+    ) {
+      return;
+    }
+    if (this.pixels?.width !== width || this.pixels.height !== height) {
+      this.pixels = this.imageCtx.createImageData(width, height);
+      this.pixels32 = new Uint32Array(this.pixels.data.buffer);
+    }
+    this.pooled = pooled;
+    this.recolor();
   }
 
   setDisplay(next: Display): void {
     const repool = next.scale !== this.display.scale;
-    if (next.colormap !== this.display.colormap) this.lut = colormapLut(next.colormap);
+    if (next.colormap !== this.display.colormap) {
+      this.lut = colormapLut(next.colormap);
+      this.lut32 = colormapLut32(next.colormap);
+    }
     this.display = next;
     if (repool) this.repool();
     else this.recolor();
@@ -152,7 +182,7 @@ export class SpectrogramView {
     );
   }
 
-  private geometry(data: SpectrogramData): Geometry {
+  private geometry(data: SpectrogramMeta): Geometry {
     return { ...data, scale: this.display.scale };
   }
 
@@ -186,20 +216,14 @@ export class SpectrogramView {
   }
 
   private repool(): void {
-    if (!this.data) {
-      this.paintOverlay();
-      return;
-    }
-    const { width, height } = this.image;
-    this.pooled = poolToPixels(this.data.db, this.geometry(this.data), width, height);
-    this.pixels = this.imageCtx.createImageData(width, height);
-    this.recolor();
+    if (this.data) this.requestPool(this.image.width, this.image.height, this.display.scale);
+    this.paintOverlay();
   }
 
   private recolor(): void {
-    if (this.pooled && this.pixels) {
+    if (this.pooled && this.pixels && this.pixels32) {
       const { dbMin, dbMax } = this.display;
-      colorize(this.pooled, this.lut, dbMin, dbMax, this.pixels.data);
+      colorize(this.pooled, this.lut32, dbMin, dbMax, this.pixels32);
       this.imageCtx.putImageData(this.pixels, 0, 0);
     }
     this.paintOverlay();
@@ -217,12 +241,19 @@ export class SpectrogramView {
   }
 
   private readoutAt(px: number, py: number): Readout | null {
-    if (!this.data || !this.inside(px, py)) return null;
+    if (!this.data || !this.pooled || !this.inside(px, py)) return null;
     const g = this.geometry(this.data);
     const time = ((px - this.plot.x) / this.plot.w) * g.duration;
-    const m = frameAt(g, time);
     const k = binAt(g, freqAt(g, (py - this.plot.y) / this.plot.h));
-    return { time, freq: (k * g.sampleRate) / g.frameLen, db: this.data.db[m * g.bins + k] ?? NaN };
+    // The level drawn at this pixel: the max over the frames and bins it covers.
+    const { width, height } = this.image;
+    const col = Math.min(width - 1, Math.max(0, Math.floor((px - this.plot.x) * this.dpr)));
+    const row = Math.min(height - 1, Math.max(0, Math.floor((py - this.plot.y) * this.dpr)));
+    return {
+      time,
+      freq: (k * g.sampleRate) / g.frameLen,
+      db: this.pooled[row * width + col] ?? NaN,
+    };
   }
 
   private timeAtX(px: number): number | null {

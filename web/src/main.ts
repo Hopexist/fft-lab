@@ -3,12 +3,12 @@ import type { WindowName } from './dsp/windows';
 import { decodeAudio, Player } from './ui/audio';
 import { formatClock, type ColormapName, type FreqScale } from './ui/scale';
 import { SpectrogramView, type Display } from './ui/spectrogram';
-import type { StftRequest, StftResponse } from './workers/fft.worker';
+import type { WorkerRequest, WorkerResponse } from './workers/fft.worker';
 
 const SAMPLES = [
   { id: 'linear-chirp', label: 'Linear chirp' },
   { id: 'log-chirp', label: 'Log chirp' },
-  { id: 'chord', label: 'Chord + harmonics' },
+  { id: 'chord', label: 'Chord' },
   { id: 'am-fm', label: 'AM/FM tone' },
 ] as const;
 const FILE_OPTION = 'file';
@@ -149,23 +149,43 @@ document.addEventListener('drop', (e) => {
   if (file) loadFile(file);
 });
 
-// --- STFT in the worker --------------------------------------------------------------
+// --- STFT and pooling in the worker -------------------------------------------------
 
 let worker: Worker | null = null;
 let busy = false;
 let jobId = 0;
 let job: (Clip & { frameLen: number; hop: number }) | null = null;
+/** Newest pool request not yet sent. One is in flight at a time, so resize bursts coalesce. */
+let poolWanted: { width: number; height: number; scale: FreqScale } | null = null;
+let poolInFlight = false;
 
 function spawnWorker(): Worker {
   const w = new Worker(new URL('./workers/fft.worker.ts', import.meta.url), { type: 'module' });
-  w.onmessage = (e: MessageEvent<StftResponse>) => onWorkerMessage(e.data);
+  w.onmessage = (e: MessageEvent<WorkerResponse>) => onWorkerMessage(e.data);
   w.onerror = (e) => {
     busy = false;
+    poolInFlight = false;
     ui.progress.hidden = true;
     ui.route.textContent = `STFT worker failed: ${e.message}`;
   };
   return w;
 }
+
+function send(request: WorkerRequest, transfer: Transferable[] = []): void {
+  worker?.postMessage(request, transfer);
+}
+
+function pumpPool(): void {
+  if (!worker || busy || poolInFlight || !poolWanted) return;
+  send({ type: 'pool', job: jobId, ...poolWanted });
+  poolWanted = null;
+  poolInFlight = true;
+}
+
+view.requestPool = (width, height, scale) => {
+  poolWanted = { width, height, scale };
+  pumpPool();
+};
 
 /** (Re)compute the spectrogram; a run still in progress is cancelled by killing its worker. */
 function startStft(): void {
@@ -174,20 +194,31 @@ function startStft(): void {
     worker.terminate();
     worker = null;
   }
-  worker ??= spawnWorker();
+  if (!worker) {
+    worker = spawnWorker();
+    poolInFlight = false;
+  }
   const { frameLen, hop, window } = analysis();
   const samples = clip.samples.slice(); // transferred to the worker; the page keeps its copy
-  const request: StftRequest = { id: ++jobId, samples, frameLen, hop, window };
   job = { ...clip, frameLen, hop };
   busy = true;
   ui.progress.value = 0;
   ui.progress.hidden = false;
   ui.route.textContent = `Computing ${frameLen}-point STFT…`;
-  worker.postMessage(request, [samples.buffer]);
+  const { sampleRate } = clip;
+  send({ type: 'stft', job: ++jobId, samples, sampleRate, frameLen, hop, window }, [
+    samples.buffer,
+  ]);
 }
 
-function onWorkerMessage(msg: StftResponse): void {
-  if (msg.id !== jobId || !job) return;
+function onWorkerMessage(msg: WorkerResponse): void {
+  if (msg.type === 'pooled') {
+    poolInFlight = false;
+    if (msg.job === jobId) view.setPooled(msg.pooled, msg.width, msg.height, msg.scale);
+    pumpPool();
+    return;
+  }
+  if (msg.job !== jobId || !job) return;
   if (msg.type === 'progress') {
     ui.progress.value = msg.fraction;
     return;
@@ -195,19 +226,12 @@ function onWorkerMessage(msg: StftResponse): void {
   busy = false;
   ui.progress.hidden = true;
   if (msg.type === 'error') {
-    ui.route.textContent = `STFT failed: ${msg.message}`;
+    poolInFlight = false;
+    ui.route.textContent = `Spectrogram failed: ${msg.message}`;
     return;
   }
   const { sampleRate, duration, frameLen, hop } = job;
-  view.setData({
-    db: msg.db,
-    frames: msg.frames,
-    bins: msg.bins,
-    sampleRate,
-    frameLen,
-    hop,
-    duration,
-  });
+  view.setData({ frames: msg.frames, bins: msg.bins, sampleRate, frameLen, hop, duration });
   const frames = msg.frames.toLocaleString('en-US');
   ui.route.textContent = `${msg.route} · hop ${hop} · ${frames} frames · STFT ${Math.round(msg.ms)} ms`;
 }

@@ -3,6 +3,7 @@ import {
   binAt,
   colorize,
   colormapLut,
+  colormapLut32,
   COLORMAPS,
   formatClock,
   formatHz,
@@ -44,9 +45,14 @@ describe('colormaps', () => {
   });
 
   it('colorize clips to the dB range', () => {
-    const lut = colormapLut('grayscale');
     const out = new Uint8ClampedArray(12);
-    colorize(Float32Array.from([-200, -50, 10]), lut, -100, 0, out);
+    colorize(
+      Float32Array.from([-200, -50, 10]),
+      colormapLut32('grayscale'),
+      -100,
+      0,
+      new Uint32Array(out.buffer),
+    );
     expect(out[0]).toBe(0);
     expect(Math.abs((out[4] ?? NaN) - 127.5)).toBeLessThanOrEqual(0.5);
     expect(out[8]).toBe(255);
@@ -82,6 +88,38 @@ describe('pixel mapping', () => {
 });
 
 describe('poolToPixels', () => {
+  it("equals a brute-force max over each pixel's frames and bins", () => {
+    const g = geom({
+      frames: 37,
+      bins: 29,
+      frameLen: 56,
+      hop: 7,
+      sampleRate: 100,
+      duration: 2.5,
+      scale: 'log',
+    });
+    const db = Float32Array.from(
+      { length: g.frames * g.bins },
+      (_, i) => Math.sin(i * 12.9898) * 50,
+    );
+    const w = 11;
+    const h = 13;
+    const px = poolToPixels(db, g, w, h);
+    for (let c = 0; c < w; c++) {
+      const m0 = frameAt(g, (c * g.duration) / w);
+      const m1 = Math.max(m0, frameAt(g, ((c + 1) * g.duration) / w) - 1);
+      for (let r = 0; r < h; r++) {
+        const a = binAt(g, freqAt(g, r / h));
+        const b = binAt(g, freqAt(g, (r + 1) / h));
+        let best = -Infinity;
+        for (let m = m0; m <= m1; m++)
+          for (let k = Math.min(a, b); k <= Math.max(a, b); k++)
+            best = Math.max(best, db[m * g.bins + k] ?? NaN);
+        expect(px[r * w + c]).toBe(best);
+      }
+    }
+  });
+
   it('keeps a one-bin, one-frame peak visible when zoomed out', () => {
     const g = geom();
     const db = new Float32Array(g.frames * g.bins).fill(-100);

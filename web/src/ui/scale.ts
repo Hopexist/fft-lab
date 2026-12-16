@@ -2,9 +2,9 @@
  * Pure display math for the spectrogram: axis ticks, pixel <-> time/frequency mapping,
  * max-pooling the (frames x bins) dB grid onto screen pixels, and colouring.
  *
- * Rendering in two stages keeps slider drags cheap: `poolToPixels` runs when the data,
- * size or frequency scale changes; `colorize` (one table lookup per pixel) runs when only
- * the dB range or colormap changes.
+ * Rendering is staged so interaction stays cheap: `poolColumns` (one pass over the grid)
+ * runs when the data or plot width changes, `poolRows` when the frequency scale or height
+ * changes, and `colorize` (one table lookup per pixel) when only the dB range or colormap does.
  */
 
 import { COLORMAP_HEX } from './colormaps';
@@ -77,24 +77,40 @@ export function binAt(g: Geometry, f: number): number {
 }
 
 /**
- * Max-pool the dB grid onto a width x height pixel grid. Column c spans times
- * [c, c+1) * duration / width; row r spans the frequencies between freqAt(r) and
- * freqAt(r+1). Each pixel takes the maximum over the frames and bins it covers, or the
- * nearest one if it covers none, so narrow lines stay visible when zoomed out.
+ * Max-pool over time: column c covers times [c, c+1) * duration / width and keeps, for
+ * every bin, the maximum over its frames (or the nearest frame if it covers none, so a
+ * one-frame event stays visible when zoomed out). Output is (width x bins), column-major.
+ * One sequential pass over the grid: this is the expensive half of pooling, and it does
+ * not depend on the frequency scale or the plot height.
  */
-export function poolToPixels(
-  db: Float32Array,
+export function poolColumns(db: Float32Array, g: Geometry, width: number): Float32Array {
+  const out = new Float32Array(width * g.bins).fill(-Infinity);
+  for (let c = 0; c < width; c++) {
+    const lo = frameAt(g, (c * g.duration) / width);
+    const hi = Math.max(lo, frameAt(g, ((c + 1) * g.duration) / width) - 1);
+    const base = c * g.bins;
+    for (let m = lo; m <= hi; m++) {
+      const row = m * g.bins;
+      for (let k = 0; k < g.bins; k++) {
+        const v = db[row + k] ?? -Infinity;
+        if (v > (out[base + k] ?? -Infinity)) out[base + k] = v;
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Max-pool the per-column spectra onto rows: row r spans the frequencies between
+ * freqAt(r) and freqAt(r+1) on the linear or log axis. Output is (height x width), row-major,
+ * ready for colorize.
+ */
+export function poolRows(
+  columns: Float32Array,
   g: Geometry,
   width: number,
   height: number,
 ): Float32Array {
-  const colLo = new Int32Array(width);
-  const colHi = new Int32Array(width);
-  for (let c = 0; c < width; c++) {
-    const lo = frameAt(g, (c * g.duration) / width);
-    colLo[c] = lo;
-    colHi[c] = Math.max(lo, frameAt(g, ((c + 1) * g.duration) / width) - 1);
-  }
   const rowLo = new Int32Array(height);
   const rowHi = new Int32Array(height);
   for (let r = 0; r < height; r++) {
@@ -105,17 +121,13 @@ export function poolToPixels(
   }
   const out = new Float32Array(width * height);
   for (let c = 0; c < width; c++) {
+    const base = c * g.bins;
     for (let r = 0; r < height; r++) {
       let best = -Infinity;
-      const m1 = colHi[c] ?? -1;
-      const k0 = rowLo[r] ?? 0;
-      const k1 = rowHi[r] ?? -1;
-      for (let m = colLo[c] ?? 0; m <= m1; m++) {
-        const row = m * g.bins;
-        for (let k = k0; k <= k1; k++) {
-          const v = db[row + k] ?? -Infinity;
-          if (v > best) best = v;
-        }
+      const k1 = base + (rowHi[r] ?? -1);
+      for (let k = base + (rowLo[r] ?? 0); k <= k1; k++) {
+        const v = columns[k] ?? -Infinity;
+        if (v > best) best = v;
       }
       out[r * width + c] = best;
     }
@@ -123,22 +135,37 @@ export function poolToPixels(
   return out;
 }
 
-/** Map pooled dB values to RGBA through the lookup table, clipping to [dbMin, dbMax]. */
+/** Both pooling passes: the (frames x bins) dB grid onto a width x height pixel grid. */
+export function poolToPixels(
+  db: Float32Array,
+  g: Geometry,
+  width: number,
+  height: number,
+): Float32Array {
+  return poolRows(poolColumns(db, g, width), g, width, height);
+}
+
+/**
+ * Map pooled dB values to packed RGBA pixels (a Uint32Array view of ImageData.data, one
+ * write per pixel) through a 256-entry table from colormapLut32, clipping to [dbMin, dbMax].
+ */
 export function colorize(
   pooled: Float32Array,
-  lut: Uint8ClampedArray,
+  lut32: Uint32Array,
   dbMin: number,
   dbMax: number,
-  out: Uint8ClampedArray,
+  out32: Uint32Array,
 ): void {
   const scale = 255 / (dbMax - dbMin);
   for (let i = 0; i < pooled.length; i++) {
-    const idx = 4 * Math.round(clamp(((pooled[i] ?? dbMin) - dbMin) * scale, 0, 255));
-    out[4 * i] = lut[idx] ?? 0;
-    out[4 * i + 1] = lut[idx + 1] ?? 0;
-    out[4 * i + 2] = lut[idx + 2] ?? 0;
-    out[4 * i + 3] = 255;
+    const idx = Math.round(clamp(((pooled[i] ?? dbMin) - dbMin) * scale, 0, 255));
+    out32[i] = lut32[idx] ?? 0;
   }
+}
+
+/** The colormap as one packed RGBA word per entry, in the platform's byte order. */
+export function colormapLut32(name: ColormapName): Uint32Array {
+  return new Uint32Array(colormapLut(name).buffer);
 }
 
 /** About `count` round ticks (steps of 1, 2 or 5 x 10^k) covering [lo, hi]. */
