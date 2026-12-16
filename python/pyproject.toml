@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 dependencies = ["numpy"]
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis", "ruff", "numpy", "scipy"]
+dev = ["pytest", "hypothesis", "ruff==0.17.6", "numpy", "scipy"]
 bench = ["scipy", "pyfftw", "matplotlib"]
 
 [tool.setuptools]
