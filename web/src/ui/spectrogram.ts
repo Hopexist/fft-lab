@@ -1,0 +1,329 @@
+/**
+ * Canvas spectrogram: an image canvas holding the coloured pixels of the plot area, under
+ * an overlay canvas with the axes, colorbar, playhead and crosshair. Moving the playhead
+ * or the cursor only repaints the overlay.
+ */
+
+import {
+  binAt,
+  colorize,
+  colormapLut,
+  formatHz,
+  frameAt,
+  freqAt,
+  linearTicks,
+  logMinFreq,
+  logTicks,
+  nyquist,
+  poolToPixels,
+  yOfFreq,
+  type ColormapName,
+  type FreqScale,
+  type Geometry,
+} from './scale';
+
+export interface SpectrogramData {
+  db: Float32Array;
+  frames: number;
+  bins: number;
+  sampleRate: number;
+  frameLen: number;
+  hop: number;
+  duration: number;
+}
+
+export interface Display {
+  dbMin: number;
+  dbMax: number;
+  colormap: ColormapName;
+  scale: FreqScale;
+}
+
+export interface Readout {
+  time: number;
+  freq: number;
+  db: number;
+}
+
+interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+const BACKGROUND = '#0e1014';
+const TEXT = '#c9d1db';
+const FRAME = 'rgba(255, 255, 255, 0.35)';
+const FONT = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
+
+function context2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D is not available in this browser');
+  return ctx;
+}
+
+export class SpectrogramView {
+  onSeek: (t: number) => void = () => undefined;
+  onReadout: (r: Readout | null) => void = () => undefined;
+  private readonly imageCtx: CanvasRenderingContext2D;
+  private readonly overlayCtx: CanvasRenderingContext2D;
+  private data: SpectrogramData | null = null;
+  private lut: Uint8ClampedArray;
+  private pooled: Float32Array | null = null;
+  private pixels: ImageData | null = null;
+  private plot: Rect = { x: 0, y: 0, w: 1, h: 1 };
+  private cssW = 1;
+  private cssH = 1;
+  private dpr = 1;
+  private playhead: number | null = null;
+  private cursor: { x: number; y: number } | null = null;
+  private message = '';
+
+  constructor(
+    private readonly root: HTMLElement,
+    private readonly image: HTMLCanvasElement,
+    private readonly overlay: HTMLCanvasElement,
+    private display: Display,
+  ) {
+    this.imageCtx = context2d(image);
+    this.overlayCtx = context2d(overlay);
+    this.lut = colormapLut(display.colormap);
+    new ResizeObserver(() => this.layout()).observe(root);
+    overlay.addEventListener('pointermove', (e) => this.point(e.offsetX, e.offsetY));
+    overlay.addEventListener('pointerdown', (e) => this.point(e.offsetX, e.offsetY));
+    overlay.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return; // keep a tapped readout on touch screens
+      this.cursor = null;
+      this.onReadout(null);
+      this.paintOverlay();
+    });
+    overlay.addEventListener('click', (e) => {
+      const t = this.timeAtX(e.offsetX);
+      if (t !== null) this.onSeek(t);
+    });
+    overlay.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      this.onSeek(Math.max(0, (this.playhead ?? 0) + (e.key === 'ArrowLeft' ? -1 : 1)));
+    });
+  }
+
+  /** Text shown in the plot area while there is no data. */
+  setMessage(text: string): void {
+    this.message = text;
+    this.paintOverlay();
+  }
+
+  setData(data: SpectrogramData): void {
+    this.data = data;
+    this.repool();
+  }
+
+  setDisplay(next: Display): void {
+    const repool = next.scale !== this.display.scale;
+    if (next.colormap !== this.display.colormap) this.lut = colormapLut(next.colormap);
+    this.display = next;
+    if (repool) this.repool();
+    else this.recolor();
+  }
+
+  setPlayhead(t: number | null): void {
+    this.playhead = t;
+    this.paintOverlay();
+  }
+
+  /** The current view (spectrogram, axes, colorbar; no playhead or cursor) as a PNG. */
+  exportPng(): Promise<Blob> {
+    const canvas = document.createElement('canvas');
+    canvas.width = this.overlay.width;
+    canvas.height = this.overlay.height;
+    const ctx = context2d(canvas);
+    ctx.fillStyle = BACKGROUND;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(
+      this.image,
+      Math.round(this.plot.x * this.dpr),
+      Math.round(this.plot.y * this.dpr),
+    );
+    this.paint(ctx, false);
+    return new Promise((resolve, reject) =>
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('PNG export failed'))), 'image/png'),
+    );
+  }
+
+  private geometry(data: SpectrogramData): Geometry {
+    return { ...data, scale: this.display.scale };
+  }
+
+  private layout(): void {
+    const box = this.root.getBoundingClientRect();
+    this.cssW = Math.max(1, box.width);
+    this.cssH = Math.max(1, box.height);
+    this.dpr = window.devicePixelRatio || 1;
+    const narrow = this.cssW < 520;
+    const left = narrow ? 46 : 58;
+    const right = narrow ? 54 : 56;
+    const top = 8;
+    const bottom = 26;
+    this.plot = {
+      x: left,
+      y: top,
+      w: Math.max(1, this.cssW - left - right),
+      h: Math.max(1, this.cssH - top - bottom),
+    };
+    this.overlay.width = Math.round(this.cssW * this.dpr);
+    this.overlay.height = Math.round(this.cssH * this.dpr);
+    Object.assign(this.image.style, {
+      left: `${this.plot.x}px`,
+      top: `${this.plot.y}px`,
+      width: `${this.plot.w}px`,
+      height: `${this.plot.h}px`,
+    });
+    this.image.width = Math.round(this.plot.w * this.dpr);
+    this.image.height = Math.round(this.plot.h * this.dpr);
+    this.repool();
+  }
+
+  private repool(): void {
+    if (!this.data) {
+      this.paintOverlay();
+      return;
+    }
+    const { width, height } = this.image;
+    this.pooled = poolToPixels(this.data.db, this.geometry(this.data), width, height);
+    this.pixels = this.imageCtx.createImageData(width, height);
+    this.recolor();
+  }
+
+  private recolor(): void {
+    if (this.pooled && this.pixels) {
+      const { dbMin, dbMax } = this.display;
+      colorize(this.pooled, this.lut, dbMin, dbMax, this.pixels.data);
+      this.imageCtx.putImageData(this.pixels, 0, 0);
+    }
+    this.paintOverlay();
+  }
+
+  private point(px: number, py: number): void {
+    this.cursor = { x: px, y: py };
+    this.onReadout(this.readoutAt(px, py));
+    this.paintOverlay();
+  }
+
+  private inside(px: number, py: number): boolean {
+    const { x, y, w, h } = this.plot;
+    return px >= x && px <= x + w && py >= y && py <= y + h;
+  }
+
+  private readoutAt(px: number, py: number): Readout | null {
+    if (!this.data || !this.inside(px, py)) return null;
+    const g = this.geometry(this.data);
+    const time = ((px - this.plot.x) / this.plot.w) * g.duration;
+    const m = frameAt(g, time);
+    const k = binAt(g, freqAt(g, (py - this.plot.y) / this.plot.h));
+    return { time, freq: (k * g.sampleRate) / g.frameLen, db: this.data.db[m * g.bins + k] ?? NaN };
+  }
+
+  private timeAtX(px: number): number | null {
+    if (!this.data || px < this.plot.x || px > this.plot.x + this.plot.w) return null;
+    return ((px - this.plot.x) / this.plot.w) * this.data.duration;
+  }
+
+  private paintOverlay(): void {
+    this.overlayCtx.setTransform(1, 0, 0, 1, 0, 0);
+    this.overlayCtx.clearRect(0, 0, this.overlay.width, this.overlay.height);
+    this.paint(this.overlayCtx, true);
+  }
+
+  /** Axes, labels and colorbar; plus playhead and crosshair when `live`. */
+  private paint(ctx: CanvasRenderingContext2D, live: boolean): void {
+    const { x, y, w, h } = this.plot;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.font = FONT;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = FRAME;
+    ctx.fillStyle = TEXT;
+    ctx.strokeRect(x - 0.5, y - 0.5, w + 1, h + 1);
+    if (!this.data) {
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(this.message, x + w / 2, y + h / 2);
+      return;
+    }
+    const g = this.geometry(this.data);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    const tTicks = linearTicks(0, g.duration, Math.max(2, Math.floor(w / 90)));
+    const step = (tTicks[1] ?? 1) - (tTicks[0] ?? 0);
+    for (const t of tTicks) {
+      const px = Math.round(x + (t / g.duration) * w) + 0.5;
+      this.line(ctx, px, y + h, px, y + h + 4);
+      ctx.fillText(`${t.toFixed(step < 1 ? 1 : 0)} s`, px, y + h + 7);
+    }
+
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    const fTicks =
+      g.scale === 'linear'
+        ? linearTicks(0, nyquist(g), Math.max(2, Math.floor(h / 45)))
+        : logTicks(logMinFreq(g), nyquist(g));
+    let lastY = Infinity;
+    for (const f of fTicks) {
+      const py = Math.round(y + yOfFreq(g, f) * h) + 0.5;
+      this.line(ctx, x - 4, py, x, py);
+      if (lastY - py >= 14) {
+        ctx.fillText(formatHz(f), x - 6, py);
+        lastY = py;
+      }
+    }
+
+    const cx = x + w + 10;
+    for (let i = 0; i < h; i++) {
+      const idx = 4 * Math.round(255 * (1 - i / Math.max(1, h - 1)));
+      ctx.fillStyle = `rgb(${this.lut[idx] ?? 0}, ${this.lut[idx + 1] ?? 0}, ${this.lut[idx + 2] ?? 0})`;
+      ctx.fillRect(cx, y + i, 10, 1);
+    }
+    ctx.strokeRect(cx - 0.5, y - 0.5, 11, h + 1);
+    ctx.fillStyle = TEXT;
+    ctx.textAlign = 'left';
+    const { dbMin, dbMax } = this.display;
+    for (const v of linearTicks(dbMin, dbMax, Math.max(2, Math.floor(h / 60)))) {
+      const py = Math.round(y + ((dbMax - v) / (dbMax - dbMin)) * h) + 0.5;
+      this.line(ctx, cx + 10, py, cx + 14, py);
+      ctx.fillText(String(v), cx + 16, py);
+    }
+    ctx.textBaseline = 'top';
+    ctx.fillText('dB', cx + 16, y + h + 7);
+
+    if (!live) return;
+    if (this.playhead !== null) {
+      const px = Math.round(x + (Math.min(this.playhead, g.duration) / g.duration) * w) + 0.5;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.5;
+      this.line(ctx, px, y, px, y + h);
+    }
+    if (this.cursor && this.inside(this.cursor.x, this.cursor.y)) {
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      this.line(ctx, this.cursor.x, y, this.cursor.x, y + h);
+      this.line(ctx, x, this.cursor.y, x + w, this.cursor.y);
+      ctx.setLineDash([]);
+    }
+  }
+
+  private line(
+    ctx: CanvasRenderingContext2D,
+    x0: number,
+    y0: number,
+    x1: number,
+    y1: number,
+  ): void {
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+  }
+}

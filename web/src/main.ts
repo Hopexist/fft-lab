@@ -1,4 +1,324 @@
-const app = document.querySelector<HTMLElement>('#app');
-if (app) {
-  app.textContent = 'fft-lab: the spectrogram visualizer arrives in Phase 5.';
+import './style.css';
+import type { WindowName } from './dsp/windows';
+import { decodeAudio, Player } from './ui/audio';
+import { formatClock, type ColormapName, type FreqScale } from './ui/scale';
+import { SpectrogramView, type Display } from './ui/spectrogram';
+import type { StftRequest, StftResponse } from './workers/fft.worker';
+
+const SAMPLES = [
+  { id: 'linear-chirp', label: 'Linear chirp' },
+  { id: 'log-chirp', label: 'Log chirp' },
+  { id: 'chord', label: 'Chord + harmonics' },
+  { id: 'am-fm', label: 'AM/FM tone' },
+] as const;
+const FILE_OPTION = 'file';
+const READOUT_HINT = 'Point at the spectrogram to read time, frequency and level.';
+
+function byId<T extends HTMLElement>(id: string, type: new () => T): T {
+  const el = document.getElementById(id);
+  if (!(el instanceof type)) throw new Error(`#${id} is missing or not a ${type.name}`);
+  return el;
 }
+
+const ui = {
+  sample: byId('sample', HTMLSelectElement),
+  open: byId('open', HTMLButtonElement),
+  file: byId('file', HTMLInputElement),
+  route: byId('route', HTMLParagraphElement),
+  progress: byId('progress', HTMLProgressElement),
+  readout: byId('readout', HTMLParagraphElement),
+  play: byId('play', HTMLButtonElement),
+  clock: byId('clock', HTMLSpanElement),
+  export: byId('export', HTMLButtonElement),
+  fftSize: byId('fft-size', HTMLSelectElement),
+  overlap: byId('overlap', HTMLSelectElement),
+  window: byId('window', HTMLSelectElement),
+  dbMin: byId('db-min', HTMLInputElement),
+  dbMax: byId('db-max', HTMLInputElement),
+  dbMinOut: byId('db-min-out', HTMLOutputElement),
+  dbMaxOut: byId('db-max-out', HTMLOutputElement),
+  colormap: byId('colormap', HTMLSelectElement),
+  repo: byId('repo', HTMLAnchorElement),
+};
+
+function display(): Display {
+  const scale = document.querySelector<HTMLInputElement>('input[name="scale"]:checked');
+  return {
+    dbMin: Number(ui.dbMin.value),
+    dbMax: Number(ui.dbMax.value),
+    colormap: ui.colormap.value as ColormapName,
+    scale: (scale?.value ?? 'linear') as FreqScale,
+  };
+}
+
+function analysis(): { frameLen: number; hop: number; window: WindowName } {
+  const frameLen = Number(ui.fftSize.value);
+  const hop = Math.max(1, Math.round(frameLen * (1 - Number(ui.overlap.value))));
+  return { frameLen, hop, window: ui.window.value as WindowName };
+}
+
+const view = new SpectrogramView(
+  byId('plot', HTMLDivElement),
+  byId('image', HTMLCanvasElement),
+  byId('overlay', HTMLCanvasElement),
+  display(),
+);
+const player = new Player();
+
+// --- audio source --------------------------------------------------------------------
+
+interface Clip {
+  name: string;
+  samples: Float32Array;
+  sampleRate: number;
+  duration: number;
+}
+let clip: Clip | null = null;
+let userFile: File | null = null;
+let loadToken = 0;
+
+async function load(name: string, bytes: () => Promise<ArrayBuffer>): Promise<void> {
+  const token = ++loadToken;
+  ui.route.textContent = `Loading ${name}…`;
+  if (!clip) view.setMessage('Loading…');
+  try {
+    const audio = await decodeAudio(await bytes());
+    if (token !== loadToken) return; // a newer load started meanwhile
+    clip = { name, samples: audio.samples, sampleRate: audio.sampleRate, duration: audio.duration };
+    player.load(audio.buffer);
+    ui.play.disabled = false;
+    ui.export.disabled = false;
+    updateTransport();
+    startStft();
+  } catch (err) {
+    if (token !== loadToken) return;
+    const reason = err instanceof Error ? err.message : String(err);
+    ui.route.textContent = `Could not load ${name}: ${reason}`;
+    if (!clip) view.setMessage('No audio loaded');
+  }
+}
+
+function loadSample(id: string): void {
+  const entry = SAMPLES.find((s) => s.id === id);
+  if (!entry) return;
+  void load(entry.label, async () => {
+    const res = await fetch(`${import.meta.env.BASE_URL}samples/${id}.wav`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.arrayBuffer();
+  });
+}
+
+function loadFile(file: File): void {
+  userFile = file;
+  let option = ui.sample.querySelector<HTMLOptionElement>(`option[value="${FILE_OPTION}"]`);
+  if (!option) {
+    option = new Option('', FILE_OPTION);
+    ui.sample.append(option);
+  }
+  option.textContent = `Your file: ${file.name}`;
+  ui.sample.value = FILE_OPTION;
+  void load(file.name, () => file.arrayBuffer());
+}
+
+for (const s of SAMPLES) ui.sample.append(new Option(s.label, s.id));
+ui.sample.addEventListener('change', () => {
+  if (ui.sample.value === FILE_OPTION) {
+    if (userFile) loadFile(userFile);
+  } else {
+    loadSample(ui.sample.value);
+  }
+});
+ui.open.addEventListener('click', () => ui.file.click());
+ui.file.addEventListener('change', () => {
+  const file = ui.file.files?.[0];
+  if (file) loadFile(file);
+  ui.file.value = '';
+});
+
+document.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  document.body.classList.add('dragging');
+});
+document.addEventListener('dragleave', (e) => {
+  if (e.relatedTarget === null) document.body.classList.remove('dragging');
+});
+document.addEventListener('drop', (e) => {
+  e.preventDefault();
+  document.body.classList.remove('dragging');
+  const file = e.dataTransfer?.files[0];
+  if (file) loadFile(file);
+});
+
+// --- STFT in the worker --------------------------------------------------------------
+
+let worker: Worker | null = null;
+let busy = false;
+let jobId = 0;
+let job: (Clip & { frameLen: number; hop: number }) | null = null;
+
+function spawnWorker(): Worker {
+  const w = new Worker(new URL('./workers/fft.worker.ts', import.meta.url), { type: 'module' });
+  w.onmessage = (e: MessageEvent<StftResponse>) => onWorkerMessage(e.data);
+  w.onerror = (e) => {
+    busy = false;
+    ui.progress.hidden = true;
+    ui.route.textContent = `STFT worker failed: ${e.message}`;
+  };
+  return w;
+}
+
+/** (Re)compute the spectrogram; a run still in progress is cancelled by killing its worker. */
+function startStft(): void {
+  if (!clip) return;
+  if (busy && worker) {
+    worker.terminate();
+    worker = null;
+  }
+  worker ??= spawnWorker();
+  const { frameLen, hop, window } = analysis();
+  const samples = clip.samples.slice(); // transferred to the worker; the page keeps its copy
+  const request: StftRequest = { id: ++jobId, samples, frameLen, hop, window };
+  job = { ...clip, frameLen, hop };
+  busy = true;
+  ui.progress.value = 0;
+  ui.progress.hidden = false;
+  ui.route.textContent = `Computing ${frameLen}-point STFT…`;
+  worker.postMessage(request, [samples.buffer]);
+}
+
+function onWorkerMessage(msg: StftResponse): void {
+  if (msg.id !== jobId || !job) return;
+  if (msg.type === 'progress') {
+    ui.progress.value = msg.fraction;
+    return;
+  }
+  busy = false;
+  ui.progress.hidden = true;
+  if (msg.type === 'error') {
+    ui.route.textContent = `STFT failed: ${msg.message}`;
+    return;
+  }
+  const { sampleRate, duration, frameLen, hop } = job;
+  view.setData({
+    db: msg.db,
+    frames: msg.frames,
+    bins: msg.bins,
+    sampleRate,
+    frameLen,
+    hop,
+    duration,
+  });
+  const frames = msg.frames.toLocaleString('en-US');
+  ui.route.textContent = `${msg.route} · hop ${hop} · ${frames} frames · STFT ${Math.round(msg.ms)} ms`;
+}
+
+for (const el of [ui.fftSize, ui.overlap, ui.window]) el.addEventListener('change', startStft);
+
+// --- display controls ----------------------------------------------------------------
+
+const MIN_DB_SPAN = 10;
+
+function onDbInput(changed: 'min' | 'max'): void {
+  let lo = Number(ui.dbMin.value);
+  let hi = Number(ui.dbMax.value);
+  if (hi - lo < MIN_DB_SPAN) {
+    if (changed === 'min') {
+      hi = lo + MIN_DB_SPAN;
+      ui.dbMax.value = String(hi);
+    } else {
+      lo = hi - MIN_DB_SPAN;
+      ui.dbMin.value = String(lo);
+    }
+  }
+  ui.dbMinOut.value = `${lo} dB`;
+  ui.dbMaxOut.value = `${hi} dB`;
+  view.setDisplay(display());
+}
+
+ui.dbMin.addEventListener('input', () => onDbInput('min'));
+ui.dbMax.addEventListener('input', () => onDbInput('max'));
+ui.colormap.addEventListener('change', () => view.setDisplay(display()));
+for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="scale"]')) {
+  radio.addEventListener('change', () => view.setDisplay(display()));
+}
+
+// --- playback ------------------------------------------------------------------------
+
+function updateTransport(): void {
+  ui.play.textContent = player.playing ? '❚❚ Pause' : '▶ Play';
+  ui.clock.textContent = `${formatClock(player.position)} / ${formatClock(player.duration)}`;
+  view.setPlayhead(player.ready ? player.position : null);
+}
+
+function tick(): void {
+  updateTransport();
+  if (player.playing) requestAnimationFrame(tick);
+}
+
+function togglePlay(): void {
+  if (!player.ready) return;
+  if (player.playing) {
+    player.pause();
+  } else {
+    player.play();
+    requestAnimationFrame(tick);
+  }
+  updateTransport();
+}
+
+player.onEnded = updateTransport;
+ui.play.addEventListener('click', togglePlay);
+view.onSeek = (t) => {
+  player.seek(t);
+  updateTransport();
+};
+view.onReadout = (r) => {
+  ui.readout.textContent = r
+    ? `t ${r.time.toFixed(2)} s · f ${Math.round(r.freq).toLocaleString('en-US')} Hz · ${r.db.toFixed(1)} dB`
+    : READOUT_HINT;
+};
+
+document.addEventListener('keydown', (e) => {
+  if (e.code !== 'Space' || e.repeat) return;
+  const t = e.target;
+  const interactive =
+    t instanceof HTMLInputElement ||
+    t instanceof HTMLSelectElement ||
+    t instanceof HTMLButtonElement ||
+    (t instanceof HTMLElement && t.tagName === 'SUMMARY');
+  if (interactive) return; // those handle Space themselves
+  e.preventDefault();
+  togglePlay();
+});
+
+// --- export --------------------------------------------------------------------------
+
+async function exportPng(): Promise<void> {
+  if (!clip) return;
+  const blob = await view.exportPng();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const base = clip.name.replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '-');
+  a.download = `${base}-N${analysis().frameLen}.png`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+}
+
+ui.export.addEventListener('click', () => {
+  exportPng().catch((err: unknown) => {
+    ui.route.textContent = `Export failed: ${err instanceof Error ? err.message : String(err)}`;
+  });
+});
+
+// --- start-up ------------------------------------------------------------------------
+
+if (import.meta.env.VITE_REPO_URL) {
+  ui.repo.href = import.meta.env.VITE_REPO_URL;
+  ui.repo.hidden = false;
+}
+if (window.matchMedia('(min-width: 900px)').matches) {
+  for (const d of document.querySelectorAll('details')) d.open = true;
+}
+ui.readout.textContent = READOUT_HINT;
+onDbInput('min');
+loadSample(SAMPLES[0].id);
