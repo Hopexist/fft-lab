@@ -3,9 +3,9 @@ import prettier from 'eslint-config-prettier';
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
-// Hot paths: forward/inverse methods and module functions named *Kernel.
+// Hot paths: forward/inverse methods and functions or methods named *Kernel.
 const HOT_PATH =
-  ':matches(MethodDefinition[key.name=/^(forward|inverse)$/], FunctionDeclaration[id.name=/Kernel$/])';
+  ':matches(MethodDefinition[key.name=/^(forward|inverse)$|Kernel$/], FunctionDeclaration[id.name=/Kernel$/])';
 
 export default defineConfig(
   { ignores: ['dist/', 'node_modules/'] },
