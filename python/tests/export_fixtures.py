@@ -40,19 +40,23 @@ def main() -> None:
     for n in sizes:
         x = rng.standard_normal(n) + 1j * rng.standard_normal(n)
         X = checked(fftlab.fft(x), np.fft.fft(x), f"fft N={n}")
-        complex_cases.append({
-            "n": n,
-            "route": repr(plan(n)),
-            "input": {"re": x.real.tolist(), "im": x.imag.tolist()},
-            "output": {"re": X.real.tolist(), "im": X.imag.tolist()},
-        })
+        complex_cases.append(
+            {
+                "n": n,
+                "route": repr(plan(n)),
+                "input": {"re": x.real.tolist(), "im": x.imag.tolist()},
+                "output": {"re": X.real.tolist(), "im": X.imag.tolist()},
+            }
+        )
         r = rng.standard_normal(n)
         R = checked(fftlab.rfft(r), np.fft.rfft(r), f"rfft N={n}")
-        real_cases.append({
-            "n": n,
-            "input": {"x": r.tolist()},
-            "output": {"re": R.real.tolist(), "im": R.imag.tolist()},
-        })
+        real_cases.append(
+            {
+                "n": n,
+                "input": {"x": r.tolist()},
+                "output": {"re": R.real.tolist(), "im": R.imag.tolist()},
+            }
+        )
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     header = {"generator": "python/tests/export_fixtures.py", "seed": SEED, "tolerance": 1e-9}
