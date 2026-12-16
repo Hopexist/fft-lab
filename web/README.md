@@ -12,11 +12,11 @@ npm run dev
 
 Generated files (regenerate from `python/` with the dev venv):
 
-| File | Script |
-| --- | --- |
-| `tests/fixtures/*.json` | `python tests/export_fixtures.py` |
-| `public/samples/*.wav` | `python -m tools.make_samples` |
-| `src/ui/colormaps.ts` | `python -m tools.export_colormaps` (needs matplotlib) |
+| File                    | Script                                                |
+| ----------------------- | ----------------------------------------------------- |
+| `tests/fixtures/*.json` | `python tests/export_fixtures.py`                     |
+| `public/samples/*.wav`  | `python -m tools.make_samples`                        |
+| `src/ui/colormaps.ts`   | `python -m tools.export_colormaps` (needs matplotlib) |
 
 ## Spectrogram page
 
