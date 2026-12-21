@@ -54,7 +54,7 @@ const NATIVE_IMPLS: Record<string, { label: string; color: string }> = {
   numpy: { label: 'numpy.fft', color: SERIES_COLORS[1] ?? '' },
   scipy: { label: 'scipy.fft', color: SERIES_COLORS[2] ?? '' },
   fftw: { label: 'FFTW (pyfftw)', color: SERIES_COLORS[3] ?? '' },
-  'fftlab-stockham': { label: 'fftlab Stockham', color: SERIES_COLORS[4] ?? '' },
+  'fftlab-radix2': { label: 'fftlab radix-2', color: SERIES_COLORS[4] ?? '' },
   'python-loops': { label: 'pure-Python loops', color: SERIES_COLORS[5] ?? '' },
 };
 
