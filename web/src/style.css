@@ -472,7 +472,110 @@ table.data th {
   margin: 0;
 }
 
+/* --- Explainer tab ---------------------------------------------------------------- */
+
+.bf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+  gap: 16px 24px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.bf-scroll {
+  overflow-x: auto;
+}
+
+.butterfly {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.butterfly text {
+  font-size: 13px;
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+}
+
+.bf-head {
+  fill: var(--muted);
+}
+
+.bf-head.on,
+.bf-in.on {
+  fill: var(--accent);
+  font-weight: 600;
+}
+
+.bf-in,
+.bf-out {
+  fill: var(--text);
+}
+
+.bf-node {
+  fill: var(--muted);
+}
+
+.bf-stage line {
+  stroke: #2f3540;
+  stroke-width: 1.5;
+}
+
+.bf-stage.on line {
+  stroke: var(--accent);
+  stroke-opacity: 0.55;
+}
+
+.bf-stage.on .bf.sel line {
+  stroke: var(--text);
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+}
+
+.bf-tw {
+  fill: var(--muted);
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 4px;
+}
+
+.bf.sel .bf-tw {
+  fill: var(--text);
+}
+
+.bf-hit {
+  fill: transparent;
+}
+
+.bf:focus {
+  outline: none;
+}
+
+.bf:focus-visible .bf-hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.bf-detail p {
+  margin: 0 0 8px;
+}
+
+.formula {
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+.tw sub,
+.tw sup {
+  font-size: 0.7em;
+}
+
 @media (max-width: 899px) {
+  .bf-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .chart-plot {
     height: 240px;
   }
