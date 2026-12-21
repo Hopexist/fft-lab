@@ -15,6 +15,8 @@ export interface Series {
   points: ReadonlyArray<readonly [number, number]>;
   /** Which x values the line runs through (default: all); the rest are lone markers. */
   joined?: (x: number) => boolean;
+  /** Draw a marker at each point (default true; off for dense signal plots). */
+  markers?: boolean;
 }
 
 export interface Axis {
@@ -23,6 +25,8 @@ export interface Axis {
   /** 'pow2' puts ticks on powers of two (FFT sizes); 'decimal' on 1-2-5 x 10^k. */
   ticks: 'pow2' | 'decimal';
   format(v: number): string;
+  /** Fixed range instead of fitting the data. */
+  domain?: readonly [number, number];
 }
 
 /** Dark-surface categorical colours, in fixed order (checked for colour-blind separation). */
@@ -83,6 +87,7 @@ export function extent(
     }
   }
   if (!(hi >= lo)) return null;
+  if (axis.domain) return [axis.domain[0], axis.domain[1]];
   if (axis.log) {
     if (axis.ticks === 'decimal')
       return [10 ** Math.floor(Math.log10(lo)), 10 ** Math.ceil(Math.log10(hi) + 1e-9)];
@@ -90,7 +95,7 @@ export function extent(
     return [lo / pad, hi * pad];
   }
   const pad = (hi - lo) * 0.05 || 1;
-  return [Math.min(0, lo), hi + pad];
+  return [lo < 0 ? lo - pad : 0, hi + pad];
 }
 
 function el<K extends keyof SVGElementTagNameMap>(
@@ -219,7 +224,7 @@ export class LineChart {
         },
         marks,
       );
-      for (const [px, py] of pts) {
+      for (const [px, py] of s.markers === false ? [] : pts) {
         el('circle', { cx: sx(px), cy: sy(py), r: 4, fill: s.color, class: 'chart-dot' }, marks);
       }
       const last = line[line.length - 1] ?? pts[pts.length - 1];
@@ -263,7 +268,7 @@ export class LineChart {
       .sort((a, b) => sy(a.v) - sy(b.v));
     this.tooltip.replaceChildren();
     const head = document.createElement('strong');
-    head.textContent = `N = ${best.toLocaleString('en-US')}`;
+    head.textContent = `${this.x.label}: ${this.x.format(best)}`;
     this.tooltip.append(head);
     for (const { s, v } of rows) {
       const row = document.createElement('div');

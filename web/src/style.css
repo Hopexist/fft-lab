@@ -556,6 +556,59 @@ table.data th {
   stroke-width: 2;
 }
 
+.sig-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px 20px;
+  margin-top: 8px;
+}
+
+.tone {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 12px 12px;
+}
+
+.tone legend {
+  margin: 0;
+  padding: 0 4px;
+}
+
+.tone legend label.inline {
+  margin: 0;
+  font-weight: 600;
+}
+
+.tone .field label {
+  margin-top: 6px;
+}
+
+.tone input[type='number'] {
+  font: inherit;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 8px;
+  color: var(--text);
+  background: #1f242d;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.tone > label.inline {
+  margin-top: 12px;
+}
+
+.key {
+  margin: 8px 0 0;
+  font-size: 0.87rem;
+}
+
+.key-item {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 16px;
+}
+
 .bf-detail p {
   margin: 0 0 8px;
 }
