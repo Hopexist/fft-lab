@@ -170,7 +170,15 @@ What the measurement shows (numbers from `python/benchmarks/results/error_growth
 
 - **The FFTs follow ε·√log₂N.** The guide line in the plot has coefficient 1 and is not fitted. Stockham lies on it from N = 2¹³ upward. At 2¹⁶ the error is 4.7·10⁻¹⁶, about four units of roundoff.
 - **Radix-2 is about 25% worse than Stockham.** Stockham does most of the work in radix-4 stages: half as many stages, so fewer roundings per output.
-- **numpy (pocketfft) is about 1.5× more accurate than fftlab.** I have not traced the cause. Likely candidates, not verified here: pocketfft uses higher radices (fewer stages) and its own carefully rounded twiddle tables.
+- **numpy (pocketfft) is about 1.5× more accurate than fftlab, and the twiddles explain all of it.** `np.exp(-2j·π·m/size)` first rounds the angle, then rounds cos and sin of the rounded angle. That leaves about half the twiddles not correctly rounded: RMS error 1.03 ε, worst 5.9 ε. `python/benchmarks/twiddle_check.py` copies a plan, swaps in mpmath-exact twiddles rounded once to float64, and measures again on the same inputs. The library code is unchanged:
+
+  | N | fftlab | fftlab, exact twiddles | numpy.fft |
+  |---|---|---|---|
+  | 2⁸ | 2.5e-16 | 1.7e-16 | 1.8e-16 |
+  | 2¹² | 3.7e-16 | 2.1e-16 | 2.4e-16 |
+  | 2¹⁶ | 4.7e-16 | 2.5e-16 | 3.1e-16 |
+
+  With exact twiddles fftlab is slightly *more* accurate than numpy. A likely fix, not yet tried, is to evaluate only angles in [0, π/4] and get the rest by exact symmetries, as pocketfft and FFTW do. The FFT code is unchanged in this phase.
 - **The sequential naive DFT grows like √N**, as the theory says. From N = 1024 to 4096, √N doubles and so does the error (1.1 → 2.2·10⁻¹⁵), about 6× the FFT's error at that size.
 - **The naive DFT as fftlab actually computes it does not.** `naive_dft.dft` is one matrix product, and the BLAS kernel behind it sums in blocks with several partial accumulators. Its error levels off near 8·10⁻¹⁶ from N = 1024. Summation order, not just the algorithm, sets the error. The O(N) bound is a worst case for one particular order.
 - **Bluestein costs accuracy.** Prime N from 17 to 2053 measure 5·10⁻¹⁶ to 1·10⁻¹⁵, 2–3× the Stockham error at a similar N. Each output goes through a chirp multiply, two FFTs of size M ≥ 2N, the kernel multiply and a second chirp, so it collects more roundings.
