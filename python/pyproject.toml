@@ -12,7 +12,7 @@ dependencies = ["numpy"]
 
 [project.optional-dependencies]
 dev = ["pytest", "hypothesis", "ruff==0.17.6", "numpy", "scipy"]
-bench = ["scipy", "pyfftw", "matplotlib"]
+bench = ["scipy", "pyfftw", "matplotlib", "mpmath"]
 
 [tool.setuptools]
 packages = ["fftlab"]
