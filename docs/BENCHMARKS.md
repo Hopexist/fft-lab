@@ -148,6 +148,34 @@ fftlab is a correct, readable, plan-based implementation of the standard algorit
 
 It's tested against the naive DFT and `numpy.fft` to 1e-10. Vectorizing each stage makes it up to 24× faster than the same algorithm written as Python loops, from N ≈ 8,192 up. Below N = 64 the loops win. That's the most NumPy can offer without fusing operations; the rest of the gap to FFTW is compiled code, SIMD and cache behaviour, which the TypeScript port (Phase 4) and the WASM/SIMD stretch goal are designed to explore.
 
+## In the browser
+
+The site's Benchmark tab times my TypeScript FFT against fft.js (plain JavaScript, float64) and KissFFT (the C library compiled to WebAssembly by kissfft-wasm, float32) on the visitor's machine. FFTW and NumPy can't run there, which is why the native numbers above come from Python.
+
+Method, in a Web Worker:
+- every library transforms the same seeded random input, and its output is checked against mine before it is timed;
+- 3 warm-up calls, then calls are batched until one batch lasts at least 20 ms, because browsers round `performance.now()` to about 100 µs without cross-origin isolation (which GitHub Pages can't turn on);
+- the median of up to 30 batches, fewer when a single batch is slow (2 s budget per size).
+
+One run on the machine above, in Microsoft Edge 159, complex input (time per transform):
+
+| N | fftlab (mine) | fft.js | KissFFT (WASM, float32) |
+| --- | --- | --- | --- |
+| 64 | 2.1 µs | 1.5 µs | 0.86 µs |
+| 256 | 8.5 µs | 6.5 µs | 3.8 µs |
+| 1,000 | 45 µs | not supported | 19 µs |
+| 1,024 | 41 µs | 30 µs | 18 µs |
+| 4,096 | 212 µs | 143 µs | 79 µs |
+| 10,007 (prime) | 7.8 ms | not supported | 320 ms (6 runs) |
+| 16,384 | 1.1 ms | 670 µs | 372 µs |
+| 65,536 | 5.0 ms | 3.2 ms | 1.8 ms |
+
+What it shows:
+- On powers of 2, fft.js is about 1.3–1.6× faster than mine and KissFFT about 2.2–3.0× faster. KissFFT also works in float32, so it moves half the data, and its error against mine is about 1e-7 rather than 1e-16; the chart labels each library's precision for that reason.
+- For powers of 4, fft.js returns exactly the same bits as my Stockham radix-4 code: same algorithm, same arithmetic order.
+- On a prime, Bluestein wins by a lot: KissFFT's generic butterfly is O(N·p), so N = 10,007 takes 41× longer than my chirp-z route.
+- These are one browser on one machine. Results move between browsers and runs; the tab exists so you can measure your own.
+
 ## Reproducing
 
 ```bash

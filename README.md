@@ -9,7 +9,7 @@ Fast Fourier Transforms built from first principles: a tested Python library (`f
 - [x] Phase 3: Python STFT + benchmarks
 - [x] Phase 4: TypeScript FFT core (web)
 - [x] Phase 5: Spectrogram visualizer (web)
-- [ ] Phase 6: In-browser benchmark page + algorithm explainer
+- [x] Phase 6: In-browser benchmark page + algorithm explainer
 - [ ] Phase 7: CI/CD, GitHub Pages, polish
 
 The full spec is in [FFT_PROJECT_PROMPT.md](FFT_PROJECT_PROMPT.md).
