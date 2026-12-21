@@ -12,7 +12,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230e1014'/%3E%3Cpath d='M2 13 L6 9 L9 11 L14 3' stroke='%238ab4ff' stroke-width='2' fill='none'/%3E%3C/svg%3E"
     />
-    <title>fft-lab · spectrogram</title>
+    <title>fft-lab</title>
   </head>
   <body>
     <header class="site">
@@ -24,12 +24,14 @@
         </p>
       </div>
       <nav aria-label="Site">
-        <span class="tab" aria-current="page">Spectrogram</span>
+        <a class="tab" href="#spectrogram" aria-current="page">Spectrogram</a>
+        <a class="tab" href="#benchmark">Benchmark</a>
+        <a class="tab" href="#explainer">Explainer</a>
         <a id="repo" class="repo" hidden>GitHub</a>
       </nav>
     </header>
 
-    <main class="layout">
+    <main id="tab-spectrogram" class="layout">
       <section class="source panel" aria-labelledby="source-label">
         <label id="source-label" for="sample">Audio</label>
         <div class="row">
@@ -117,6 +119,8 @@
         </details>
       </div>
     </main>
+    <main id="tab-benchmark" class="tab-page" hidden></main>
+    <main id="tab-explainer" class="tab-page" hidden></main>
     <div class="drop-hint" aria-hidden="true">Drop audio to analyze it</div>
     <script type="module" src="/src/main.ts"></script>
   </body>

@@ -109,6 +109,7 @@ function loadSample(id: string): void {
 }
 
 function loadFile(file: File): void {
+  if (currentTab() !== 'spectrogram') location.hash = 'spectrogram';
   userFile = file;
   let option = ui.sample.querySelector<HTMLOptionElement>(`option[value="${FILE_OPTION}"]`);
   if (!option) {
@@ -303,7 +304,7 @@ view.onReadout = (r) => {
 };
 
 document.addEventListener('keydown', (e) => {
-  if (e.code !== 'Space' || e.repeat) return;
+  if (e.code !== 'Space' || e.repeat || currentTab() !== 'spectrogram') return;
   const t = e.target;
   const interactive =
     t instanceof HTMLInputElement ||
@@ -334,6 +335,53 @@ ui.export.addEventListener('click', () => {
   });
 });
 
+// --- tabs --------------------------------------------------------------------------
+
+const TABS = ['spectrogram', 'benchmark', 'explainer'] as const;
+type TabId = (typeof TABS)[number];
+/** The other tabs load on first visit, so the spectrogram page never downloads them. */
+const LAZY_TABS: Record<
+  Exclude<TabId, 'spectrogram'>,
+  () => Promise<{ mount(root: HTMLElement): void }>
+> = {
+  benchmark: () => import('./ui/benchmark'),
+  explainer: () => import('./ui/explainer'),
+};
+const mounted = new Set<TabId>(['spectrogram']);
+
+function currentTab(): TabId {
+  return TABS.find((t) => `#${t}` === location.hash) ?? 'spectrogram';
+}
+
+function showTab(): void {
+  const tab = currentTab();
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('nav .tab')) {
+    if (link.hash === `#${tab}`) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  for (const t of TABS) byId(`tab-${t}`, HTMLElement).hidden = t !== tab;
+  document.title = `fft-lab · ${tab}`;
+  if (tab !== 'spectrogram' && player.playing) {
+    player.pause();
+    updateTransport();
+  }
+  if (tab === 'spectrogram' || mounted.has(tab)) return;
+  mounted.add(tab);
+  const root = byId(`tab-${tab}`, HTMLElement);
+  root.textContent = 'Loading…';
+  LAZY_TABS[tab]()
+    .then((m) => {
+      root.textContent = '';
+      m.mount(root);
+    })
+    .catch((err: unknown) => {
+      mounted.delete(tab);
+      root.textContent = `Could not load this tab: ${err instanceof Error ? err.message : String(err)}`;
+    });
+}
+
+window.addEventListener('hashchange', showTab);
+
 // --- start-up ------------------------------------------------------------------------
 
 if (import.meta.env.VITE_REPO_URL) {
@@ -345,4 +393,5 @@ if (window.matchMedia('(min-width: 900px)').matches) {
 }
 ui.readout.textContent = READOUT_HINT;
 onDbInput('min');
+showTab();
 loadSample(SAMPLES[0].id);

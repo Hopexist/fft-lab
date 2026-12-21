@@ -188,6 +188,7 @@ export class SpectrogramView {
 
   private layout(): void {
     const box = this.root.getBoundingClientRect();
+    if (box.width === 0) return; // tab hidden: keep the current image until it is shown again
     this.cssW = Math.max(1, box.width);
     this.cssH = Math.max(1, box.height);
     this.dpr = window.devicePixelRatio || 1;

@@ -19,21 +19,30 @@ export default defineConfig(
       'no-restricted-imports': [
         'error',
         {
-          paths: [
-            'fft.js',
-            'fft-js',
-            'fftw-js',
-            'kissfft-js',
-            'ndarray-fft',
-            'fourier-transform',
-            'dsp.js',
-          ].map((name) => ({
-            name,
-            message: 'No FFT libraries in src/: they belong in tests and benchmarks only.',
-          })),
+          patterns: [
+            {
+              group: [
+                'fft.js',
+                'fft.js/*',
+                'kissfft-wasm',
+                'kissfft-wasm/*',
+                'fft-js',
+                'fftw-js',
+                'kissfft-js',
+                'ndarray-fft',
+                'fourier-transform',
+                'dsp.js',
+              ],
+              message: 'FFT libraries are for benchmarks only: import them from src/bench/.',
+            },
+          ],
         },
       ],
     },
+  },
+  {
+    files: ['src/bench/**/*.ts'],
+    rules: { 'no-restricted-imports': 'off' },
   },
   {
     files: ['src/fft/**/*.ts'],
