@@ -41,6 +41,25 @@ describe('signal builder', () => {
     expect((rect[quiet] ?? 0) - (rect[quiet - 3] ?? 0)).toBeLessThan(6);
   });
 
+  it('tones snapped to bins leak nothing, even with no window', () => {
+    const snap = (f: number): number => Math.round(f / BIN) * BIN;
+    const x = synthesize(
+      [
+        { freq: snap(126.9), amp: 1 },
+        { freq: snap(175), amp: 10 ** (-50 / 20) },
+      ],
+      0,
+      N,
+      FS,
+    );
+    const db = amplitudeSpectrumDb(x, 'rectangular').db;
+    const [loud, quiet] = [Math.round(126.9 / BIN), Math.round(175 / BIN)];
+    expect(db[loud]).toBeCloseTo(0, 9);
+    expect(db[quiet]).toBeCloseTo(-50, 9);
+    const rest = Array.from(db).filter((_, k) => k !== loud && k !== quiet);
+    expect(Math.max(...rest)).toBeLessThan(-100); // only rounding noise is left
+  });
+
   it('noise is seeded and scales with its level', () => {
     const a = synthesize([], 0.1, 64, FS);
     const b = synthesize([], 0.2, 64, FS);
