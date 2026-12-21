@@ -12,7 +12,8 @@ const SAMPLES = [
   { id: 'am-fm', label: 'AM/FM tone' },
 ] as const;
 const FILE_OPTION = 'file';
-const READOUT_HINT = 'Point at the spectrogram to read time, frequency and level.';
+const READOUT_HINT =
+  'Point at the spectrogram to read time, frequency and level. The level is the peak: the loudest value under that pixel.';
 
 function byId<T extends HTMLElement>(id: string, type: new () => T): T {
   const el = document.getElementById(id);
@@ -299,7 +300,7 @@ view.onSeek = (t) => {
 };
 view.onReadout = (r) => {
   ui.readout.textContent = r
-    ? `t ${r.time.toFixed(2)} s · f ${Math.round(r.freq).toLocaleString('en-US')} Hz · ${r.db.toFixed(1)} dB`
+    ? `t ${r.time.toFixed(2)} s · f ${Math.round(r.freq).toLocaleString('en-US')} Hz · peak ${r.db.toFixed(1)} dB`
     : READOUT_HINT;
 };
 
