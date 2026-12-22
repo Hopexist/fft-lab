@@ -44,16 +44,31 @@
     </header>
 
     <main id="tab-spectrogram" class="layout">
-      <section class="source panel" aria-labelledby="source-label">
-        <label id="source-label" for="sample">Audio</label>
-        <div class="row">
-          <select id="sample"></select>
+      <section id="source" class="source panel" aria-labelledby="source-label">
+        <div class="source-head">
+          <span id="source-label">Audio</span>
           <button id="open" type="button">Open file…</button>
           <input id="file" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac" hidden />
         </div>
-        <p class="hint wide-only">
-          …or drop an audio file anywhere. Audio never leaves your browser.
-        </p>
+        <div id="records" class="records" role="radiogroup" aria-labelledby="source-label">
+          <label class="record" title="Linear chirp">
+            <input type="radio" name="clip" value="linear-chirp" checked />
+            <span class="disc" style="--i: 0"></span>Linear
+          </label>
+          <label class="record" title="Log chirp">
+            <input type="radio" name="clip" value="log-chirp" />
+            <span class="disc" style="--i: 1"></span>Log
+          </label>
+          <label class="record" title="Chord">
+            <input type="radio" name="clip" value="chord" />
+            <span class="disc" style="--i: 2"></span>Chord
+          </label>
+          <label class="record" title="AM/FM tone">
+            <input type="radio" name="clip" value="am-fm" />
+            <span class="disc" style="--i: 3"></span>AM/FM
+          </label>
+        </div>
+        <p class="hint wide-only">Or drop a file: it stays in your browser.</p>
       </section>
 
       <section class="view" aria-label="Spectrogram">

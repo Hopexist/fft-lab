@@ -24,7 +24,8 @@ function byId<T extends HTMLElement>(id: string, type: new () => T): T {
 }
 
 const ui = {
-  sample: byId('sample', HTMLSelectElement),
+  source: byId('source', HTMLElement),
+  records: byId('records', HTMLDivElement),
   open: byId('open', HTMLButtonElement),
   file: byId('file', HTMLInputElement),
   route: byId('route', HTMLParagraphElement),
@@ -82,7 +83,11 @@ let clip: Clip | null = null;
 let userFile: File | null = null;
 let loadToken = 0;
 
-async function load(name: string, bytes: () => Promise<ArrayBuffer>): Promise<void> {
+async function load(
+  name: string,
+  bytes: () => Promise<ArrayBuffer>,
+  onError?: () => void,
+): Promise<void> {
   const token = ++loadToken;
   ui.route.textContent = `Loading ${name}…`;
   if (!clip) view.setMessage('Loading…');
@@ -101,6 +106,8 @@ async function load(name: string, bytes: () => Promise<ArrayBuffer>): Promise<vo
     const reason = err instanceof Error ? err.message : String(err);
     ui.route.textContent = `Could not load ${name}: ${reason}`;
     if (!clip) view.setMessage('No audio loaded');
+    plotFx?.glitch(ui.route);
+    onError?.();
   }
 }
 
@@ -117,22 +124,36 @@ function loadSample(id: string): void {
 function loadFile(file: File): void {
   if (currentTab() !== 'spectrogram') location.hash = 'spectrogram';
   userFile = file;
-  let option = ui.sample.querySelector<HTMLOptionElement>(`option[value="${FILE_OPTION}"]`);
-  if (!option) {
-    option = new Option('', FILE_OPTION);
-    ui.sample.append(option);
+  let input = ui.records.querySelector<HTMLInputElement>(`input[value="${FILE_OPTION}"]`);
+  if (!input) {
+    const record = document.createElement('label');
+    record.className = 'record own';
+    input = Object.assign(document.createElement('input'), { type: 'radio', name: 'clip' });
+    input.value = FILE_OPTION;
+    const disc = document.createElement('span');
+    disc.className = 'disc';
+    const text = document.createElement('span');
+    text.className = 'record-name';
+    record.append(input, disc, text);
+    ui.records.append(record);
   }
-  option.textContent = `Your file: ${file.name}`;
-  ui.sample.value = FILE_OPTION;
-  void load(file.name, () => file.arrayBuffer());
+  const name = input.parentElement?.querySelector('.record-name');
+  if (name) name.textContent = file.name;
+  if (input.parentElement) input.parentElement.title = `Your file: ${file.name}`;
+  input.checked = true;
+  void load(
+    file.name,
+    () => file.arrayBuffer(),
+    () => plotFx?.shake(ui.source),
+  );
 }
 
-for (const s of SAMPLES) ui.sample.append(new Option(s.label, s.id));
-ui.sample.addEventListener('change', () => {
-  if (ui.sample.value === FILE_OPTION) {
+ui.records.addEventListener('change', (e) => {
+  if (!(e.target instanceof HTMLInputElement)) return;
+  if (e.target.value === FILE_OPTION) {
     if (userFile) loadFile(userFile);
   } else {
-    loadSample(ui.sample.value);
+    loadSample(e.target.value);
   }
 });
 ui.open.addEventListener('click', () => ui.file.click());
@@ -253,6 +274,7 @@ function onWorkerMessage(msg: WorkerResponse): void {
   view.setData({ frames: msg.frames, bins: msg.bins, sampleRate, frameLen, hop, duration });
   const frames = msg.frames.toLocaleString('en-US');
   ui.route.textContent = `${msg.route} · hop ${hop} · ${frames} frames · STFT ${Math.round(msg.ms)} ms`;
+  plotFx?.typeText(ui.route);
 }
 
 for (const el of [ui.fftSize, ui.overlap, ui.window]) el.addEventListener('change', startStft);
@@ -291,7 +313,16 @@ function updateTransport(): void {
   ui.play.dataset.playing = String(player.playing);
   ui.playLabel.textContent = player.playing ? 'Pause' : 'Play';
   ui.clock.textContent = `${formatClock(player.position)} / ${formatClock(player.duration)}`;
-  view.setPlayhead(player.ready ? player.position : null);
+  view.setPlayhead(player.ready ? player.position : null, player.playing && motion.loops);
+  spinRecord();
+}
+
+/** Turn the chosen record so the moment being heard is at the top; one turn per clip. */
+function spinRecord(): void {
+  const disc = ui.records.querySelector<HTMLElement>('input:checked + .disc');
+  if (!disc) return;
+  const turn = motion.level === 'on' && player.duration ? player.position / player.duration : 0;
+  disc.style.rotate = `${-turn}turn`;
 }
 
 function tick(): void {
@@ -471,9 +502,16 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('nav .tab')) {
   link.addEventListener('focus', prefetch, { once: true });
 }
 
-// --- header effects (loaded once the page is up) ---------------------------------------
+// --- effects (loaded once the page is up) ----------------------------------------------
 
 let wakeHeader = (): void => undefined;
+
+let plotFx: typeof import('./motion/plot') | null = null;
+view.onNewImage = (image, background) => plotFx?.revealDots(image, background);
+
+async function loadPlotEffects(): Promise<void> {
+  plotFx = await import('./motion/plot');
+}
 
 async function loadHeader(): Promise<void> {
   const { startHeader, swapTitle } = await import('./motion/header');
@@ -484,7 +522,9 @@ async function loadHeader(): Promise<void> {
   swapTitle(byId('title', HTMLElement));
 }
 // Decoration only: if it fails to load, the page works without it.
-window.addEventListener('load', () => loadHeader().catch(() => undefined));
+window.addEventListener('load', () => {
+  void Promise.allSettled([loadPlotEffects(), loadHeader()]);
+});
 
 // --- start-up ------------------------------------------------------------------------
 

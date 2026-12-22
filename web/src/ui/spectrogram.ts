@@ -1,7 +1,7 @@
 /**
  * Canvas spectrogram: an image canvas holding the coloured pixels of the plot area, under
  * an overlay canvas with the axes, colorbar, playhead and crosshair. Moving the playhead
- * or the cursor only repaints the overlay.
+ * or the cursor only repaints the overlay, and the axes on it come from a cached copy.
  *
  * The dB grid itself stays in the worker (a 3-minute track at N = 8192, 87.5 % overlap is
  * 32 M values; pooling it on the main thread blocked for ~0.7 s). The view asks for a
@@ -60,6 +60,7 @@ interface Rect {
 const BACKGROUND = '#12221a';
 const TEXT = '#c4d4c9';
 const FRAME = 'rgba(230, 239, 233, 0.3)';
+const TRAIL_PX = 28;
 const FONT = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
 
 function context2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
@@ -72,6 +73,8 @@ export class SpectrogramView {
   onSeek: (t: number) => void = () => undefined;
   onReadout: (r: Readout | null) => void = () => undefined;
   requestPool: (width: number, height: number, scale: FreqScale) => void = () => undefined;
+  /** A new spectrogram (not a resize or display change) has just been drawn on `image`. */
+  onNewImage: (image: HTMLCanvasElement, background: string) => void = () => undefined;
   private readonly imageCtx: CanvasRenderingContext2D;
   private readonly overlayCtx: CanvasRenderingContext2D;
   private data: SpectrogramMeta | null = null;
@@ -86,6 +89,10 @@ export class SpectrogramView {
   private cssH = 1;
   private dpr = 1;
   private playhead: number | null = null;
+  private trail = false;
+  private fresh = false;
+  /** The axes and colorbar as last painted; null when they have to be painted again. */
+  private axes: HTMLCanvasElement | null = null;
   private cursor: { x: number; y: number } | null = null;
   private message = '';
 
@@ -122,11 +129,13 @@ export class SpectrogramView {
   /** Text shown in the plot area while there is no data. */
   setMessage(text: string): void {
     this.message = text;
+    this.axes = null;
     this.paintOverlay();
   }
 
   setData(data: SpectrogramMeta): void {
     this.data = data;
+    this.fresh = true;
     this.pooled = null; // the old image stays on screen until the new one arrives
     this.repool();
   }
@@ -146,6 +155,8 @@ export class SpectrogramView {
     }
     this.pooled = pooled;
     this.recolor();
+    if (this.fresh) this.onNewImage(this.image, BACKGROUND);
+    this.fresh = false;
   }
 
   setDisplay(next: Display): void {
@@ -159,8 +170,10 @@ export class SpectrogramView {
     else this.recolor();
   }
 
-  setPlayhead(t: number | null): void {
+  /** `trail` draws a short fading streak behind the playhead. */
+  setPlayhead(t: number | null, trail = false): void {
     this.playhead = t;
+    this.trail = trail;
     this.paintOverlay();
   }
 
@@ -177,7 +190,7 @@ export class SpectrogramView {
       Math.round(this.plot.x * this.dpr),
       Math.round(this.plot.y * this.dpr),
     );
-    this.paint(ctx, false);
+    this.paintAxes(ctx);
     return new Promise((resolve, reject) =>
       canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('PNG export failed'))), 'image/png'),
     );
@@ -219,6 +232,7 @@ export class SpectrogramView {
 
   private repool(): void {
     if (this.data) this.requestPool(this.image.width, this.image.height, this.display.scale);
+    this.axes = null;
     this.paintOverlay();
   }
 
@@ -228,6 +242,7 @@ export class SpectrogramView {
       colorize(this.pooled, this.lut32, dbMin, dbMax, this.pixels32);
       this.imageCtx.putImageData(this.pixels, 0, 0);
     }
+    this.axes = null;
     this.paintOverlay();
   }
 
@@ -264,13 +279,20 @@ export class SpectrogramView {
   }
 
   private paintOverlay(): void {
+    if (!this.axes) {
+      this.axes = document.createElement('canvas');
+      this.axes.width = this.overlay.width;
+      this.axes.height = this.overlay.height;
+      this.paintAxes(context2d(this.axes));
+    }
     this.overlayCtx.setTransform(1, 0, 0, 1, 0, 0);
     this.overlayCtx.clearRect(0, 0, this.overlay.width, this.overlay.height);
-    this.paint(this.overlayCtx, true);
+    this.overlayCtx.drawImage(this.axes, 0, 0);
+    if (this.data) this.paintPointers(this.overlayCtx, this.data.duration);
   }
 
-  /** Axes, labels and colorbar; plus playhead and crosshair when `live`. */
-  private paint(ctx: CanvasRenderingContext2D, live: boolean): void {
+  /** Axes, labels and colorbar. */
+  private paintAxes(ctx: CanvasRenderingContext2D): void {
     const { x, y, w, h } = this.plot;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.font = FONT;
@@ -329,10 +351,22 @@ export class SpectrogramView {
     }
     ctx.textBaseline = 'top';
     ctx.fillText('dB', cx + 16, y + h + 7);
+  }
 
-    if (!live) return;
+  /** The playhead and the crosshair. */
+  private paintPointers(ctx: CanvasRenderingContext2D, duration: number): void {
+    const { x, y, w, h } = this.plot;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     if (this.playhead !== null) {
-      const px = Math.round(x + (Math.min(this.playhead, g.duration) / g.duration) * w) + 0.5;
+      const px = Math.round(x + (Math.min(this.playhead, duration) / duration) * w) + 0.5;
+      if (this.trail) {
+        const from = Math.max(x, px - TRAIL_PX);
+        const fade = ctx.createLinearGradient(px - TRAIL_PX, 0, px, 0);
+        fade.addColorStop(0, 'rgba(230, 239, 233, 0)');
+        fade.addColorStop(1, 'rgba(230, 239, 233, 0.22)');
+        ctx.fillStyle = fade;
+        ctx.fillRect(from, y, px - from, h);
+      }
       ctx.strokeStyle = '#e6efe9';
       ctx.lineWidth = 1.5;
       this.line(ctx, px, y, px, y + h);

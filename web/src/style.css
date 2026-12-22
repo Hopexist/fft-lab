@@ -212,7 +212,7 @@ nav {
 
 .layout,
 .tab-page {
-  padding: 20px 24px 32px;
+  padding: 20px 24px 24px;
 }
 
 .layout {
@@ -222,12 +222,14 @@ nav {
     'source view'
     'controls view';
   grid-template-rows: auto 1fr;
-  gap: 16px 20px;
+  gap: 14px 20px;
+  padding-bottom: 14px;
   align-items: start;
 }
 
 .source {
   grid-area: source;
+  padding-block: 12px;
 }
 
 .view {
@@ -239,7 +241,7 @@ nav {
   grid-area: controls;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .panel {
@@ -293,11 +295,89 @@ legend {
   font-size: 0.87rem;
 }
 
-.source > label {
-  margin-top: 0;
+.source-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-weight: 600;
   font-size: 0.93rem;
+}
+
+.source-head button {
+  min-height: 32px;
+}
+
+/* One record per clip: its spectrogram bent into a disc (python/tools/make_records.py). */
+.records {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.record {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.record input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.disc {
+  --size: 44px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: url('/records.png') calc(var(--i) * -1 * var(--size)) 0 / calc(4 * var(--size))
+    var(--size);
+  outline: 1px solid var(--border-strong);
+  outline-offset: 2px;
+}
+
+.record:hover .disc {
+  outline-color: var(--muted);
+}
+
+.record:has(:checked) {
   color: var(--text);
+}
+
+.record :checked + .disc {
+  outline: 2px solid var(--accent);
+}
+
+.record :focus-visible + .disc {
+  outline: 3px solid var(--text);
+}
+
+/* the visitor's own file: a plain record with one mark, so its turning shows */
+.own .disc {
+  display: grid;
+  background: var(--raised);
+  border: 11px double var(--border-strong);
+}
+
+.own .disc::after {
+  content: '';
+  width: 2px;
+  height: 8px;
+  justify-self: center;
+  background: var(--accent);
+}
+
+.record-name {
+  max-width: 46px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 label.inline {
@@ -505,6 +585,10 @@ progress {
 
 .image {
   image-rendering: pixelated;
+}
+
+.dots {
+  pointer-events: none;
 }
 
 .readout {
