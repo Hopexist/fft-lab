@@ -1,6 +1,6 @@
 import './style.css';
 import type { WindowName } from './dsp/windows';
-import { bindToggle, motion } from './motion/browser';
+import { animate, bindToggle, motion } from './motion/browser';
 import { decodeAudio, Player } from './ui/audio';
 import { formatClock, type ColormapName, type FreqScale } from './ui/scale';
 import { SpectrogramView, type Display } from './ui/spectrogram';
@@ -93,6 +93,7 @@ async function load(name: string, bytes: () => Promise<ArrayBuffer>): Promise<vo
     syncPlay();
     ui.export.disabled = false;
     updateTransport();
+    sweepPlay();
     startStft();
   } catch (err) {
     if (token !== loadToken) return;
@@ -303,12 +304,22 @@ function syncPlay(): void {
 }
 motion.subscribe(syncPlay);
 
+/** One pass of light: the clip is ready to play. */
+function sweepPlay(): void {
+  animate(
+    ui.play,
+    { transform: ['translateX(-100%)', 'translateX(100%)'] },
+    { duration: 700, easing: 'ease-in-out', pseudoElement: '::after' },
+  );
+}
+
 function togglePlay(): void {
   if (ui.play.disabled) return;
   if (player.playing) {
     player.pause();
   } else {
     player.play();
+    wakeHeader();
     requestAnimationFrame(tick);
   }
   updateTransport();
@@ -409,6 +420,21 @@ function showTab(): void {
 }
 
 window.addEventListener('hashchange', showTab);
+
+// --- header effects (loaded once the page is up) ---------------------------------------
+
+let wakeHeader = (): void => undefined;
+
+async function loadHeader(): Promise<void> {
+  const { startHeader, swapTitle } = await import('./motion/header');
+  wakeHeader = startHeader(byId('mark', HTMLCanvasElement), byId('grid', HTMLCanvasElement), () =>
+    clip && player.playing ? { ...clip, position: player.position } : null,
+  );
+  wakeHeader();
+  swapTitle(byId('title', HTMLElement));
+}
+// Decoration only: if it fails to load, the page works without it.
+window.addEventListener('load', () => loadHeader().catch(() => undefined));
 
 // --- start-up ------------------------------------------------------------------------
 
