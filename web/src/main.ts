@@ -29,6 +29,7 @@ const ui = {
   progress: byId('progress', HTMLProgressElement),
   readout: byId('readout', HTMLParagraphElement),
   play: byId('play', HTMLButtonElement),
+  playLabel: byId('play-label', HTMLSpanElement),
   clock: byId('clock', HTMLSpanElement),
   export: byId('export', HTMLButtonElement),
   fftSize: byId('fft-size', HTMLSelectElement),
@@ -271,7 +272,8 @@ for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="sca
 // --- playback ------------------------------------------------------------------------
 
 function updateTransport(): void {
-  ui.play.textContent = player.playing ? '❚❚ Pause' : '▶ Play';
+  ui.play.dataset.playing = String(player.playing);
+  ui.playLabel.textContent = player.playing ? 'Pause' : 'Play';
   ui.clock.textContent = `${formatClock(player.position)} / ${formatClock(player.duration)}`;
   view.setPlayhead(player.ready ? player.position : null);
 }

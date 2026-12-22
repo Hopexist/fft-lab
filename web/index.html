@@ -24,9 +24,11 @@
         </p>
       </div>
       <nav aria-label="Site">
-        <a class="tab" href="#spectrogram" aria-current="page">Spectrogram</a>
-        <a class="tab" href="#benchmark">Benchmark</a>
-        <a class="tab" href="#explainer">Explainer</a>
+        <div class="tabs">
+          <a class="tab" href="#spectrogram" aria-current="page">Spectrogram</a>
+          <a class="tab" href="#benchmark">Benchmark</a>
+          <a class="tab" href="#explainer">Explainer</a>
+        </div>
         <a id="repo" class="repo" hidden>GitHub</a>
       </nav>
     </header>
@@ -61,7 +63,16 @@
         </div>
         <p id="readout" class="readout"></p>
         <div class="transport">
-          <button id="play" type="button" disabled>▶ Play</button>
+          <button id="play" class="primary" type="button" data-playing="false" disabled>
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                class="i-play"
+                d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.3-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5Z"
+              />
+              <path class="i-pause" d="M4 2.5h2.8v11H4zM9.2 2.5H12v11H9.2z" />
+            </svg>
+            <span id="play-label">Play</span>
+          </button>
           <span id="clock" class="clock">0:00.0 / 0:00.0</span>
           <button id="export" type="button" disabled>Export PNG</button>
         </div>
