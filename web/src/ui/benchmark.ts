@@ -12,6 +12,7 @@
 import type { BenchRequest, BenchResponse, ImplInfo } from '../bench/bench.worker';
 import { withinRunSpread } from '../bench/stats';
 import { motion } from '../motion/browser';
+import { scrambleText } from '../motion/text';
 import {
   formatMflops,
   formatMs,
@@ -545,4 +546,8 @@ function showNative(body: HTMLElement, data: NativeFile): void {
 
 export function mount(root: HTMLElement): void {
   root.append(livePanel(), nativePanel());
+}
+
+export function entrance(root: HTMLElement): void {
+  for (const heading of root.querySelectorAll('h2')) scrambleText(heading);
 }

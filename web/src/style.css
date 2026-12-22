@@ -148,6 +148,26 @@ nav {
   border-radius: 8px;
 }
 
+.tabs {
+  position: relative;
+}
+
+/* stands in for the active tab's background while it moves (src/motion/tabs.ts) */
+.tab-marker {
+  position: absolute;
+  inset: 0;
+  background: var(--border-strong);
+}
+
+.morphing .tab {
+  position: relative; /* above the marker */
+}
+
+.morphing .tab[aria-current='page'] {
+  background: none;
+  box-shadow: none;
+}
+
 .tab {
   display: inline-flex;
   align-items: center;
@@ -536,6 +556,29 @@ body.dragging .drop-hint {
 :root:not([data-motion='on']) *::after {
   transition: none !important;
   animation: none !important;
+}
+
+/* covers the tab area while a new tab opens through it (src/motion/tabs.ts) */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+/* Text effects: the real text keeps its place, a copy on top is animated. */
+.covered {
+  position: relative;
+  color: transparent !important;
+}
+
+.text-cover {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  color: var(--text);
+  overflow: hidden;
 }
 
 /* --- Benchmark tab ---------------------------------------------------------------- */

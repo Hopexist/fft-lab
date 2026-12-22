@@ -1,6 +1,7 @@
 import './style.css';
 import type { WindowName } from './dsp/windows';
 import { animate, bindToggle, motion } from './motion/browser';
+import { enterPage, morphMarker } from './motion/tabs';
 import { decodeAudio, Player } from './ui/audio';
 import { formatClock, type ColormapName, type FreqScale } from './ui/scale';
 import { SpectrogramView, type Display } from './ui/spectrogram';
@@ -374,10 +375,12 @@ ui.export.addEventListener('click', () => {
 const TABS = ['spectrogram', 'benchmark', 'explainer'] as const;
 type TabId = (typeof TABS)[number];
 /** The other tabs load on first visit, so the spectrogram page never downloads them. */
-const LAZY_TABS: Record<
-  Exclude<TabId, 'spectrogram'>,
-  () => Promise<{ mount(root: HTMLElement): void }>
-> = {
+interface TabModule {
+  mount(root: HTMLElement): void;
+  /** Plays once, after the tab is first on screen. */
+  entrance(root: HTMLElement): void;
+}
+const LAZY_TABS: Record<Exclude<TabId, 'spectrogram'>, () => Promise<TabModule>> = {
   benchmark: () => import('./ui/benchmark'),
   explainer: () => import('./ui/explainer'),
 };
@@ -387,39 +390,86 @@ function currentTab(): TabId {
   return TABS.find((t) => `#${t}` === location.hash) ?? 'spectrogram';
 }
 
-function showTab(): void {
-  const tab = currentTab();
+let shown: TabId | null = null;
+/** How long the old tab stays while the next one's code arrives, before showing "Loading…". */
+const PATIENCE_MS = 250;
+
+function markTab(tab: TabId): HTMLAnchorElement | null {
+  let current: HTMLAnchorElement | null = null;
   for (const link of document.querySelectorAll<HTMLAnchorElement>('nav .tab')) {
-    if (link.hash === `#${tab}`) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
+    if (link.hash === `#${tab}`) {
+      current = link;
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
   }
-  for (const t of TABS) byId(`tab-${t}`, HTMLElement).hidden = t !== tab;
+  return current;
+}
+
+async function showTab(): Promise<void> {
+  const tab = currentTab();
+  const before = document.querySelector<HTMLAnchorElement>('nav .tab[aria-current]');
+  const link = markTab(tab);
+  if (before && link) morphMarker(byId('tabs', HTMLElement), before, link);
   document.title = `fft-lab · ${tab}`;
   if (tab !== 'spectrogram' && player.playing) {
     player.pause();
     updateTransport();
   }
-  if (tab === 'spectrogram') {
-    // First visit only, so opening another tab directly doesn't download 260 KB of audio.
-    if (loadToken === 0) loadSample(SAMPLES[0].id);
+  // First visit only, so opening another tab directly doesn't download 260 KB of audio.
+  if (tab === 'spectrogram' && loadToken === 0) loadSample(SAMPLES[0].id);
+
+  const root = byId(`tab-${tab}`, HTMLElement);
+  const reveal = (): void => {
+    for (const t of TABS) byId(`tab-${t}`, HTMLElement).hidden = t !== tab;
+    if (shown && shown !== tab && link) enterPage(shown, tab, link, root);
+    shown = tab;
+  };
+  if (tab === 'spectrogram' || mounted.has(tab)) {
+    reveal();
     return;
   }
-  if (mounted.has(tab)) return;
-  mounted.add(tab);
-  const root = byId(`tab-${tab}`, HTMLElement);
-  root.textContent = 'Loading…';
-  LAZY_TABS[tab]()
-    .then((m) => {
-      root.textContent = '';
-      m.mount(root);
-    })
-    .catch((err: unknown) => {
-      mounted.delete(tab);
-      root.textContent = `Could not load this tab: ${err instanceof Error ? err.message : String(err)}`;
-    });
+
+  const loading = LAZY_TABS[tab]();
+  const mount = (m: TabModule): void => {
+    if (mounted.has(tab)) return; // left and came back while it loaded
+    mounted.add(tab);
+    root.textContent = '';
+    m.mount(root);
+  };
+  try {
+    const ready = await Promise.race([
+      loading,
+      new Promise<null>((resolve) => setTimeout(resolve, shown ? PATIENCE_MS : 0, null)),
+    ]);
+    if (currentTab() !== tab) return; // a newer click won
+    if (ready) {
+      mount(ready);
+      reveal();
+    } else {
+      root.textContent = 'Loading…';
+      reveal();
+      mount(await loading);
+    }
+    (await loading).entrance(root);
+  } catch (err) {
+    mounted.delete(tab); // the next visit tries again
+    root.textContent = `Could not load this tab: ${err instanceof Error ? err.message : String(err)}`;
+    if (currentTab() === tab) reveal();
+  }
 }
 
-window.addEventListener('hashchange', showTab);
+window.addEventListener('hashchange', () => void showTab());
+// Start fetching a tab as soon as the pointer or focus reaches its link.
+for (const link of document.querySelectorAll<HTMLAnchorElement>('nav .tab')) {
+  const tab = TABS.find((t) => link.hash === `#${t}`);
+  if (!tab || tab === 'spectrogram') continue;
+  // A failed fetch is reported when the tab is opened.
+  const prefetch = (): void => void LAZY_TABS[tab]().catch(() => undefined);
+  link.addEventListener('pointerenter', prefetch, { once: true });
+  link.addEventListener('focus', prefetch, { once: true });
+}
 
 // --- header effects (loaded once the page is up) ---------------------------------------
 
@@ -448,4 +498,4 @@ if (window.matchMedia('(min-width: 900px)').matches) {
 ui.readout.textContent = READOUT_HINT;
 onDbInput('min');
 bindToggle(ui.motion);
-showTab();
+void showTab();

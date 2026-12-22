@@ -8,6 +8,7 @@
  */
 
 import { WINDOW_NAMES, type WindowName } from '../dsp/windows';
+import { scrambleText } from '../motion/text';
 import { bitReverse, butterflyStages, reducedTwiddle, type Butterfly } from './butterfly';
 import { LineChart, SERIES_COLORS, type Axis } from './chart';
 import { amplitudeSpectrumDb, synthesize, type Tone } from './signal';
@@ -561,4 +562,8 @@ function signalPanel(): HTMLElement {
 
 export function mount(root: HTMLElement): void {
   root.append(butterflyPanel(), signalPanel());
+}
+
+export function entrance(root: HTMLElement): void {
+  for (const heading of root.querySelectorAll('h2')) scrambleText(heading);
 }
