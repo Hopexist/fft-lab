@@ -54,3 +54,13 @@ export function scrambleText(el: HTMLElement): void {
       .join(''),
   );
 }
+
+/** Every "1.23×" in the line counts up to its value. */
+export function countUp(el: HTMLElement): void {
+  play(el, 700, (text, p) =>
+    text.replace(
+      /(\d+\.\d+)×/g,
+      (_, n: string) => `${(Number(n) * (1 - (1 - p) ** 3)).toFixed(2)}×`,
+    ),
+  );
+}

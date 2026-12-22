@@ -225,7 +225,19 @@ export class LineChart {
         marks,
       );
       for (const [px, py] of s.markers === false ? [] : pts) {
-        el('circle', { cx: sx(px), cy: sy(py), r: 4, fill: s.color, class: 'chart-dot' }, marks);
+        el(
+          'circle',
+          {
+            cx: sx(px),
+            cy: sy(py),
+            r: 4,
+            fill: s.color,
+            class: 'chart-dot',
+            'data-series': s.id,
+            'data-x': px,
+          },
+          marks,
+        );
       }
       const last = line[line.length - 1] ?? pts[pts.length - 1];
       if (last) ends.push({ x: sx(last[0]), y: sy(last[1]), label: s.label });

@@ -775,6 +775,23 @@ body.dragging .drop-hint {
   font-size: 12px;
 }
 
+.headline {
+  max-width: 75ch;
+  margin: 10px 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-dot,
+.chart-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.chart-spark {
+  opacity: 0; /* until its burst starts */
+}
+
 .chart-dot {
   stroke: var(--panel);
   stroke-width: 2;

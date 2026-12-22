@@ -523,7 +523,10 @@ async function loadHeader(): Promise<void> {
 }
 // Decoration only: if it fails to load, the page works without it.
 window.addEventListener('load', () => {
-  void Promise.allSettled([loadPlotEffects(), loadHeader()]);
+  void loadPlotEffects().catch(() => undefined);
+  // The header can wait until the page has nothing else to do. (Safari has no idle callback.)
+  const whenIdle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 300));
+  whenIdle(() => void loadHeader().catch(() => undefined));
 });
 
 // --- start-up ------------------------------------------------------------------------

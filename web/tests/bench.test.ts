@@ -1,7 +1,14 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { impls, type KissModule } from '../src/bench/impls';
-import { measure, median, mflops, relativeError, withinRunSpread } from '../src/bench/stats';
+import {
+  measure,
+  median,
+  mflops,
+  relativeError,
+  speedups,
+  withinRunSpread,
+} from '../src/bench/stats';
 import { naiveDft } from './helpers';
 
 // The worker loads KissFFT's ES module build; under Node only the CommonJS build runs.
@@ -9,6 +16,37 @@ const loadKiss = createRequire(import.meta.url)(
   'kissfft-wasm/lib/kissfft.cjs',
 ) as () => Promise<KissModule>;
 const kiss = await loadKiss();
+
+describe('speedups', () => {
+  const row = (impl: string, n: number, msPerCall: number, ok = true) => ({
+    impl,
+    n,
+    msPerCall,
+    ok,
+  });
+
+  it('takes the median and best ratio over the sizes both libraries ran', () => {
+    const results = [
+      ...[row('mine', 64, 1), row('mine', 256, 2), row('mine', 1024, 4), row('mine', 1009, 9)],
+      ...[row('other', 64, 3), row('other', 256, 1), row('other', 1024, 8)],
+    ];
+    expect(speedups(results, 'mine')).toEqual([
+      { impl: 'other', sizes: 3, median: 2, best: { n: 64, ratio: 3 } },
+    ]);
+  });
+
+  it('leaves out results that failed their accuracy check, and libraries with none left', () => {
+    const results = [
+      row('mine', 64, 1),
+      row('mine', 256, 1),
+      row('a', 64, 9, false),
+      row('a', 256, 2),
+    ];
+    expect(speedups([...results, row('b', 64, 5, false)], 'mine')).toEqual([
+      { impl: 'a', sizes: 1, median: 2, best: { n: 256, ratio: 2 } },
+    ]);
+  });
+});
 
 describe('bench stats', () => {
   it('median', () => {

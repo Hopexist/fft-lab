@@ -110,6 +110,39 @@ export function mflops(n: number, msPerCall: number, kind: 'complex' | 'real'): 
   return flops / (msPerCall * 1e3);
 }
 
+export interface Speedup {
+  impl: string;
+  /** How many sizes both libraries ran. */
+  sizes: number;
+  /** Their time over mine: above 1 means mine is faster. */
+  median: number;
+  best: { n: number; ratio: number };
+}
+
+/** My speed against each other library, over the sizes both were timed at. */
+export function speedups(
+  results: ReadonlyArray<{ impl: string; n: number; msPerCall: number; ok: boolean }>,
+  mine: string,
+): Speedup[] {
+  const valid = results.filter((r) => r.ok);
+  const own = new Map(valid.filter((r) => r.impl === mine).map((r) => [r.n, r.msPerCall]));
+  const out: Speedup[] = [];
+  for (const impl of new Set(valid.map((r) => r.impl))) {
+    if (impl === mine) continue;
+    const ratios = valid.flatMap((r) => {
+      const ms = own.get(r.n);
+      return r.impl === impl && ms ? [{ n: r.n, ratio: r.msPerCall / ms }] : [];
+    });
+    const best = ratios.reduce<Speedup['best'] | null>(
+      (a, b) => (a && a.ratio >= b.ratio ? a : b),
+      null,
+    );
+    if (best)
+      out.push({ impl, sizes: ratios.length, median: median(ratios.map((r) => r.ratio)), best });
+  }
+  return out;
+}
+
 /** ||a - b|| / max(||b||, 1) over the whole complex vector (the project's error measure). */
 export function relativeError(
   a: { re: Float64Array; im: Float64Array },

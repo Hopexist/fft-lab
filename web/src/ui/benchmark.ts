@@ -10,9 +10,11 @@
  */
 
 import type { BenchRequest, BenchResponse, ImplInfo } from '../bench/bench.worker';
-import { withinRunSpread } from '../bench/stats';
+import { speedups, withinRunSpread } from '../bench/stats';
 import { motion } from '../motion/browser';
-import { scrambleText } from '../motion/text';
+import { burst, drawLines, popRows } from '../motion/chart';
+import { shake } from '../motion/plot';
+import { countUp, scrambleText } from '../motion/text';
 import {
   formatMflops,
   formatMs,
@@ -219,6 +221,9 @@ function livePanel(): HTMLElement {
   });
   let resumeMotion = (): void => {};
 
+  const headline = h('p', { className: 'headline', hidden: true });
+  headline.setAttribute('aria-live', 'polite');
+
   const pair = chartPair();
   const legend = new Legend('Libraries', () => redraw());
   const tableBox = h(
@@ -281,6 +286,35 @@ function livePanel(): HTMLElement {
       );
   }
 
+  /** After a finished run: my speed against each library, then the results' entrance. */
+  function present(): void {
+    const mine = impls.find((i) => i.id.startsWith('fftlab'));
+    if (!mine) return;
+    const against = speedups(results, mine.id);
+    if (against.length) {
+      const list = against.map((s) => {
+        const info = impls.find((i) => i.id === s.impl);
+        const name = info?.label.replace(/\)$/, ',') ?? s.impl; // "KissFFT (WASM)" takes the rest inside
+        const sizes = `${s.sizes} size${s.sizes === 1 ? '' : 's'}`;
+        return `${s.median.toFixed(2)}× the speed of ${name}${name.endsWith(',') ? ' ' : ' ('}${info?.precision}, ${sizes})`;
+      });
+      const best = against.reduce((a, b) => (b.best.ratio > a.best.ratio ? b : a));
+      const won = best.best.ratio > 1;
+      const rival = impls.find((i) => i.id === best.impl)?.label;
+      headline.textContent =
+        `My FFT (${mine.precision}) ran at a median ${list.join(' and ')}. ` +
+        (won
+          ? `Its largest win was ${best.best.ratio.toFixed(2)}× the speed of ${rival}, at N = ${best.best.n.toLocaleString('en-US')}.`
+          : 'No library was slower at any size in this run.');
+      headline.hidden = false;
+      countUp(headline);
+      if (won) burst(pair.time.element, mine.id, best.best.n);
+    }
+    drawLines(pair.time.element);
+    drawLines(pair.mflops.element);
+    popRows(tableBox);
+  }
+
   function finish(message: string): void {
     worker?.terminate();
     worker = null;
@@ -297,11 +331,13 @@ function livePanel(): HTMLElement {
     );
     if (chosen.length === 0) {
       status.textContent = 'Pick at least one size.';
+      shake(sizes);
       return;
     }
     const kind = checked(panel, 'live-kind') === 'real' ? 'real' : 'complex';
     results = [];
     skipped = [];
+    headline.hidden = true;
     const total = chosen.length;
     let done = 0;
     runButton.disabled = true;
@@ -345,6 +381,7 @@ function livePanel(): HTMLElement {
         finish(
           `Done: ${total} sizes. Times are the median of up to 30 runs of at least 20 ms each.`,
         );
+        present();
       } else {
         finish(`Benchmark failed: ${msg.message}`);
       }
@@ -367,6 +404,7 @@ function livePanel(): HTMLElement {
     status,
     paused,
     note,
+    headline,
     legend.element,
     pair.element,
     tableBox,
@@ -542,6 +580,8 @@ function showNative(body: HTMLElement, data: NativeFile): void {
     tableBox,
   );
   redraw();
+  drawLines(pair.time.element);
+  drawLines(pair.mflops.element);
 }
 
 export function mount(root: HTMLElement): void {
