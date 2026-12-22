@@ -188,6 +188,39 @@ fft-lab/
 
 ---
 
+### Phase 8 — Motion & visual polish
+
+Goal: make the site memorable and polished, with each animation tied to something meaningful in the app. The motion should feel precise, technical and audio-reactive, not like a party site. Nothing should be decoration that fights the content.
+
+**Guardrails (these come before any animation):**
+- Respect `prefers-reduced-motion`: every effect becomes an instant state change or a simple fade.
+- A Motion toggle in the header (On / Reduced / Off), saved in `localStorage` inside try/catch, defaulting to the system setting.
+- Benchmarks: pause or stop every animation, `requestAnimationFrame` loop and particle system while a benchmark runs, and show a small "motion paused for accurate timing" note.
+- STFT runs: no heavy effects on the main thread while the worker is computing.
+- Never animate or distort the spectrogram's data in a way that misrepresents it. Reveals are fine; the final image must be exact.
+- Performance: Lighthouse ≥ 95 performance (desktop and mobile) and 100 accessibility on all tabs, measured before and after. Animate only transform/opacity where possible; canvas or WebGL only where needed; pause off-screen effects with `IntersectionObserver`.
+- Dependencies: prefer CSS, the Web Animations API, SVG and canvas. Ask before adding any library over ~15 KB gzipped. Lazy-load the effects code.
+- Keyboard and screen readers: animations never block input or focus, and text effects keep the real text in the DOM / `aria-label` from the start.
+
+**Proposed effects** (a wish list: the plan may move, tone down or cut any of them, with reasons):
+
+| Area | Effects |
+|---|---|
+| Header / first load | 1 kinetic typography (title) · 2 typewriter (tagline, first visit) · 3 floral scramble (tagline or headings) · 4 particle morph (butterfly "X" → spectrum bars) · 5 parallax · 6 warped grid (follows the audio level) · 7 light sweep (title, primary buttons) |
+| Tabs and navigation | 8 shape morph (active-tab indicator) · 9 rift (Spectrogram ↔ Benchmark) · 10 mask (Benchmark ↔ Explainer) · 11 zoom through (into the Explainer) · 12 walkthrough zoom (stage stepper) · 13 shape transition (between the Explainer's panels) · 14 liquid transition (switching samples) |
+| Spectrogram | 15 dot matrix reveal · 16 motion trail (playhead) · 17 liquid distortion (sample thumbnails only) · 18 record wall (sample picker) · 19 particles (from frequency peaks during playback) · 20 glitch (error states) · 21 impact shake (invalid input) |
+| Benchmark | 22 count-up · 23 pop-in · 24 overshoot easing · 25 line draw · 26 burst (where my FFT wins) · 27 grid collage (native panel) · 28 flip (method/size cards) |
+| Explainer | 29 book flip (radix-2 stages) · 30 liquid motion (signal-builder waveform) |
+
+**Process:**
+1. Plan first: final mapping, technique per effect, estimated bundle cost, and which effects to cut or tone down. 20 great effects beat 30 mediocre ones. Wait for "go".
+2. Build a small shared motion module (easing curves including overshoot, toggle and reduced-motion logic, benchmark pause, `IntersectionObserver` pausing), then the effects in groups: header → tabs → spectrogram → benchmark → explainer. Commit and push after each group.
+3. Unit-test the motion module (toggle and reduced-motion logic, benchmark pause). Check each group in the browser at desktop and phone widths and report any long main-thread tasks.
+
+**Done when:** the report gives Lighthouse before and after on all three tabs, bundle size before and after, a benchmark run comparing timings with motion on and off, and a short list of effects still worth cutting.
+
+---
+
 ## 5. Code Quality Expectations
 
 - Type hints everywhere in Python; `strict: true` in TypeScript.
