@@ -29,6 +29,24 @@ export function animate(
   return motion.level === 'on' ? el.animate(frames, options) : null;
 }
 
+/**
+ * Call `onFrame` with progress from 0 to 1 over `ms`, always ending on exactly 1. At any
+ * level but On, or when motion stops midway, it goes straight to 1. Returns a cancel.
+ */
+export function tween(ms: number, onFrame: (p: number) => void): () => void {
+  if (motion.level !== 'on') {
+    onFrame(1);
+    return () => undefined;
+  }
+  const start = performance.now();
+  let id = requestAnimationFrame(function step(now) {
+    const t = motion.level === 'on' ? Math.min(1, Math.max(0, now - start) / ms) : 1;
+    onFrame(1 - (1 - t) ** 3);
+    if (t < 1) id = requestAnimationFrame(step);
+  });
+  return () => cancelAnimationFrame(id);
+}
+
 export function bindToggle(select: HTMLSelectElement): void {
   const show = (): void => {
     select.value = motion.setting;

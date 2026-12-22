@@ -14,9 +14,10 @@ All seven phases of [the spec](FFT_PROJECT_PROMPT.md) are done. The stretch goal
 
 ## Features
 
-- **Spectrogram.** Pick a built-in sample, or drop in your own WAV, FLAC, MP3, Ogg or M4A file, decoded at its native sample rate. Audio never leaves the browser. You can set the frame size (including mixed-radix sizes like 1000 and 1500), overlap, window, dB range, colormap, and a linear or log frequency axis. There is a hover readout, playback with a playhead, and PNG export. The line above the plot shows the plan used, e.g. `N=2048 real, via N=1024 → [4, 4, 4, 4, 4]`.
-- **Benchmark.** Races my TypeScript FFT against fft.js and KissFFT (WebAssembly) in a Web Worker on your machine, with every output checked before it is timed. A second panel shows the native Python results against numpy, scipy and FFTW.
+- **Spectrogram.** Pick a built-in sample from its record, or drop in your own WAV, FLAC, MP3, Ogg or M4A file, decoded at its native sample rate. Audio never leaves the browser. You can set the frame size (including mixed-radix sizes like 1000 and 1500), overlap, window, dB range, colormap, and a linear or log frequency axis. There is a hover readout, playback with a playhead, and PNG export. The line above the plot shows the plan used, e.g. `N=2048 real, via N=1024 → [4, 4, 4, 4, 4]`.
+- **Benchmark.** Races my TypeScript FFT against fft.js and KissFFT (WebAssembly) in a Web Worker on your machine, with every output checked before it is timed and a one-line summary of your own run. A second panel shows the native Python results against numpy, scipy and FFTW.
 - **Explainer.** An 8- or 16-point butterfly network you can step through, with bit reversal and twiddles labelled. There is also a signal builder that shows spectral leakage and what windows do about it.
+- **Motion.** The effects are driven by the data: a header spectrum computed by this FFT, records that turn with the playhead, transitions and reveals. A header control sets them to On, Reduced or Off (it starts from your system setting), and they all stop while a benchmark runs.
 - **Python library.** `fft`, `ifft`, `rfft`, `irfft` for any N, with numpy conventions and cached plans; plus windows, STFT and a COLA-checked inverse STFT.
 
 ## Algorithms
@@ -118,10 +119,11 @@ npm test && npm run lint && npm run build
 python/fftlab/       library: naive DFT, radix-2, Stockham, Bluestein, real FFT, windows, STFT
 python/tests/        tests against the naive DFT and numpy.fft
 python/benchmarks/   native benchmark, plots, error growth, twiddle check
-python/tools/        sample and colormap generators for the web app
+python/tools/        sample, thumbnail and colormap generators for the web app
 web/src/fft/         TypeScript FFT core
 web/src/dsp/         STFT and windows
 web/src/ui/          spectrogram, benchmark and explainer pages, SVG charts
+web/src/motion/      motion rules and effects
 web/src/workers/     STFT worker
 web/src/bench/       benchmark worker and library adapters (the only place fft.js/KissFFT are imported)
 docs/                ALGORITHMS.md, BENCHMARKS.md, images

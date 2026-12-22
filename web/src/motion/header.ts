@@ -107,7 +107,7 @@ export function startHeader(
   const restY = (i: number): number => {
     const wire = Math.floor(i / (count / 4));
     const f = (i % (count / 4)) / (count / 4 - 1);
-    const [a, b] = [9, H - 9];
+    const [a, b] = [H * 0.2, H * 0.8];
     return a + (b - a) * ([0, 1, f, 1 - f][wire] ?? 0);
   };
   const x = Float32Array.from({ length: count }, (_, i) => restX(i));

@@ -8,6 +8,7 @@
  */
 
 import { WINDOW_NAMES, type WindowName } from '../dsp/windows';
+import { motion, tween } from '../motion/browser';
 import { scrambleText } from '../motion/text';
 import { bitReverse, butterflyStages, reducedTwiddle, type Butterfly } from './butterfly';
 import { LineChart, SERIES_COLORS, type Axis } from './chart';
@@ -16,6 +17,8 @@ import { amplitudeSpectrumDb, synthesize, type Tone } from './signal';
 const SVG = 'http://www.w3.org/2000/svg';
 const ROW_H = 28;
 const COL_GAP = 130;
+/** Width of the stage being explained; the others share what is left, so all stay visible. */
+const FOCUS_GAP = 196;
 const LEFT = 96;
 const TOP = 34;
 
@@ -114,6 +117,40 @@ function butterflyPanel(): HTMLElement {
   let n = 8;
   let step = 0; // 0 = bit reversal, s >= 1 = stage s
   let selected: Butterfly | null = null;
+  /** x of each column of nodes, as drawn now. */
+  let columns: number[] = [];
+  /** One call per drawn part, which puts it at the given columns. */
+  let parts: Array<(x: number[]) => void> = [];
+  let stopCamera = (): void => undefined;
+
+  function targetColumns(): number[] {
+    const count = Math.log2(n);
+    const rest = step === 0 ? COL_GAP : (count * COL_GAP - FOCUS_GAP) / (count - 1);
+    const x = [LEFT];
+    for (let s = 1; s <= count; s++) x.push((x[s - 1] ?? 0) + (s === step ? FOCUS_GAP : rest));
+    return x;
+  }
+
+  function place(x: number[]): void {
+    columns = x;
+    for (const part of parts) part(x);
+  }
+
+  /** Widen the current stage, and on narrow screens scroll it to the middle. */
+  function moveCamera(): void {
+    const from = columns;
+    const to = targetColumns();
+    stopCamera();
+    stopCamera = tween(420, (p) =>
+      place(to.map((x, i) => (from[i] ?? x) + (x - (from[i] ?? x)) * p)),
+    );
+    const middle = step === 0 ? 0 : ((to[step - 1] ?? 0) + (to[step] ?? 0)) / 2;
+    const scale = svg.clientWidth / svg.viewBox.baseVal.width;
+    scroller.scrollTo({
+      left: middle * scale - scroller.clientWidth / 2,
+      behavior: motion.level === 'on' ? 'smooth' : 'instant',
+    });
+  }
 
   function describe(): void {
     const bits = Math.log2(n);
@@ -200,22 +237,18 @@ function butterflyPanel(): HTMLElement {
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     svg.style.minWidth = `${Math.min(width, n === 16 ? 560 : 420)}px`;
     svg.replaceChildren();
-    const x = (c: number): number => LEFT + c * COL_GAP;
+    parts = [];
+    /** Keep attribute `name` of `node` at column c plus an offset. */
+    const follow = (node: Element, name: string, c: number, dx = 0): void => {
+      parts.push((x) => node.setAttribute(name, String((x[c] ?? 0) + dx)));
+    };
     const y = (r: number): number => TOP + r * ROW_H + ROW_H / 2;
 
-    svgEl('text', { x: x(0), y: 18, class: 'bf-head', 'text-anchor': 'middle' }, svg, 'input');
+    const head = { y: 18, class: 'bf-head', 'text-anchor': 'middle' };
+    follow(svgEl('text', head, svg, 'input'), 'x', 0);
     stages.forEach((_, s) => {
-      svgEl(
-        'text',
-        {
-          x: x(s + 1),
-          y: 18,
-          class: `bf-head${step === s + 1 ? ' on' : ''}`,
-          'text-anchor': 'middle',
-        },
-        svg,
-        `stage ${s + 1}`,
-      );
+      const on = { ...head, class: `bf-head${step === s + 1 ? ' on' : ''}` };
+      follow(svgEl('text', on, svg, `stage ${s + 1}`), 'x', s + 1);
     });
 
     stages.forEach((stage, s) => {
@@ -223,17 +256,20 @@ function butterflyPanel(): HTMLElement {
       const group = svgEl('g', { class: active ? 'bf-stage on' : 'bf-stage' }, svg);
       for (const b of stage) {
         const g = svgEl('g', { class: 'bf' }, group);
-        const [x0, x1, yt, yb] = [x(s), x(s + 1), y(b.top), y(b.bottom)];
+        const [yt, yb] = [y(b.top), y(b.bottom)];
         for (const [ya, yb2] of [
           [yt, yt],
           [yb, yb],
           [yt, yb],
           [yb, yt],
         ] as const) {
-          svgEl('line', { x1: x0, y1: ya, x2: x1, y2: yb2 }, g);
+          const wire = svgEl('line', { y1: ya, y2: yb2 }, g);
+          follow(wire, 'x1', s);
+          follow(wire, 'x2', s + 1);
         }
         if (active) {
-          const label = svgEl('text', { x: x0 + 8, y: yb + 15, class: 'bf-tw' }, g, '×W');
+          const label = svgEl('text', { y: yb + 15, class: 'bf-tw' }, g, '×W');
+          follow(label, 'x', s, 8);
           svgEl('tspan', { dy: 3, 'font-size': 10 }, label, String(b.size));
           svgEl('tspan', { dy: -10, 'font-size': 10 }, label, String(b.k));
           g.setAttribute('tabindex', '0');
@@ -243,11 +279,9 @@ function butterflyPanel(): HTMLElement {
             `Butterfly on rows ${b.top} and ${b.bottom}, twiddle W ${b.size} to the ${b.k}`,
           );
           // An invisible box makes the whole butterfly easy to hit.
-          svgEl(
-            'rect',
-            { x: x0, y: yt - 8, width: x1 - x0, height: yb - yt + 16, class: 'bf-hit' },
-            g,
-          );
+          const hit = svgEl('rect', { y: yt - 8, height: yb - yt + 16, class: 'bf-hit' }, g);
+          follow(hit, 'x', s);
+          parts.push((x) => hit.setAttribute('width', String((x[s + 1] ?? 0) - (x[s] ?? 0))));
           const select = (): void => {
             selected = b;
             for (const other of group.querySelectorAll('.bf'))
@@ -264,10 +298,9 @@ function butterflyPanel(): HTMLElement {
 
     for (let r = 0; r < n; r++) {
       const src = bitReverse(r, bits);
-      svgEl(
+      const input = svgEl(
         'text',
         {
-          x: x(0) - 12,
           y: y(r) + 4,
           class: `bf-in${step === 0 ? ' on' : ''}`,
           'text-anchor': 'end',
@@ -275,10 +308,13 @@ function butterflyPanel(): HTMLElement {
         svg,
         `x[${src}]`,
       );
-      svgEl('text', { x: x(stages.length) + 12, y: y(r) + 4, class: 'bf-out' }, svg, `X[${r}]`);
+      follow(input, 'x', 0, -12);
+      const output = svgEl('text', { y: y(r) + 4, class: 'bf-out' }, svg, `X[${r}]`);
+      follow(output, 'x', stages.length, 12);
       for (let c = 0; c <= stages.length; c++)
-        svgEl('circle', { cx: x(c), cy: y(r), r: 3, class: 'bf-node' }, svg);
+        follow(svgEl('circle', { cy: y(r), r: 3, class: 'bf-node' }, svg), 'cx', c);
     }
+    place(columns.length === stages.length + 1 ? columns : targetColumns());
 
     prev.disabled = step === 0;
     next.disabled = step === stages.length;
@@ -290,20 +326,24 @@ function butterflyPanel(): HTMLElement {
   }
 
   size.addEventListener('change', () => {
+    stopCamera();
     n = Number(size.value);
     step = 0;
     selected = null;
     draw();
+    moveCamera();
   });
   prev.addEventListener('click', () => {
     step--;
     selected = null;
     draw();
+    moveCamera();
   });
   next.addEventListener('click', () => {
     step++;
     selected = null;
     draw();
+    moveCamera();
   });
 
   panel.append(
@@ -469,28 +509,50 @@ function signalPanel(): HTMLElement {
   const timeKey = html('div', {});
   const specKey = html('div', {});
 
-  function update(): void {
-    const window = windowSel.value as WindowName;
-    const active: Tone[] = [];
+  /** Each tone as drawn now, in Hz and dB; a tone that is off rests at the floor. */
+  let shown: Array<{ freq: number; db: number }> = [];
+  let stopGlide = (): void => undefined;
+
+  /** Read the controls, then move the drawn signal there: at once, or gliding. */
+  function update(glide = false): void {
+    const target: typeof shown = [];
     const notes: string[] = [];
     tones.forEach((t, i) => {
       const db = Number(t.level.input.value);
       t.level.out.value = `${db} dB`;
       let f = Math.min(FS / 2, Math.max(0, Number(t.freq.value) || 0));
       if (snap.checked) f = Math.round(f / BIN) * BIN;
+      target.push({ freq: f, db: t.on.checked ? db : FLOOR_DB });
       if (!t.on.checked) return;
-      active.push({ freq: f, amp: 10 ** (db / 20) });
       const bin = f / BIN;
       const off = Math.abs(bin - Math.round(bin));
       notes.push(
         `Tone ${i + 1}: ${num(f, 2)} Hz = bin ${num(bin, 2)}${off < 0.005 ? ' (on a bin)' : ` (${num(off, 2)} bin off)`}`,
       );
     });
-    const noiseDb = Number(noise.input.value);
-    noise.out.value = `${noiseDb} dB`;
+    noise.out.value = `${Number(noise.input.value)} dB`;
     where.textContent = notes.length ? `${notes.join(' · ')}.` : 'All tones are off.';
 
-    const x = synthesize(active, 10 ** (noiseDb / 20), N, FS);
+    stopGlide();
+    const from = shown;
+    const at = (p: number): void => {
+      shown = target.map((t, i) => {
+        const f = from[i] ?? t;
+        return { freq: f.freq + (t.freq - f.freq) * p, db: f.db + (t.db - f.db) * p };
+      });
+      analyse();
+    };
+    if (glide) stopGlide = tween(380, at);
+    else at(1);
+  }
+
+  /** Synthesize the shown tones and transform them: every frame of a glide is a real spectrum. */
+  function analyse(): void {
+    const window = windowSel.value as WindowName;
+    const active: Tone[] = shown
+      .filter((t) => t.db > FLOOR_DB)
+      .map((t) => ({ freq: t.freq, amp: 10 ** (t.db / 20) }));
+    const x = synthesize(active, 10 ** (Number(noise.input.value) / 20), N, FS);
     const chosen = amplitudeSpectrumDb(x, window, FLOOR_DB);
     const raw = window === 'rectangular' ? chosen : amplitudeSpectrumDb(x, 'rectangular', FLOOR_DB);
     const t = (i: number): number => (1000 * i) / FS;
@@ -540,9 +602,11 @@ function signalPanel(): HTMLElement {
     specKey.replaceChildren(legendKey(specSeries.map((s) => [s.label, s.color])));
   }
 
-  for (const t of tones)
-    for (const el of [t.on, t.freq, t.level.input]) el.addEventListener('input', update);
-  for (const el of [noise.input, windowSel, snap]) el.addEventListener('input', update);
+  // Sliders already move bit by bit; switches and typed values glide to the new signal.
+  for (const el of [...tones.map((t) => t.level.input), noise.input, windowSel])
+    el.addEventListener('input', () => update());
+  for (const el of [...tones.flatMap((t) => [t.on, t.freq]), snap])
+    el.addEventListener('input', () => update(true));
 
   panel.append(
     heading,

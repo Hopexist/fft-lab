@@ -235,6 +235,19 @@ The planner's radix route (for example N=2048 real, via N=1024) in mono on fores
 ### Charts
 SVG line charts with grid lines, axis lines, muted 12px tick labels, direct end labels in text color, dots ringed in forest-panel, a dashed muted crosshair and a forest-raised tooltip. Legend items are toggle buttons with a 2px-radius swatch; a hidden series drops to 45% opacity with a strikethrough.
 
+### Records
+The sample picker: one 44px disc per clip, its spectrogram bent so time runs clockwise from the top. A native radio group; the chosen disc has a 2px leaf-accent ring. While a clip plays, its disc turns once per clip, so the moment being heard is at the top. The visitor's own file is a plain disc with one mark.
+
+## Motion
+
+Motion shows something true about the audio, the algorithm or a result; otherwise it is left out. The rules live in `web/src/motion/motion.ts`.
+
+- **Setting.** Every effect obeys the header's Motion control: On, Reduced or Off, defaulting to the system. Below On, changes are instant.
+- **Benchmarks.** While one runs, no animation, loop or playback is allowed.
+- **Data.** Reveals only uncover: the finished spectrogram or chart is already in place, and nothing plotted moves from its position. Live effects read their levels from the clip through this project's FFT.
+- **Input.** Never clip, transform or cover the page in a way that takes clicks from it. Animated text keeps its real text in the DOM.
+- **Timing.** 160ms for state changes, 200 to 420ms for transitions, up to 700ms for a one-off reveal (the title's swap is 1.3s). Ease-out by default; overshoot is for sizes only.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -243,10 +256,10 @@ SVG line charts with grid lines, axis lines, muted 12px tick labels, direct end 
 - **Do** use the series palette in its validated order, with fftlab first.
 - **Do** set tabular numerals on every number that changes.
 - **Do** update a spectrogram canvas constant whenever the CSS token it mirrors changes.
-- **Do** keep targets at 24px or more and respect reduced motion (transitions switch off).
+- **Do** keep targets at 24px or more and respect the Motion setting (see Motion).
 
 ### Don't:
-- **Don't** use gradients, glow, glass or drop shadows on chrome.
+- **Don't** use gradients, glow, glass or drop shadows on chrome. Two moving marks are exempt: the light that crosses Play once when a clip is ready, and the short fade behind the playhead.
 - **Don't** load web fonts; use the system stack and the mono stack.
 - **Don't** use series colors or colormaps to style chrome, or chrome tokens to encode data.
 - **Don't** reorder the series palette or put fftlab on the green slot.
