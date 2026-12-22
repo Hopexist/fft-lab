@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T02:23:04+00:00",
+  "title": "Design System: fft-lab",
+  "extensions": {
+    "colorMeta": {
+      "forest-ground": {
+        "role": "neutral",
+        "displayName": "Forest Ground",
+        "canonical": "oklch(20.3% 0.023 160)",
+        "tonalRamp": [
+          "#070d09",
+          "#1e2822",
+          "#3a453e",
+          "#57655d",
+          "#78877e",
+          "#9ba9a1",
+          "#c1ccc5",
+          "#e7f1eb"
+        ]
+      },
+      "forest-panel": {
+        "role": "neutral",
+        "displayName": "Forest Panel",
+        "canonical": "oklch(23.5% 0.027 162)",
+        "tonalRamp": [
+          "#060d09",
+          "#1d2822",
+          "#38463e",
+          "#55665d",
+          "#76877e",
+          "#9aaaa1",
+          "#bfcdc5",
+          "#e6f2eb"
+        ]
+      },
+      "forest-raised": {
+        "role": "neutral",
+        "displayName": "Raised Moss",
+        "canonical": "oklch(26.8% 0.032 161)",
+        "tonalRamp": [
+          "#050e09",
+          "#1b2922",
+          "#36473e",
+          "#52675c",
+          "#73887d",
+          "#97aaa0",
+          "#bdcec5",
+          "#e4f3eb"
+        ]
+      },
+      "forest-hover": {
+        "role": "neutral",
+        "displayName": "Hover Moss",
+        "canonical": "oklch(30.2% 0.037 160)",
+        "tonalRamp": [
+          "#040e08",
+          "#1a2921",
+          "#34473d",
+          "#51685b",
+          "#71897b",
+          "#96ab9f",
+          "#bccfc4",
+          "#e3f3ea"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "oklch(32.3% 0.034 159)",
+        "tonalRamp": [
+          "#050e08",
+          "#1b2921",
+          "#36473d",
+          "#52675a",
+          "#73897b",
+          "#97ab9f",
+          "#bdcec3",
+          "#e4f3ea"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Strong Border",
+        "canonical": "oklch(40.3% 0.044 159)",
+        "tonalRamp": [
+          "#030e08",
+          "#182a20",
+          "#31483b",
+          "#4d6959",
+          "#6d8a7a",
+          "#93ac9d",
+          "#b9d0c2",
+          "#e1f4e9"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Grid",
+        "canonical": "oklch(28.9% 0.032 162)",
+        "tonalRamp": [
+          "#050e09",
+          "#1b2822",
+          "#36463e",
+          "#52675c",
+          "#73887d",
+          "#97aaa0",
+          "#bdcec5",
+          "#e5f2eb"
+        ]
+      },
+      "axis": {
+        "role": "neutral",
+        "displayName": "Axis",
+        "canonical": "oklch(48.3% 0.042 159)",
+        "tonalRamp": [
+          "#030e08",
+          "#182920",
+          "#32483c",
+          "#4e6859",
+          "#6f8a7a",
+          "#94ac9d",
+          "#bacfc2",
+          "#e2f4e9"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Pale Leaf Text",
+        "canonical": "oklch(94.4% 0.012 157)",
+        "tonalRamp": [
+          "#090c0a",
+          "#222623",
+          "#3e4440",
+          "#5c635f",
+          "#7d857f",
+          "#a0a7a2",
+          "#c5cbc7",
+          "#ebf0ec"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Sage Muted",
+        "canonical": "oklch(74.6% 0.031 158)",
+        "tonalRamp": [
+          "#050d08",
+          "#1c2821",
+          "#37463d",
+          "#54675b",
+          "#74887c",
+          "#99aa9f",
+          "#becec4",
+          "#e5f2ea"
+        ]
+      },
+      "canvas-axis-text": {
+        "role": "neutral",
+        "displayName": "Canvas Axis Text",
+        "canonical": "oklch(85.5% 0.023 156)",
+        "tonalRamp": [
+          "#070d09",
+          "#1f2722",
+          "#3a453e",
+          "#58655c",
+          "#79867d",
+          "#9ca9a0",
+          "#c1ccc5",
+          "#e8f1eb"
+        ]
+      },
+      "leaf-accent": {
+        "role": "primary",
+        "displayName": "Leaf Green",
+        "canonical": "oklch(78.0% 0.147 156)",
+        "tonalRamp": [
+          "#001400",
+          "#00320d",
+          "#005324",
+          "#00773e",
+          "#1f9a5e",
+          "#5fbb85",
+          "#91ddae",
+          "#c2ffd7"
+        ]
+      },
+      "leaf-accent-hover": {
+        "role": "primary",
+        "displayName": "Bright Leaf",
+        "canonical": "oklch(82.6% 0.133 157)",
+        "tonalRamp": [
+          "#001301",
+          "#003111",
+          "#005229",
+          "#007543",
+          "#2f9863",
+          "#66ba8a",
+          "#96dcb1",
+          "#c6fedb"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "Night Moss Ink",
+        "canonical": "oklch(18.4% 0.018 162)",
+        "tonalRamp": [
+          "#080d0a",
+          "#202723",
+          "#3b4540",
+          "#59645e",
+          "#7a867f",
+          "#9da8a2",
+          "#c2ccc7",
+          "#e9f1ec"
+        ]
+      },
+      "series-1-blue": {
+        "role": "data",
+        "displayName": "Series 1 Blue (fftlab)",
+        "canonical": "oklch(63.6% 0.168 254)",
+        "tonalRamp": [
+          "#000531",
+          "#00225a",
+          "#004087",
+          "#0060b7",
+          "#3283dd",
+          "#64a8f8",
+          "#93cdff",
+          "#c2f3ff"
+        ]
+      },
+      "series-2-orange": {
+        "role": "data",
+        "displayName": "Series 2 Orange",
+        "canonical": "oklch(66.1% 0.177 44)",
+        "tonalRamp": [
+          "#280000",
+          "#500000",
+          "#7b1800",
+          "#a83400",
+          "#d0591a",
+          "#ee8456",
+          "#ffaf87",
+          "#ffd9b8"
+        ]
+      },
+      "series-3-teal": {
+        "role": "data",
+        "displayName": "Series 3 Teal",
+        "canonical": "oklch(65.2% 0.126 173)",
+        "tonalRamp": [
+          "#001308",
+          "#003121",
+          "#00523c",
+          "#00765a",
+          "#00997b",
+          "#57ba9f",
+          "#8cdcc3",
+          "#beffea"
+        ]
+      },
+      "series-4-amber": {
+        "role": "data",
+        "displayName": "Series 4 Amber",
+        "canonical": "oklch(69.8% 0.146 75)",
+        "tonalRamp": [
+          "#1d0200",
+          "#401900",
+          "#653400",
+          "#8d5200",
+          "#b17400",
+          "#d19947",
+          "#f0c07d",
+          "#ffe7b1"
+        ]
+      },
+      "series-5-pink": {
+        "role": "data",
+        "displayName": "Series 5 Pink",
+        "canonical": "oklch(64.1% 0.192 358)",
+        "tonalRamp": [
+          "#28000b",
+          "#500024",
+          "#7c0041",
+          "#aa1f60",
+          "#d24881",
+          "#f077a4",
+          "#ffa4c8",
+          "#ffd0ee"
+        ]
+      },
+      "series-6-green": {
+        "role": "data",
+        "displayName": "Series 6 Green",
+        "canonical": "oklch(64.7% 0.209 144)",
+        "tonalRamp": [
+          "#001400",
+          "#003300",
+          "#005600",
+          "#007a00",
+          "#099e1f",
+          "#59bf5a",
+          "#8de18b",
+          "#beffbc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The wordmark in the top bar."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings on Benchmark and Explainer."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; hints cap at 75ch."
+      },
+      "label-strong": {
+        "displayName": "Label Strong",
+        "purpose": "Tabs, buttons, panel summaries."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, hints, captions, readouts."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Route chip, clock, butterfly indices and formulas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "current-segment-ring",
+        "value": "inset 0 0 0 1px #335040",
+        "purpose": "Marks the current tab segment; the only shadow in the system."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Shared ease-out for state transitions."
+      },
+      {
+        "name": "state-change",
+        "value": "160ms",
+        "purpose": "Fill, border, color and chevron rotation changes. Disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "899px",
+        "purpose": "At or below: stacked layout, pinned transport bar, 240px charts."
+      }
+    ],
+    "dataPalettes": {
+      "series": {
+        "order": [
+          "#338ced",
+          "#e76624",
+          "#00a888",
+          "#d28e05",
+          "#e24d8b",
+          "#0aac23"
+        ],
+        "validatedOn": "#12221a",
+        "note": "Order fixed; fftlab on the green slot failed CVD (deutan dE 0.4)."
+      },
+      "colormaps": [
+        "viridis",
+        "magma",
+        "inferno",
+        "grayscale"
+      ]
+    },
+    "canvasMirrors": {
+      "source": "web/src/ui/spectrogram.ts",
+      "BACKGROUND": "#12221a (forest-panel)",
+      "TEXT": "#c4d4c9 (canvas-axis-text)",
+      "FRAME": "rgba(230, 239, 233, 0.3) (text at 30%)",
+      "FONT": "11px system stack"
+    },
+    "measured": {
+      "contrast": {
+        "text-on-ground": "15.2:1",
+        "muted-on-surfaces": "6.7-8.0:1",
+        "on-accent-on-accent": "9.9:1"
+      },
+      "lighthouse": "Accessibility, Best Practices, SEO 100 on all tabs; desktop Performance 100"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per view (Play).",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.3-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5Z\"/></svg>Play</button>",
+      "css": ".ds-btn-primary{font:inherit;font-weight:600;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;cursor:pointer;transition:background-color 160ms var(--ease),border-color 160ms var(--ease);padding:4px 16px;min-width:104px;color:var(--on-accent);background-color:var(--accent);border:1px solid var(--accent);} .ds-btn-primary:hover{background-color:var(--accent-hover);border-color:var(--accent-hover);} .ds-btn-primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action (Open file, Export PNG, legend toggles).",
+      "html": "<button class=\"ds-btn\" type=\"button\">Export PNG</button>",
+      "css": ".ds-btn{font:inherit;font-weight:600;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;cursor:pointer;transition:background-color 160ms var(--ease),border-color 160ms var(--ease);padding:4px 12px;color:var(--text);background-color:var(--raised);border:1px solid var(--border-strong);} .ds-btn:hover{background-color:var(--hover);border-color:var(--axis);} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .ds-btn:disabled{opacity:.45;cursor:default;}"
+    },
+    {
+      "name": "Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Native select with the drawn 12px chevron.",
+      "html": "<select class=\"ds-select\" aria-label=\"FFT size\"><option>2048</option><option>1536</option></select>",
+      "css": ".ds-select{font:inherit;appearance:none;min-height:36px;padding:4px 32px 4px 12px;color:var(--text);background-color:var(--raised);border:1px solid var(--border-strong);border-radius:7px;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%239db3a5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 10px center;background-size:12px;cursor:pointer;transition:background-color 160ms var(--ease),border-color 160ms var(--ease);} .ds-select:hover{background-color:var(--hover);border-color:var(--axis);} .ds-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Top-bar tab control; the current tab is a raised neutral segment.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab\" href=\"#\" aria-current=\"page\">Spectrogram</a><a class=\"ds-tab\" href=\"#\">Benchmark</a><a class=\"ds-tab\" href=\"#\">Explainer</a></nav>",
+      "css": ".ds-tabs{display:inline-flex;gap:2px;padding:3px;background:var(--bg);border:1px solid var(--border);border-radius:8px;} .ds-tab{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:6px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.93rem;transition:background-color 160ms var(--ease),color 160ms var(--ease);} .ds-tab:hover{color:var(--text);background:var(--raised);} .ds-tab[aria-current='page']{color:var(--text);background:var(--raised);box-shadow:inset 0 0 0 1px var(--border-strong);} .ds-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat bordered surface for rail groups and pages.",
+      "html": "<section class=\"ds-panel\"><p class=\"ds-panel-title\">Analysis</p><p class=\"ds-panel-hint\">Window, overlap and FFT size.</p></section>",
+      "css": ".ds-panel{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px;max-width:300px;color:var(--text);} .ds-panel-title{margin:0;font-weight:600;font-size:.93rem;} .ds-panel-hint{margin:6px 0 0;color:var(--muted);font-size:.87rem;}"
+    },
+    {
+      "name": "Route Chip",
+      "kind": "chip",
+      "refersTo": "route-chip",
+      "description": "Mono chip showing the planner's radix route.",
+      "html": "<p class=\"ds-chip\">N=2048 real, via N=1024 → [4, 4, 4, 4, 4]</p>",
+      "css": ".ds-chip{display:inline-block;margin:0;padding:4px 10px;font-family:var(--mono);font-size:.82rem;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:6px;}"
+    },
+    {
+      "name": "Chart Legend",
+      "kind": "custom",
+      "refersTo": "button-secondary",
+      "description": "Series toggles with swatches in the fixed validated order; off drops to 45% with a strikethrough.",
+      "html": "<div class=\"ds-legend\"><button class=\"ds-leg\" aria-pressed=\"true\"><span class=\"ds-sw\" style=\"background:#338ced\"></span>fftlab (mine)</button><button class=\"ds-leg\" aria-pressed=\"true\"><span class=\"ds-sw\" style=\"background:#e76624\"></span>fft.js</button><button class=\"ds-leg\" aria-pressed=\"false\"><span class=\"ds-sw\" style=\"background:#00a888\"></span>KissFFT</button></div>",
+      "css": ".ds-legend{display:flex;flex-wrap:wrap;gap:8px;} .ds-leg{font:inherit;font-size:.87rem;font-weight:600;min-height:32px;padding:4px 12px;display:inline-flex;align-items:center;color:var(--text);background:var(--raised);border:1px solid var(--border-strong);border-radius:7px;cursor:pointer;} .ds-leg:hover{background:var(--hover);border-color:var(--axis);} .ds-leg:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .ds-leg[aria-pressed='false']{opacity:.45;text-decoration:line-through;} .ds-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Forest-Floor Workbench",
+    "overview": "fft-lab is the category-standard dark developer-tool shell, done carefully: a compact top bar, a segmented tab control, a 300px control rail and one large plot pane. Its color comes from the ground up. Every neutral is tinted toward forest green, so the whole shell reads green at a glance without any neon accent doing the work. A single leaf green marks only the primary action, focus, selection and links.\n\nThe chrome recedes so the data can lead. Craft is carried by 1px borders, a tight spacing rhythm, tabular numerals and a disciplined type ramp, not by decoration. Surfaces are flat fills: no gradients, no glow, no glass. The only saturated color on screen beyond the accent belongs to data: the chart series and the spectrogram colormap.",
+    "keyCharacteristics": [
+      "Green-tinted neutral ladder (ground, panel, raised, hover) separated by 1px borders.",
+      "One leaf-green accent, reserved for primary action, focus, selection and links.",
+      "System UI type with a mono for planner and clock data; no web fonts.",
+      "Flat fills, 6 to 8px radii, inset-ring selection instead of shadows.",
+      "Data colors (series palette, colormaps) are separate from chrome colors."
+    ],
+    "rules": [
+      {
+        "name": "The Ground-Up Green Rule",
+        "body": "Green identity comes from the tinted neutrals, not from spending the accent. The accent appears only on the primary action, focus, selection, links and the active state of a diagram.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Series Order Rule",
+        "body": "The series palette passed the dataviz validator on forest-panel in exactly this order. Moving fftlab onto the green slot failed color-vision-deficiency separation (deutan ΔE 0.4), so the order is locked; add series at the end, re-validated.",
+        "section": "colors"
+      },
+      {
+        "name": "The Data Is Not Chrome Rule",
+        "body": "Series colors and colormaps never style controls, borders or text outside a chart; chrome colors never encode data.",
+        "section": "colors"
+      },
+      {
+        "name": "The Canvas Mirror Rule",
+        "body": "Canvas paint cannot read CSS custom properties, so canvas constants copy the token values (background is forest-panel, frame lines are text at 30% alpha). Change a token and its canvas mirror together.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Every changing number (outputs, readouts, clock, tables, chart ticks, tooltips) uses tabular numerals so values do not jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The System Stack Rule",
+        "body": "System fonts only. No web fonts are loaded.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Depth Rule",
+        "body": "A surface steps one tone up from its parent and takes a 1px border; nothing floats on a shadow, glow or blur.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep leaf-accent to the primary action, focus, selection, links and an active diagram state.",
+      "**Do** layer surfaces by tone (forest-ground, forest-panel, forest-raised, forest-hover) with 1px borders.",
+      "**Do** use the series palette in its validated order, with fftlab first.",
+      "**Do** set tabular numerals on every number that changes.",
+      "**Do** update a spectrogram canvas constant whenever the CSS token it mirrors changes.",
+      "**Do** keep targets at 24px or more and respect reduced motion (transitions switch off)."
+    ],
+    "donts": [
+      "**Don't** use gradients, glow, glass or drop shadows on chrome.",
+      "**Don't** load web fonts; use the system stack and the mono stack.",
+      "**Don't** use series colors or colormaps to style chrome, or chrome tokens to encode data.",
+      "**Don't** reorder the series palette or put fftlab on the green slot."
+    ]
+  }
+}

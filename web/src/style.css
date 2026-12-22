@@ -688,7 +688,7 @@ table.data th {
 
 .butterfly text {
   font-size: 13px;
-  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-family: var(--mono);
 }
 
 .bf-head {
@@ -809,7 +809,7 @@ table.data th {
 }
 
 .formula {
-  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-family: var(--mono);
   font-size: 0.9rem;
   white-space: pre-wrap;
 }
