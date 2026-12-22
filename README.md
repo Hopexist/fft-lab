@@ -125,6 +125,8 @@ web/src/ui/          spectrogram, benchmark and explainer pages, SVG charts
 web/src/workers/     STFT worker
 web/src/bench/       benchmark worker and library adapters (the only place fft.js/KissFFT are imported)
 docs/                ALGORITHMS.md, BENCHMARKS.md, images
+PRODUCT.md          who the site is for and what it must prove
+DESIGN.md           the web UI design system (forest-green palette, type, components)
 ```
 
 [web/README.md](web/README.md) describes each tab in more detail.
