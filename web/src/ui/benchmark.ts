@@ -11,6 +11,7 @@
 
 import type { BenchRequest, BenchResponse, ImplInfo } from '../bench/bench.worker';
 import { withinRunSpread } from '../bench/stats';
+import { motion } from '../motion/browser';
 import {
   formatMflops,
   formatMs,
@@ -210,6 +211,12 @@ function livePanel(): HTMLElement {
   });
   status.setAttribute('aria-live', 'polite');
   const note = h('p', { className: 'hint' });
+  const paused = h('p', {
+    className: 'hint',
+    textContent: 'Motion paused for accurate timing.',
+    hidden: true,
+  });
+  let resumeMotion = (): void => {};
 
   const pair = chartPair();
   const legend = new Legend('Libraries', () => redraw());
@@ -279,6 +286,8 @@ function livePanel(): HTMLElement {
     runButton.disabled = false;
     stopButton.disabled = true;
     status.textContent = message;
+    paused.hidden = true;
+    resumeMotion();
   }
 
   runButton.addEventListener('click', () => {
@@ -302,6 +311,8 @@ function livePanel(): HTMLElement {
         ? 'Real input: fft.js and KissFFT return bins 0..N/2; mine also fills the mirrored upper half.'
         : '';
     worker = new Worker(new URL('../bench/bench.worker.ts', import.meta.url), { type: 'module' });
+    resumeMotion = motion.hold('benchmark');
+    paused.hidden = false;
     worker.onerror = (e) => finish(`Benchmark worker failed: ${e.message}`);
     worker.onmessage = (e: MessageEvent<BenchResponse>) => {
       const msg = e.data;
@@ -353,6 +364,7 @@ function livePanel(): HTMLElement {
       h('div', { className: 'row' }, runButton, stopButton),
     ),
     status,
+    paused,
     note,
     legend.element,
     pair.element,

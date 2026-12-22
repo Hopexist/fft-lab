@@ -1,5 +1,6 @@
 import './style.css';
 import type { WindowName } from './dsp/windows';
+import { bindToggle, motion } from './motion/browser';
 import { decodeAudio, Player } from './ui/audio';
 import { formatClock, type ColormapName, type FreqScale } from './ui/scale';
 import { SpectrogramView, type Display } from './ui/spectrogram';
@@ -41,6 +42,7 @@ const ui = {
   dbMaxOut: byId('db-max-out', HTMLOutputElement),
   colormap: byId('colormap', HTMLSelectElement),
   repo: byId('repo', HTMLAnchorElement),
+  motion: byId('motion', HTMLSelectElement),
 };
 
 function display(): Display {
@@ -88,7 +90,7 @@ async function load(name: string, bytes: () => Promise<ArrayBuffer>): Promise<vo
     if (token !== loadToken) return; // a newer load started meanwhile
     clip = { name, samples: audio.samples, sampleRate: audio.sampleRate, duration: audio.duration };
     player.load(audio.buffer);
-    ui.play.disabled = false;
+    syncPlay();
     ui.export.disabled = false;
     updateTransport();
     startStft();
@@ -156,17 +158,29 @@ document.addEventListener('drop', (e) => {
 
 let worker: Worker | null = null;
 let busy = false;
+/** Lets the canvas effects run again once the STFT is done. */
+let releaseMotion: (() => void) | null = null;
 let jobId = 0;
 let job: (Clip & { frameLen: number; hop: number }) | null = null;
 /** Newest pool request not yet sent. One is in flight at a time, so resize bursts coalesce. */
 let poolWanted: { width: number; height: number; scale: FreqScale } | null = null;
 let poolInFlight = false;
 
+function setBusy(value: boolean): void {
+  busy = value;
+  if (value) {
+    releaseMotion ??= motion.hold('stft');
+  } else {
+    releaseMotion?.();
+    releaseMotion = null;
+  }
+}
+
 function spawnWorker(): Worker {
   const w = new Worker(new URL('./workers/fft.worker.ts', import.meta.url), { type: 'module' });
   w.onmessage = (e: MessageEvent<WorkerResponse>) => onWorkerMessage(e.data);
   w.onerror = (e) => {
-    busy = false;
+    setBusy(false);
     poolInFlight = false;
     ui.progress.hidden = true;
     ui.route.textContent = `STFT worker failed: ${e.message}`;
@@ -204,7 +218,7 @@ function startStft(): void {
   const { frameLen, hop, window } = analysis();
   const samples = clip.samples.slice(); // transferred to the worker; the page keeps its copy
   job = { ...clip, frameLen, hop };
-  busy = true;
+  setBusy(true);
   ui.progress.value = 0;
   ui.progress.hidden = false;
   ui.route.textContent = `Computing ${frameLen}-point STFT…`;
@@ -226,7 +240,7 @@ function onWorkerMessage(msg: WorkerResponse): void {
     ui.progress.value = msg.fraction;
     return;
   }
-  busy = false;
+  setBusy(false);
   ui.progress.hidden = true;
   if (msg.type === 'error') {
     poolInFlight = false;
@@ -283,8 +297,14 @@ function tick(): void {
   if (player.playing) requestAnimationFrame(tick);
 }
 
+/** No playback while a benchmark runs: decoding, drawing and audio would share its CPU. */
+function syncPlay(): void {
+  ui.play.disabled = !player.ready || motion.held('benchmark');
+}
+motion.subscribe(syncPlay);
+
 function togglePlay(): void {
-  if (!player.ready) return;
+  if (ui.play.disabled) return;
   if (player.playing) {
     player.pause();
   } else {
@@ -368,7 +388,12 @@ function showTab(): void {
     player.pause();
     updateTransport();
   }
-  if (tab === 'spectrogram' || mounted.has(tab)) return;
+  if (tab === 'spectrogram') {
+    // First visit only, so opening another tab directly doesn't download 260 KB of audio.
+    if (loadToken === 0) loadSample(SAMPLES[0].id);
+    return;
+  }
+  if (mounted.has(tab)) return;
   mounted.add(tab);
   const root = byId(`tab-${tab}`, HTMLElement);
   root.textContent = 'Loading…';
@@ -396,5 +421,5 @@ if (window.matchMedia('(min-width: 900px)').matches) {
 }
 ui.readout.textContent = READOUT_HINT;
 onDbInput('min');
+bindToggle(ui.motion);
 showTab();
-loadSample(SAMPLES[0].id);
