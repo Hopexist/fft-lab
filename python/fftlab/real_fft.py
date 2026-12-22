@@ -36,6 +36,8 @@ from typing import Protocol
 import numpy as np
 from numpy.typing import ArrayLike
 
+from fftlab.twiddles import unit_root
+
 
 class ComplexPlan(Protocol):
     n: int
@@ -60,7 +62,7 @@ class RealFFTPlan:
             raise ValueError(f"real plan of length {n} needs a complex plan of length {expected}")
         self.n = n
         self.inner = inner
-        self.twiddles = np.exp(-2j * np.pi * np.arange(n // 2 + 1) / n) if n % 2 == 0 else None
+        self.twiddles = unit_root(np.arange(n // 2 + 1), n) if n % 2 == 0 else None
 
     def __repr__(self) -> str:
         return f"RealFFTPlan(N={self.n}, inner={self.inner!r})"

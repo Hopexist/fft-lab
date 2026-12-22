@@ -29,6 +29,7 @@ import numpy as np
 from numpy.typing import ArrayLike
 
 from fftlab.radix2 import Radix2Plan
+from fftlab.twiddles import unit_root
 
 
 class BluesteinPlan:
@@ -49,7 +50,7 @@ class BluesteinPlan:
         self.radix2 = Radix2Plan(self.m)
         # c[n] has period 2N in n^2, so reduce first: n^2 itself loses phase precision.
         n2 = np.arange(n, dtype=np.int64) ** 2 % (2 * n)
-        self.chirp = np.exp(-1j * np.pi * n2 / n)
+        self.chirp = unit_root(n2, 2 * n)  # exp(-iπ n²/N) = W_{2N}^(n² mod 2N)
         b = np.zeros(self.m, dtype=np.complex128)
         b[:n] = self.chirp.conj()
         b[self.m - n + 1 :] = self.chirp[1:][::-1].conj()

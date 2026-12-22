@@ -44,6 +44,7 @@ import numpy as np
 from numpy.typing import ArrayLike
 
 from fftlab.planner import factorize
+from fftlab.twiddles import unit_root
 
 # Forward butterflies: out[t] = sum_s W_p^(s*t) * b[:, s] with W_p = exp(-2*pi*i/p).
 # b has shape (L, p, r); out has shape (p, L, r).
@@ -76,8 +77,9 @@ def _butterfly4(b: np.ndarray, out: np.ndarray) -> None:
     out[3] = a1 - c1
 
 
-_C1, _C2 = math.cos(2 * math.pi / 5), math.cos(4 * math.pi / 5)
-_S1, _S2 = math.sin(2 * math.pi / 5), math.sin(4 * math.pi / 5)
+_W5 = unit_root(np.arange(3), 5)  # W_5^k = cos(2πk/5) - i sin(2πk/5)
+_C1, _C2 = float(_W5[1].real), float(_W5[2].real)
+_S1, _S2 = float(-_W5[1].imag), float(-_W5[2].imag)
 
 
 def _butterfly5(b: np.ndarray, out: np.ndarray) -> None:
@@ -120,12 +122,11 @@ class MixedRadixPlan:
             r //= p
             size = p * L
             sk = np.arange(L)[:, None] * np.arange(p)[None, :]
-            # (s*k) mod size keeps exponents small so large products don't lose phase.
-            tw = np.exp(-2j * np.pi * (sk % size) / size)[:, :, None] if L > 1 else None
+            tw = unit_root(sk, size)[:, :, None] if L > 1 else None
             mat = None
             if p not in _BUTTERFLIES:
                 ts = np.outer(np.arange(p), np.arange(p)) % p
-                mat = np.exp(-2j * np.pi * ts / p)
+                mat = unit_root(ts, p)
             self.stages.append((p, L, r, tw, mat))
             L = size
 

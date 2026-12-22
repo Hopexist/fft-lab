@@ -35,6 +35,8 @@ inverse uses the conjugate twiddles and scales by 1/N.
 import numpy as np
 from numpy.typing import ArrayLike
 
+from fftlab.twiddles import unit_root
+
 
 def _check_power_of_two(n: int) -> None:
     if n < 1 or n & (n - 1):
@@ -69,7 +71,7 @@ class Radix2Plan:
         self.n = n
         bits = n.bit_length() - 1
         # Computed directly, not by repeated multiplication, so error doesn't accumulate.
-        self.twiddles = np.exp(-2j * np.pi * np.arange(n // 2) / n)
+        self.twiddles = unit_root(np.arange(n // 2), n)
         idx = np.arange(n)
         rev = np.zeros(n, dtype=np.intp)
         for b in range(bits):

@@ -16,11 +16,13 @@ so it costs N^2 complex multiply-adds.
 import numpy as np
 from numpy.typing import ArrayLike
 
+from fftlab.twiddles import unit_root
+
 
 def _dft_matrix(n: int, sign: int) -> np.ndarray:
     k = np.arange(n)
-    # (k*n) % N keeps the exponent small, so large k*n doesn't lose phase precision.
-    return np.exp(sign * 2j * np.pi * (np.outer(k, k) % n) / n)
+    w = unit_root(np.outer(k, k), n)  # exp(-2πi kn/N), reduced exactly before any rounding
+    return w if sign < 0 else w.conj()
 
 
 def dft(x: ArrayLike) -> np.ndarray:
