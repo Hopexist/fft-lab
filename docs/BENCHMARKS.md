@@ -17,7 +17,7 @@
   | `scipy.fft` (pocketfft) | 5,789 | ~1.2× |
   | FFTW 3 via pyFFTW | 21,386 | ~3.7× |
 
-- **Planning cost is the reverse story.** An fftlab plan costs about as much as one transform (5.0 ms at 2¹⁶). FFTW's `FFTW_MEASURE` planning costs 2.1 s at 2¹⁶ and 6.4 s at 2²⁰ (24 s for the real-input plan). FFTW then executes 1.7–32× faster than `numpy.fft`.
+- **Planning cost is the reverse story.** An fftlab plan costs about as much as one transform (5.0 ms at 2¹⁶ in this run; 8–10 ms since the twiddle change described below the plan table). FFTW's `FFTW_MEASURE` planning costs 2.1 s at 2¹⁶ and 6.4 s at 2²⁰ (24 s for the real-input plan). FFTW then executes 1.7–32× faster than `numpy.fft`.
 
 ![Time vs N](img/bench_time.png)
 ![MFLOPS vs N](img/bench_mflops.png)
@@ -86,6 +86,8 @@ Cold plan time, µs:
 | 1,024 | 252 | 108,258 | 223 | 155,600 |
 | 65,536 | 5,027 | 2,097,189 | 4,384 | 1,612,621 |
 | 1,048,576 | 89,834 | 6,383,607 | 95,750 | 23,916,119 |
+
+These fftlab plan times predate the octant-reduced twiddles (docs/ALGORITHMS.md), which made plan building slower. Median of 9 cold builds, two runs each, before → after: 1,024 complex 122–133 → 418–420 µs; 2¹⁶ complex 6.1–7.4 → 8.1–10.0 ms; 2²⁰ complex 93–103 → 117–129 ms. Execution is unchanged, so every execution time on this page still holds. In TypeScript the same change made plan builds 1.2–2.3× slower (2¹⁶ complex: 3.2–3.3 → 5.5–5.6 ms).
 
 ## What the numbers say
 
@@ -176,7 +178,7 @@ One run on the machine above, in Microsoft Edge 159, complex input (time per tra
 
 What it shows:
 - On powers of 2, fft.js is about 1.3–1.6× faster than mine and KissFFT about 2.2–3.0× faster. KissFFT also works in float32, so it moves half the data, and its error against mine is about 1e-7 rather than 1e-16; the chart labels each library's precision for that reason.
-- For powers of 4, fft.js returns exactly the same bits as my Stockham radix-4 code: same algorithm, same arithmetic order.
+- For powers of 4, fft.js used to return exactly the same bits as my Stockham radix-4 code: same algorithm, same arithmetic order, same `Math.cos`/`Math.sin` twiddles. Since the octant-reduced twiddles (docs/ALGORITHMS.md), the outputs differ by 1–5·10⁻¹⁶ in relative error. The timings above predate that change, which affects only plan building.
 - On a prime, Bluestein wins by a lot: KissFFT's generic butterfly is O(N·p), so N = 10,007 takes 41× longer than my chirp-z route.
 - These are one browser on one machine. Results move between browsers and runs; the tab exists so you can measure your own.
 

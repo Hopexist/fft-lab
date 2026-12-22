@@ -1,4 +1,4 @@
-"""Does twiddle rounding explain fftlab's accuracy gap to numpy?
+"""Do twiddle rounding errors explain fftlab's accuracy gap to numpy?
 
 Run from python/:  python -m benchmarks.twiddle_check
 

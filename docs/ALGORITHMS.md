@@ -153,36 +153,39 @@ Every FFT output is a sum of N products, each of which has gone through a chain 
 - **Cooley–Tukey:** each output passes through log₂N butterfly stages. The worst-case relative error is O(ε·log₂N). Rounding errors are close to independent random variables, so the RMS error grows like ε·√log₂N.
 - **Naive DFT, summed left to right:** each output is a running sum of N terms. The worst case is O(ε·N) and the RMS case is ε·√N.
 
-Both assume accurate twiddles. A twiddle that is off by δ adds δ to every output it touches, which is why every plan in fftlab computes twiddles directly from exact integer exponents and never by repeated multiplication.
+Both assume accurate twiddles. A twiddle that is off by δ adds δ to every output it touches. So every plan in fftlab computes each twiddle directly from its integer exponent, never by repeated multiplication, and uses an exact octant reduction to do it (see the twiddle bullet below).
 
 `python/benchmarks/error_growth.py` measures this. The reference is the same transform in 40-digit mpmath: a recursive radix-2 for powers of 2, and the direct O(N²) sum for primes. Each point is the RMS of `‖X − X_ref‖ / ‖X_ref‖` over four random complex inputs (one for N ≥ 2¹³). The difference is taken in mpmath, so the reference is never rounded to float64.
 
 ![Rounding error vs N](img/error_growth.png)
 
-What the measurement shows (numbers from `python/benchmarks/results/error_growth.json`):
+What the measurement shows (numbers from `python/benchmarks/results/error_growth.json`, with the octant-reduced twiddles described below):
 
 | N | fftlab (Stockham) | fftlab radix-2 | numpy.fft | naive, BLAS | naive, sequential |
 |---|---|---|---|---|---|
-| 16 | 9.2e-17 | 1.2e-16 | 8.5e-17 | 2.2e-16 | 2.9e-16 |
-| 1024 | 3.1e-16 | 3.9e-16 | 2.2e-16 | 8.0e-16 | 1.1e-15 |
-| 4096 | 3.6e-16 | 4.5e-16 | 2.5e-16 | 7.9e-16 | 2.2e-15 |
-| 65536 | 4.7e-16 | 5.8e-16 | 3.1e-16 | – | – |
+| 16 | 8.2e-17 | 9.5e-17 | 8.5e-17 | 1.0e-16 | 1.3e-16 |
+| 1024 | 1.9e-16 | 2.1e-16 | 2.2e-16 | 7.7e-16 | 1.1e-15 |
+| 4096 | 2.2e-16 | 2.3e-16 | 2.5e-16 | 7.6e-16 | 2.1e-15 |
+| 65536 | 2.6e-16 | 2.7e-16 | 3.1e-16 | – | – |
 
-- **The FFTs follow ε·√log₂N.** The guide line in the plot has coefficient 1 and is not fitted. Stockham lies on it from N = 2¹³ upward. At 2¹⁶ the error is 4.7·10⁻¹⁶, about four units of roundoff.
-- **Radix-2 is about 25% worse than Stockham.** Stockham does most of the work in radix-4 stages: half as many stages, so fewer roundings per output.
-- **numpy (pocketfft) is about 1.5× more accurate than fftlab, and the twiddles explain all of it.** `np.exp(-2j·π·m/size)` first rounds the angle, then rounds cos and sin of the rounded angle. That leaves about half the twiddles not correctly rounded: RMS error 1.03 ε, worst 5.9 ε. `python/benchmarks/twiddle_check.py` copies a plan, swaps in mpmath-exact twiddles rounded once to float64, and measures again on the same inputs. The library code is unchanged:
+- **The FFTs grow like ε·√log₂N.** At 2¹⁶ the error is 2.6·10⁻¹⁶, about 0.6 × ε·√log₂N, or 2.3 units of roundoff. The guide line in the plot has coefficient 1 and is not fitted.
+- **Radix-2 is about 7–9% worse than Stockham.** Stockham does most of the work in radix-4 stages: half as many stages, so fewer roundings per output.
+- **fftlab is now more accurate than numpy (pocketfft) at every N from 16 up, and equal at 4 and 8: 2.6 vs 3.1·10⁻¹⁶ at 2¹⁶.** Until this change it was 1.5× *less* accurate, and the twiddles were the whole reason. The old code computed `np.exp(-2j·π·m/size)` (`Math.cos`/`Math.sin` of the same angle in TypeScript). That rounds the angle first, and the absolute error of a rounded angle grows with the angle. Against mpmath, the old twiddles had RMS error 1.03 ε and worst case 5.9 ε, and half were not correctly rounded.
 
-  | N | fftlab | fftlab, exact twiddles | numpy.fft |
-  |---|---|---|---|
-  | 2⁸ | 2.5e-16 | 1.7e-16 | 1.8e-16 |
-  | 2¹² | 3.7e-16 | 2.1e-16 | 2.4e-16 |
-  | 2¹⁶ | 4.7e-16 | 2.5e-16 | 3.1e-16 |
+  The fix (`python/fftlab/twiddles.py`, `twiddle()` in `web/src/fft/util.ts`) splits 8m = o·size + r exactly in integers. Only the angle inside one octant, φ = (π/4)·r/size (or (π/4)·(size − r)/size in odd octants), is rounded, and φ lies in [0, π/4]. Every other angle comes from cos φ and sin φ by sign and swap symmetries, which add no rounding. At φ = π/4 exactly, the code uses √½ directly. The new twiddles have RMS error 0.40 ε and worst case 1.41 ε, i.e. at most 1 ulp per component. 72% are correctly rounded, not all of them, because cos and sin round once more themselves.
 
-  With exact twiddles fftlab is slightly *more* accurate than numpy. A likely fix, not yet tried, is to evaluate only angles in [0, π/4] and get the rest by exact symmetries, as pocketfft and FFTW do. The FFT code is unchanged in this phase.
-- **The sequential naive DFT grows like √N**, as the theory says. From N = 1024 to 4096, √N doubles and so does the error (1.1 → 2.2·10⁻¹⁵), about 6× the FFT's error at that size.
-- **The naive DFT as fftlab actually computes it does not.** `naive_dft.dft` is one matrix product, and the BLAS kernel behind it sums in blocks with several partial accumulators. Its error levels off near 8·10⁻¹⁶ from N = 1024. Summation order, not just the algorithm, sets the error. The O(N) bound is a worst case for one particular order.
-- **Bluestein costs accuracy.** Prime N from 17 to 2053 measure 5·10⁻¹⁶ to 1·10⁻¹⁵, 2–3× the Stockham error at a similar N. Each output goes through a chirp multiply, two FFTs of size M ≥ 2N, the kernel multiply and a second chirp, so it collects more roundings.
-- **The round trip `ifft(fft(x))`** also follows ε·√log₂N, reaching 5.1·10⁻¹⁶ at N = 2²⁰.
+  Measured on the same inputs, with `python/benchmarks/twiddle_check.py` for the last column:
+
+  | N | fftlab, old twiddles | fftlab, octant twiddles | fftlab, exact twiddles | numpy.fft |
+  |---|---|---|---|---|
+  | 2⁸ | 2.5e-16 | 1.7e-16 | 1.7e-16 | 1.8e-16 |
+  | 2¹² | 3.7e-16 | 2.2e-16 | 2.1e-16 | 2.4e-16 |
+  | 2¹⁶ | 4.7e-16 | 2.6e-16 | 2.5e-16 | 3.1e-16 |
+
+  The octant twiddles get within 3% of exact ones. Building them costs more plan time: the 2¹⁶ complex plan went from about 6–7 ms to 8–10 ms in Python, and from about 3.2 to 5.6 ms in TypeScript. Execution time is unchanged.
+- **The sequential naive DFT grows like √N**, as the theory says. From N = 1024 to 4096, √N doubles and so does the error (1.1 → 2.1·10⁻¹⁵), about 10× the FFT's error at that size.
+- **The naive DFT as fftlab actually computes it does not.** `naive_dft.dft` is one matrix product, and the BLAS kernel behind it sums in blocks with several partial accumulators. Its error levels off near 7.6·10⁻¹⁶ from N = 1024. Summation order, not just the algorithm, sets the error. The O(N) bound is a worst case for one particular order.
+- **Bluestein costs accuracy.** Prime N from 17 to 2053 measure 2.2–4.3·10⁻¹⁶ (5·10⁻¹⁶ to 1·10⁻¹⁵ with the old twiddles), 1.7–2.7× the Stockham error at a similar N. Each output goes through a chirp multiply, two FFTs of size M ≥ 2N, the kernel multiply and a second chirp, so it collects more roundings.
+- **The round trip `ifft(fft(x))`** also grows like ε·√log₂N, reaching 4.1·10⁻¹⁶ at N = 2²⁰ (5.1·10⁻¹⁶ with the old twiddles).
 
 Every point is at least five orders of magnitude inside the project's 1e-10 tolerance against numpy.
-

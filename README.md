@@ -49,18 +49,18 @@ Single sizes vary by up to about 1.5× between runs, so the ranges and medians a
 
 **Bluestein vs KissFFT on a prime.** At N = 10,007, my chirp-z route takes **7.8 ms**. KissFFT's generic O(N·p) butterfly takes **320 ms**, 41× longer.
 
-**Accuracy.** The relative error against a 40-digit mpmath reference grows like ε·√log₂N, reaching 4.7·10⁻¹⁶ at N = 2¹⁶. That is about 1.5× numpy's error, and the gap is entirely twiddle rounding (see below). Every test matches numpy to 1e-10.
+**Accuracy.** The relative error against a 40-digit mpmath reference grows like ε·√log₂N, reaching 2.6·10⁻¹⁶ at N = 2¹⁶, against numpy's 3.1·10⁻¹⁶. Before I fixed the twiddles (see below) it was 4.7·10⁻¹⁶, 1.5× numpy's. Every test matches numpy to 1e-10.
 
 ## What I learned
 
 - **One measurement made a routing decision the data didn't support.** In Phase 2, a single timing showed radix-2 beating Stockham at 2¹⁶ (6.9 vs 9.3 ms), so I special-cased powers of 2 to radix-2. The Phase 3 benchmark took medians of 30 over every size and found no consistent winner. The ratios ran from 0.91 to 1.71, and the biggest one didn't reproduce. I removed the special case. The latest run agrees: from one size to the next, the ratio lands on either side of 1.
 - **Benchmark noise hides in two places.** With other apps busy, the medians rose 11–33% while the fastest samples stayed within 1–6%; within-run spread catches that. A clean re-run then showed the other kind: at some sizes even the fastest samples moved 0.53–1.63× against the Phase 3 run, and within-run spread can't see that. BENCHMARKS.md now reports both.
-- **The accuracy gap to numpy was the twiddles.** `np.exp(-2j·π·m/N)` rounds the angle before taking cos and sin, so about half my twiddles aren't correctly rounded. Swapping exact twiddles into a copy of a plan brought my error below numpy's.
+- **The accuracy gap to numpy was the twiddles.** `np.exp(-2j·π·m/N)` rounds the angle before taking cos and sin, and that error grows with the angle: half my twiddles weren't correctly rounded, and the worst was off by 5.9 ε. Swapping exact twiddles into a copy of a plan brought my error below numpy's. So both cores now reduce the angle exactly to [0, π/4] in integers and get the rest by symmetry. That puts every twiddle within 1 ulp and cut the error at 2¹⁶ from 4.7 to 2.6·10⁻¹⁶. It costs plan time: plan builds are 1.2–3.4× slower, with execution unchanged.
 - **Summation order matters as much as the algorithm.** A naive DFT summed left to right shows the textbook √N error growth. The same DFT as one BLAS matrix product barely grows at all, because BLAS sums in blocks.
 - **NumPy has a floor.** Each array operation costs about 0.8 µs however small it is, so below N = 128 the pure-Python loops beat my vectorized stages.
 - **Bluestein has a cliff.** N = 65,537 pads to 262,144 and costs the same as 131,071.
 - **Browser timers are coarse.** Without cross-origin isolation (which GitHub Pages can't enable), `performance.now()` is rounded to 100 µs. So the benchmark batches calls until a batch lasts 20 ms.
-- **Same algorithm, same bits.** For powers of 4, fft.js returns exactly the same output as my radix-4 Stockham code, down to the last bit.
+- **Same algorithm, same bits, until the twiddles changed.** For powers of 4, fft.js used to return exactly the same output as my radix-4 Stockham code, down to the last bit, because we computed twiddles the same way. With the more accurate twiddles, the two now differ by 1–5·10⁻¹⁶.
 
 ## How it works
 
