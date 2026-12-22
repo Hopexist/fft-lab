@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { impls, type KissModule } from '../src/bench/impls';
-import { measure, median, mflops, relativeError } from '../src/bench/stats';
+import { measure, median, mflops, relativeError, withinRunSpread } from '../src/bench/stats';
 import { naiveDft } from './helpers';
 
 // The worker loads KissFFT's ES module build; under Node only the CommonJS build runs.
@@ -95,5 +95,22 @@ describe('bench adapters', () => {
     ]);
     expect(fftjsR?.supports(2)).toBe(false);
     expect(impls('complex', null).map((i) => i.id)).toEqual(['fftlab-complex', 'fftjs-complex']);
+  });
+});
+
+describe('withinRunSpread', () => {
+  it('reads median/min - 1 at the median and 90th-percentile rows', () => {
+    // spreads 0%, 10%, ..., 90% in shuffled order
+    const rows = [3, 9, 0, 5, 1, 7, 2, 8, 4, 6].map((k) => ({
+      exec_ns_median: 100 * (1 + k / 10),
+      exec_ns_min: 100,
+    }));
+    const s = withinRunSpread(rows);
+    expect(s?.median).toBeCloseTo(0.5, 12);
+    expect(s?.p90).toBeCloseTo(0.9, 12);
+  });
+
+  it('is null for files without fastest samples', () => {
+    expect(withinRunSpread([{ exec_ns_median: 5 }])).toBeNull();
   });
 });

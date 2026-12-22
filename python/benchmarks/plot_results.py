@@ -47,6 +47,7 @@ WEB_FIELDS = (
     "route",
     "plan_ns",
     "exec_ns_median",
+    "exec_ns_min",
     "mflops",
     "slowdown",
     "slowdown_vs",

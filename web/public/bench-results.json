@@ -54,6 +54,7 @@
    "route": "MixedRadixPlan(N=16 \u2192 [4, 4])",
    "plan_ns": 29800,
    "exec_ns_median": 31416.666666666664,
+   "exec_ns_min": 31033.333333333332,
    "mflops": 10.185676392572946,
    "slowdown": 147.21961886910339,
    "slowdown_vs": "fftw"
@@ -66,6 +67,7 @@
    "route": null,
    "plan_ns": 29900,
    "exec_ns_median": 30883.333333333332,
+   "exec_ns_min": 30766.666666666668,
    "mflops": 10.361575822989748,
    "slowdown": 144.72039987503905,
    "slowdown_vs": "fftw"
@@ -78,6 +80,7 @@
    "route": null,
    "plan_ns": 17200,
    "exec_ns_median": 8550.0,
+   "exec_ns_min": 8436.363636363636,
    "mflops": 37.42690058479532,
    "slowdown": 40.06560449859419,
    "slowdown_vs": "fftw"
@@ -90,6 +93,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 6835.714285714286,
+   "exec_ns_min": 6790.476190476191,
    "mflops": 46.81295715778474,
    "slowdown": 32.03240058910162,
    "slowdown_vs": "fftw"
@@ -102,6 +106,7 @@
    "route": "RealFFTPlan(N=16, inner=MixedRadixPlan(N=8 \u2192 [4, 2]))",
    "plan_ns": 32600,
    "exec_ns_median": 36887.5,
+   "exec_ns_min": 36650.0,
    "mflops": 4.33751270755676,
    "slowdown": 171.64960446719405,
    "slowdown_vs": "fftw-rfft"
@@ -114,6 +119,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 6836.0,
+   "exec_ns_min": 6808.0,
    "mflops": 23.405500292568753,
    "slowdown": 31.810144253140994,
    "slowdown_vs": "fftw-rfft"
@@ -126,6 +132,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 6646.428571428572,
+   "exec_ns_min": 6564.285714285715,
    "mflops": 48.14615797958087,
    "slowdown": 31.145400990761814,
    "slowdown_vs": "fftw"
@@ -138,6 +145,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7276.190476190476,
+   "exec_ns_min": 7214.285714285715,
    "mflops": 21.98952879581152,
    "slowdown": 33.8584945378803,
    "slowdown_vs": "fftw-rfft"
@@ -150,6 +158,7 @@
    "route": null,
    "plan_ns": 277100,
    "exec_ns_median": 213.4,
+   "exec_ns_min": 213.0,
    "mflops": 1499.531396438613,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -162,6 +171,7 @@
    "route": null,
    "plan_ns": 32200,
    "exec_ns_median": 214.9,
+   "exec_ns_min": 214.2,
    "mflops": 744.5323406235458,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -174,6 +184,7 @@
    "route": "MixedRadixPlan(N=32 \u2192 [4, 4, 2])",
    "plan_ns": 37100,
    "exec_ns_median": 41625.0,
+   "exec_ns_min": 41475.0,
    "mflops": 19.21921921921922,
    "slowdown": 169.89795918367346,
    "slowdown_vs": "fftw"
@@ -186,6 +197,7 @@
    "route": null,
    "plan_ns": 33800,
    "exec_ns_median": 39625.0,
+   "exec_ns_min": 39450.0,
    "mflops": 20.18927444794953,
    "slowdown": 161.73469387755102,
    "slowdown_vs": "fftw"
@@ -198,6 +210,7 @@
    "route": null,
    "plan_ns": 29700,
    "exec_ns_median": 18921.428571428572,
+   "exec_ns_min": 18371.428571428572,
    "mflops": 42.28010570026425,
    "slowdown": 77.23032069970846,
    "slowdown_vs": "fftw"
@@ -210,6 +223,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7134.782608695652,
+   "exec_ns_min": 7108.695652173913,
    "mflops": 112.12675198049969,
    "slowdown": 29.121561668145517,
    "slowdown_vs": "fftw"
@@ -222,6 +236,7 @@
    "route": "RealFFTPlan(N=32, inner=MixedRadixPlan(N=16 \u2192 [4, 4]))",
    "plan_ns": 30900,
    "exec_ns_median": 46825.0,
+   "exec_ns_min": 46150.0,
    "mflops": 8.542445274959956,
    "slowdown": 204.69945355191257,
    "slowdown_vs": "fftw-rfft"
@@ -234,6 +249,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7137.5,
+   "exec_ns_min": 7112.5,
    "mflops": 56.042031523642734,
    "slowdown": 31.202185792349727,
    "slowdown_vs": "fftw-rfft"
@@ -246,6 +262,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 6592.592592592592,
+   "exec_ns_min": 6555.555555555556,
    "mflops": 121.34831460674158,
    "slowdown": 26.908541194255477,
    "slowdown_vs": "fftw"
@@ -258,6 +275,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7362.5,
+   "exec_ns_min": 7266.666666666667,
    "mflops": 54.32937181663837,
    "slowdown": 32.185792349726775,
    "slowdown_vs": "fftw-rfft"
@@ -270,6 +288,7 @@
    "route": null,
    "plan_ns": 5581800,
    "exec_ns_median": 245.0,
+   "exec_ns_min": 244.0,
    "mflops": 3265.3061224489797,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -282,6 +301,7 @@
    "route": null,
    "plan_ns": 4716800,
    "exec_ns_median": 228.75,
+   "exec_ns_min": 227.75,
    "mflops": 1748.6338797814208,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -294,6 +314,7 @@
    "route": "MixedRadixPlan(N=64 \u2192 [4, 4, 4])",
    "plan_ns": 37600,
    "exec_ns_median": 52100.0,
+   "exec_ns_min": 51966.666666666664,
    "mflops": 36.85220729366603,
    "slowdown": 177.2145045965271,
    "slowdown_vs": "fftw"
@@ -306,6 +327,7 @@
    "route": null,
    "plan_ns": 40900,
    "exec_ns_median": 49275.0,
+   "exec_ns_min": 49075.0,
    "mflops": 38.96499238964993,
    "slowdown": 167.60546475995915,
    "slowdown_vs": "fftw"
@@ -318,6 +340,7 @@
    "route": null,
    "plan_ns": 58800,
    "exec_ns_median": 42175.0,
+   "exec_ns_min": 42050.0,
    "mflops": 45.52459988144635,
    "slowdown": 143.4553115423902,
    "slowdown_vs": "fftw"
@@ -330,6 +353,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7489.583333333334,
+   "exec_ns_min": 7433.333333333333,
    "mflops": 256.35605006954097,
    "slowdown": 25.475293667007154,
    "slowdown_vs": "fftw"
@@ -342,6 +366,7 @@
    "route": "RealFFTPlan(N=64, inner=MixedRadixPlan(N=32 \u2192 [4, 4, 2]))",
    "plan_ns": 44000,
    "exec_ns_median": 57316.66666666667,
+   "exec_ns_min": 57066.666666666664,
    "mflops": 16.74905495783658,
    "slowdown": 208.89066496163684,
    "slowdown_vs": "fftw-rfft"
@@ -354,6 +379,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7450.0,
+   "exec_ns_min": 7396.0,
    "mflops": 128.85906040268458,
    "slowdown": 27.15153452685422,
    "slowdown_vs": "fftw-rfft"
@@ -366,6 +392,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 6887.5,
+   "exec_ns_min": 6804.166666666667,
    "mflops": 278.7658802177859,
    "slowdown": 23.427349336057205,
    "slowdown_vs": "fftw"
@@ -378,6 +405,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7754.545454545455,
+   "exec_ns_min": 7704.545454545455,
    "mflops": 123.7983587338804,
    "slowdown": 28.261450825389446,
    "slowdown_vs": "fftw-rfft"
@@ -390,6 +418,7 @@
    "route": null,
    "plan_ns": 17560000,
    "exec_ns_median": 293.99399399399397,
+   "exec_ns_min": 285.2852852852853,
    "mflops": 6530.745658835547,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -402,6 +431,7 @@
    "route": null,
    "plan_ns": 13419300,
    "exec_ns_median": 274.3859649122807,
+   "exec_ns_min": 274.03508771929825,
    "mflops": 3498.721227621483,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -414,6 +444,7 @@
    "route": "MixedRadixPlan(N=128 \u2192 [4, 4, 4, 2])",
    "plan_ns": 56300,
    "exec_ns_median": 65733.33333333333,
+   "exec_ns_min": 64900.0,
    "mflops": 68.15415821501014,
    "slowdown": 179.72406847935548,
    "slowdown_vs": "fftw"
@@ -426,6 +457,7 @@
    "route": null,
    "plan_ns": 50600,
    "exec_ns_median": 89916.66666666667,
+   "exec_ns_min": 61366.666666666664,
    "mflops": 49.8239110287303,
    "slowdown": 245.84466263846932,
    "slowdown_vs": "fftw"
@@ -438,6 +470,7 @@
    "route": null,
    "plan_ns": 187300,
    "exec_ns_median": 92200.0,
+   "exec_ns_min": 91500.0,
    "mflops": 48.590021691973966,
    "slowdown": 252.08761329305136,
    "slowdown_vs": "fftw"
@@ -450,6 +483,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 8807.5,
+   "exec_ns_min": 8725.0,
    "mflops": 508.6573942662503,
    "slowdown": 24.08092900302115,
    "slowdown_vs": "fftw"
@@ -462,6 +496,7 @@
    "route": "RealFFTPlan(N=128, inner=MixedRadixPlan(N=64 \u2192 [4, 4, 4]))",
    "plan_ns": 55100,
    "exec_ns_median": 69850.0,
+   "exec_ns_min": 69450.0,
    "mflops": 32.06871868289191,
    "slowdown": 205.1997649823737,
    "slowdown_vs": "fftw-rfft"
@@ -474,6 +509,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 8079.545454545454,
+   "exec_ns_min": 8027.272727272727,
    "mflops": 277.2433192686358,
    "slowdown": 23.735444931097106,
    "slowdown_vs": "fftw-rfft"
@@ -486,6 +522,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7332.608695652174,
+   "exec_ns_min": 7269.565217391304,
    "mflops": 610.96946338571,
    "slowdown": 20.048371207145674,
    "slowdown_vs": "fftw"
@@ -498,6 +535,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 8179.545454545454,
+   "exec_ns_min": 8136.363636363636,
    "mflops": 273.85384829119204,
    "slowdown": 24.029216963999573,
    "slowdown_vs": "fftw-rfft"
@@ -510,6 +548,7 @@
    "route": null,
    "plan_ns": 33223200,
    "exec_ns_median": 365.74585635359114,
+   "exec_ns_min": 362.98342541436466,
    "mflops": 12248.942598187312,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -522,6 +561,7 @@
    "route": null,
    "plan_ns": 34446000,
    "exec_ns_median": 340.4,
+   "exec_ns_min": 339.6,
    "mflops": 6580.493537015276,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -534,6 +574,7 @@
    "route": "MixedRadixPlan(N=256 \u2192 [4, 4, 4, 4])",
    "plan_ns": 102300,
    "exec_ns_median": 80400.0,
+   "exec_ns_min": 80150.0,
    "mflops": 127.36318407960198,
    "slowdown": 111.68535564853558,
    "slowdown_vs": "fftw"
@@ -546,6 +587,7 @@
    "route": null,
    "plan_ns": 69400,
    "exec_ns_median": 84800.0,
+   "exec_ns_min": 80800.0,
    "mflops": 120.75471698113208,
    "slowdown": 117.79748953974897,
    "slowdown_vs": "fftw"
@@ -558,6 +600,7 @@
    "route": null,
    "plan_ns": 350200,
    "exec_ns_median": 209650.0,
+   "exec_ns_min": 207100.0,
    "mflops": 48.84331027903649,
    "slowdown": 291.2292887029289,
    "slowdown_vs": "fftw"
@@ -570,6 +613,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 10320.588235294119,
+   "exec_ns_min": 10223.529411764706,
    "mflops": 992.191507552009,
    "slowdown": 14.336549347772584,
    "slowdown_vs": "fftw"
@@ -582,6 +626,7 @@
    "route": "RealFFTPlan(N=256, inner=MixedRadixPlan(N=128 \u2192 [4, 4, 4, 2]))",
    "plan_ns": 67900,
    "exec_ns_median": 83175.0,
+   "exec_ns_min": 82700.0,
    "mflops": 61.55695822061918,
    "slowdown": 102.12581063553826,
    "slowdown_vs": "fftw-rfft"
@@ -594,6 +639,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 8904.761904761905,
+   "exec_ns_min": 8866.666666666666,
    "mflops": 574.9732620320856,
    "slowdown": 10.933646264385564,
    "slowdown_vs": "fftw-rfft"
@@ -606,6 +652,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 8416.666666666666,
+   "exec_ns_min": 8033.333333333333,
    "mflops": 1216.6336633663368,
    "slowdown": 11.691771269177128,
    "slowdown_vs": "fftw"
@@ -618,6 +665,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 8395.238095238095,
+   "exec_ns_min": 8333.333333333334,
    "mflops": 609.8695405558706,
    "slowdown": 10.308031210754946,
    "slowdown_vs": "fftw-rfft"
@@ -630,6 +678,7 @@
    "route": null,
    "plan_ns": 52660000,
    "exec_ns_median": 719.8795180722891,
+   "exec_ns_min": 713.2530120481928,
    "mflops": 14224.602510460252,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -642,6 +691,7 @@
    "route": null,
    "plan_ns": 71656900,
    "exec_ns_median": 814.4366197183099,
+   "exec_ns_min": 805.6338028169014,
    "mflops": 6286.554258538694,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -654,6 +704,7 @@
    "route": "MixedRadixPlan(N=512 \u2192 [4, 4, 4, 4, 2])",
    "plan_ns": 161000,
    "exec_ns_median": 153450.0,
+   "exec_ns_min": 102300.0,
    "mflops": 150.1466275659824,
    "slowdown": 82.78983688833124,
    "slowdown_vs": "fftw"
@@ -666,6 +717,7 @@
    "route": null,
    "plan_ns": 83700,
    "exec_ns_median": 103200.0,
+   "exec_ns_min": 99700.0,
    "mflops": 223.25581395348837,
    "slowdown": 55.67879548306148,
    "slowdown_vs": "fftw"
@@ -678,6 +730,7 @@
    "route": null,
    "plan_ns": 460000,
    "exec_ns_median": 912400.0,
+   "exec_ns_min": 493300.0,
    "mflops": 25.252082419991233,
    "slowdown": 492.2609786700125,
    "slowdown_vs": "fftw"
@@ -690,6 +743,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 20337.5,
+   "exec_ns_min": 17550.0,
    "mflops": 1132.882606023356,
    "slowdown": 10.972553324968631,
    "slowdown_vs": "fftw"
@@ -702,6 +756,7 @@
    "route": "RealFFTPlan(N=512, inner=MixedRadixPlan(N=256 \u2192 [4, 4, 4, 4]))",
    "plan_ns": 123300,
    "exec_ns_median": 161450.0,
+   "exec_ns_min": 153900.0,
    "mflops": 71.3533601734283,
    "slowdown": 130.23946220930233,
    "slowdown_vs": "fftw-rfft"
@@ -714,6 +769,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 18245.0,
+   "exec_ns_min": 17860.0,
    "mflops": 631.4058646204439,
    "slowdown": 14.717986918604652,
    "slowdown_vs": "fftw-rfft"
@@ -726,6 +782,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 17187.5,
+   "exec_ns_min": 11316.666666666666,
    "mflops": 1340.509090909091,
    "slowdown": 9.273055207026347,
    "slowdown_vs": "fftw"
@@ -738,6 +795,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 15375.0,
+   "exec_ns_min": 14300.0,
    "mflops": 749.2682926829268,
    "slowdown": 12.402797965116278,
    "slowdown_vs": "fftw-rfft"
@@ -750,6 +808,7 @@
    "route": null,
    "plan_ns": 83831700,
    "exec_ns_median": 1853.4883720930234,
+   "exec_ns_min": 1253.4883720930231,
    "mflops": 12430.614805520701,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -762,6 +821,7 @@
    "route": null,
    "plan_ns": 119294500,
    "exec_ns_median": 1239.6396396396397,
+   "exec_ns_min": 1179.2792792792793,
    "mflops": 9293.023255813952,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -774,6 +834,7 @@
    "route": "MixedRadixPlan(N=1024 \u2192 [4, 4, 4, 4, 4])",
    "plan_ns": 251500,
    "exec_ns_median": 187300.0,
+   "exec_ns_min": 122700.0,
    "mflops": 273.3582487987186,
    "slowdown": 78.23341523341524,
    "slowdown_vs": "fftw"
@@ -786,6 +847,7 @@
    "route": null,
    "plan_ns": 204600,
    "exec_ns_median": 207850.0,
+   "exec_ns_min": 202300.0,
    "mflops": 246.3314890546067,
    "slowdown": 86.81695331695332,
    "slowdown_vs": "fftw"
@@ -798,6 +860,7 @@
    "route": null,
    "plan_ns": 1643800,
    "exec_ns_median": 2250150.0,
+   "exec_ns_min": 1209400.0,
    "mflops": 22.75403861964758,
    "slowdown": 939.8660933660934,
    "slowdown_vs": "fftw"
@@ -810,6 +873,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 31533.333333333336,
+   "exec_ns_min": 28166.666666666668,
    "mflops": 1623.6786469344609,
    "slowdown": 13.171171171171173,
    "slowdown_vs": "fftw"
@@ -822,6 +886,7 @@
    "route": "RealFFTPlan(N=1024, inner=MixedRadixPlan(N=512 \u2192 [4, 4, 4, 4, 2]))",
    "plan_ns": 223100,
    "exec_ns_median": 204450.0,
+   "exec_ns_min": 190300.0,
    "mflops": 125.2139887503057,
    "slowdown": 126.28576072821846,
    "slowdown_vs": "fftw-rfft"
@@ -834,6 +899,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 23407.142857142855,
+   "exec_ns_min": 15585.714285714286,
    "mflops": 1093.6832468721393,
    "slowdown": 14.458248188742335,
    "slowdown_vs": "fftw-rfft"
@@ -846,6 +912,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 19505.555555555555,
+   "exec_ns_min": 14777.777777777777,
    "mflops": 2624.8931928225575,
    "slowdown": 8.147283647283647,
    "slowdown_vs": "fftw"
@@ -858,6 +925,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 19377.77777777778,
+   "exec_ns_min": 18533.333333333332,
    "mflops": 1321.1009174311926,
    "slowdown": 11.969368588354286,
    "slowdown_vs": "fftw-rfft"
@@ -870,6 +938,7 @@
    "route": null,
    "plan_ns": 108258400,
    "exec_ns_median": 2394.1176470588234,
+   "exec_ns_min": 2335.294117647059,
    "mflops": 21385.749385749386,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -882,6 +951,7 @@
    "route": null,
    "plan_ns": 155600300,
    "exec_ns_median": 1618.9473684210527,
+   "exec_ns_min": 1614.7368421052631,
    "mflops": 15812.743823146944,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -894,6 +964,7 @@
    "route": "MixedRadixPlan(N=2048 \u2192 [4, 4, 4, 4, 4, 2])",
    "plan_ns": 312400,
    "exec_ns_median": 191700.0,
+   "exec_ns_min": 190300.0,
    "mflops": 587.5847678664579,
    "slowdown": 26.010854816824967,
    "slowdown_vs": "fftw"
@@ -906,6 +977,7 @@
    "route": null,
    "plan_ns": 175700,
    "exec_ns_median": 206250.0,
+   "exec_ns_min": 203800.0,
    "mflops": 546.1333333333333,
    "slowdown": 27.98507462686567,
    "slowdown_vs": "fftw"
@@ -918,6 +990,7 @@
    "route": null,
    "plan_ns": 1864500,
    "exec_ns_median": 2729400.0,
+   "exec_ns_min": 2668000.0,
    "mflops": 41.26914340148018,
    "slowdown": 370.33921302578017,
    "slowdown_vs": "fftw"
@@ -930,6 +1003,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 31541.666666666668,
+   "exec_ns_min": 31350.0,
    "mflops": 3571.14927344782,
    "slowdown": 4.279737675260064,
    "slowdown_vs": "fftw"
@@ -942,6 +1016,7 @@
    "route": "RealFFTPlan(N=2048, inner=MixedRadixPlan(N=1024 \u2192 [4, 4, 4, 4, 4]))",
    "plan_ns": 166600,
    "exec_ns_median": 158750.0,
+   "exec_ns_min": 157700.0,
    "mflops": 354.7716535433071,
    "slowdown": 37.62658909717733,
    "slowdown_vs": "fftw-rfft"
@@ -954,6 +1029,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 23050.0,
+   "exec_ns_min": 22900.0,
    "mflops": 2443.3839479392627,
    "slowdown": 5.4632622279681105,
    "slowdown_vs": "fftw-rfft"
@@ -966,6 +1042,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 24292.857142857145,
+   "exec_ns_min": 24071.428571428572,
    "mflops": 4636.753895912967,
    "slowdown": 3.296181430509789,
    "slowdown_vs": "fftw"
@@ -978,6 +1055,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 19530.0,
+   "exec_ns_min": 19440.0,
    "mflops": 2883.768561187916,
    "slowdown": 4.6289592760181,
    "slowdown_vs": "fftw-rfft"
@@ -990,6 +1068,7 @@
    "route": null,
    "plan_ns": 136672400,
    "exec_ns_median": 7370.0,
+   "exec_ns_min": 5104.0,
    "mflops": 15283.58208955224,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -1002,6 +1081,7 @@
    "route": null,
    "plan_ns": 219463900,
    "exec_ns_median": 4219.090909090909,
+   "exec_ns_min": 3010.909090909091,
    "mflops": 13348.847231200172,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -1014,6 +1094,7 @@
    "route": "MixedRadixPlan(N=4096 \u2192 [4, 4, 4, 4, 4, 4])",
    "plan_ns": 320100,
    "exec_ns_median": 268550.0,
+   "exec_ns_min": 266500.0,
    "mflops": 915.1368460249488,
    "slowdown": 21.47827246067715,
    "slowdown_vs": "fftw"
@@ -1026,6 +1107,7 @@
    "route": null,
    "plan_ns": 296500,
    "exec_ns_median": 338750.0,
+   "exec_ns_min": 333500.0,
    "mflops": 725.490774907749,
    "slowdown": 27.092775259930683,
    "slowdown_vs": "fftw"
@@ -1038,6 +1120,7 @@
    "route": null,
    "plan_ns": 3951200,
    "exec_ns_median": 6317950.0,
+   "exec_ns_min": 5908600.0,
    "mflops": 38.89869340529761,
    "slowdown": 505.3012529992002,
    "slowdown_vs": "fftw"
@@ -1050,6 +1133,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 58025.0,
+   "exec_ns_min": 57750.0,
    "mflops": 4235.415769065058,
    "slowdown": 4.640762463343108,
    "slowdown_vs": "fftw"
@@ -1062,6 +1146,7 @@
    "route": "RealFFTPlan(N=4096, inner=MixedRadixPlan(N=2048 \u2192 [4, 4, 4, 4, 4, 2]))",
    "plan_ns": 311100,
    "exec_ns_median": 242400.0,
+   "exec_ns_min": 240700.0,
    "mflops": 506.9306930693069,
    "slowdown": 34.61483538278461,
    "slowdown_vs": "fftw-rfft"
@@ -1074,6 +1159,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 37880.0,
+   "exec_ns_min": 37740.0,
    "mflops": 3243.9281942977827,
    "slowdown": 5.409282030940103,
    "slowdown_vs": "fftw-rfft"
@@ -1086,6 +1172,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 44600.0,
+   "exec_ns_min": 44175.0,
    "mflops": 5510.313901345292,
    "slowdown": 3.567048786990136,
    "slowdown_vs": "fftw"
@@ -1098,6 +1185,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 31850.0,
+   "exec_ns_min": 31683.333333333332,
    "mflops": 3858.0847723704865,
    "slowdown": 4.548195160650536,
    "slowdown_vs": "fftw-rfft"
@@ -1110,6 +1198,7 @@
    "route": null,
    "plan_ns": 215889400,
    "exec_ns_median": 12503.333333333334,
+   "exec_ns_min": 12373.333333333334,
    "mflops": 19655.558517728605,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -1122,6 +1211,7 @@
    "route": null,
    "plan_ns": 265568900,
    "exec_ns_median": 7002.777777777777,
+   "exec_ns_min": 6655.555555555556,
    "mflops": 17547.32249107497,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -1134,6 +1224,7 @@
    "route": "MixedRadixPlan(N=8192 \u2192 [4, 4, 4, 4, 4, 4, 2])",
    "plan_ns": 701200,
    "exec_ns_median": 519350.0,
+   "exec_ns_min": 511800.0,
    "mflops": 1025.2816020025032,
    "slowdown": 17.68214980544747,
    "slowdown_vs": "fftw"
@@ -1146,6 +1237,7 @@
    "route": null,
    "plan_ns": 550700,
    "exec_ns_median": 594100.0,
+   "exec_ns_min": 586900.0,
    "mflops": 896.2800875273523,
    "slowdown": 20.227140077821012,
    "slowdown_vs": "fftw"
@@ -1158,6 +1250,7 @@
    "route": null,
    "plan_ns": 8309000,
    "exec_ns_median": 13856850.0,
+   "exec_ns_min": 12963800.0,
    "mflops": 38.4272038738963,
    "slowdown": 471.77991245136184,
    "slowdown_vs": "fftw"
@@ -1170,6 +1263,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 133250.0,
+   "exec_ns_min": 132200.0,
    "mflops": 3996.0975609756097,
    "slowdown": 4.536721789883268,
    "slowdown_vs": "fftw"
@@ -1182,6 +1276,7 @@
    "route": "RealFFTPlan(N=8192, inner=MixedRadixPlan(N=4096 \u2192 [4, 4, 4, 4, 4, 4]))",
    "plan_ns": 466200,
    "exec_ns_median": 357250.0,
+   "exec_ns_min": 352900.0,
    "mflops": 745.2484254723582,
    "slowdown": 21.444747612551158,
    "slowdown_vs": "fftw-rfft"
@@ -1194,6 +1289,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 75600.0,
+   "exec_ns_min": 75400.0,
    "mflops": 3521.6931216931216,
    "slowdown": 4.538062755798089,
    "slowdown_vs": "fftw-rfft"
@@ -1206,6 +1302,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 91975.0,
+   "exec_ns_min": 90450.0,
    "mflops": 5789.399293286218,
    "slowdown": 3.131444552529183,
    "slowdown_vs": "fftw"
@@ -1218,6 +1315,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 58916.66666666667,
+   "exec_ns_min": 58533.333333333336,
    "mflops": 4518.9250353606785,
    "slowdown": 3.536607548885857,
    "slowdown_vs": "fftw-rfft"
@@ -1230,6 +1328,7 @@
    "route": null,
    "plan_ns": 354988500,
    "exec_ns_median": 29371.428571428572,
+   "exec_ns_min": 27757.14285714286,
    "mflops": 18129.182879377433,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -1242,6 +1341,7 @@
    "route": null,
    "plan_ns": 375205600,
    "exec_ns_median": 16659.09090909091,
+   "exec_ns_min": 16563.636363636364,
    "mflops": 15981.664392905865,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -1254,6 +1354,7 @@
    "route": "MixedRadixPlan(N=16384 \u2192 [4, 4, 4, 4, 4, 4, 4])",
    "plan_ns": 1109200,
    "exec_ns_median": 869150.0,
+   "exec_ns_min": 858300.0,
    "mflops": 1319.5420813438416,
    "slowdown": 12.666747631770706,
    "slowdown_vs": "fftw"
@@ -1266,6 +1367,7 @@
    "route": null,
    "plan_ns": 1024500,
    "exec_ns_median": 1201800.0,
+   "exec_ns_min": 1165200.0,
    "mflops": 954.3018805125645,
    "slowdown": 17.514695166383287,
    "slowdown_vs": "fftw"
@@ -1278,6 +1380,7 @@
    "route": null,
    "plan_ns": 16106800,
    "exec_ns_median": 30707650.0,
+   "exec_ns_min": 28452800.0,
    "mflops": 37.34834805007873,
    "slowdown": 447.5246538741802,
    "slowdown_vs": "fftw"
@@ -1290,6 +1393,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 243900.0,
+   "exec_ns_min": 242900.0,
    "mflops": 4702.2550225502255,
    "slowdown": 3.5545299975710467,
    "slowdown_vs": "fftw"
@@ -1302,6 +1406,7 @@
    "route": "RealFFTPlan(N=16384, inner=MixedRadixPlan(N=8192 \u2192 [4, 4, 4, 4, 4, 4, 2]))",
    "plan_ns": 1005600,
    "exec_ns_median": 1240800.0,
+   "exec_ns_min": 1181200.0,
    "mflops": 462.15344938749195,
    "slowdown": 34.5819397993311,
    "slowdown_vs": "fftw-rfft"
@@ -1314,6 +1419,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 144200.0,
+   "exec_ns_min": 142900.0,
    "mflops": 3976.6990291262136,
    "slowdown": 4.018952062430324,
    "slowdown_vs": "fftw-rfft"
@@ -1326,6 +1432,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 234450.0,
+   "exec_ns_min": 229700.0,
    "mflops": 4891.789294092557,
    "slowdown": 3.4168083555987367,
    "slowdown_vs": "fftw"
@@ -1338,6 +1445,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 121200.0,
+   "exec_ns_min": 120800.0,
    "mflops": 4731.353135313531,
    "slowdown": 3.3779264214046822,
    "slowdown_vs": "fftw-rfft"
@@ -1350,6 +1458,7 @@
    "route": null,
    "plan_ns": 552380850.0,
    "exec_ns_median": 68616.66666666667,
+   "exec_ns_min": 66466.66666666667,
    "mflops": 16714.306533883897,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -1362,6 +1471,7 @@
    "route": null,
    "plan_ns": 557012050.0,
    "exec_ns_median": 35880.0,
+   "exec_ns_min": 35000.0,
    "mflops": 15982.162764771461,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -1374,6 +1484,7 @@
    "route": "MixedRadixPlan(N=32768 \u2192 [4, 4, 4, 4, 4, 4, 4, 2])",
    "plan_ns": 3161800,
    "exec_ns_median": 3526050.0,
+   "exec_ns_min": 3057100.0,
    "mflops": 696.9838771429787,
    "slowdown": 20.50029069767442,
    "slowdown_vs": "fftw"
@@ -1386,6 +1497,7 @@
    "route": null,
    "plan_ns": 2025900,
    "exec_ns_median": 3495350.0,
+   "exec_ns_min": 2837100.0,
    "mflops": 703.1055545224369,
    "slowdown": 20.321802325581395,
    "slowdown_vs": "fftw"
@@ -1398,6 +1510,7 @@
    "route": null,
    "plan_ns": 39313700,
    "exec_ns_median": 69743900.0,
+   "exec_ns_min": 63465400.0,
    "mflops": 35.23749030381151,
    "slowdown": 405.4877906976744,
    "slowdown_vs": "fftw"
@@ -1410,6 +1523,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1281400.0,
+   "exec_ns_min": 1038700.0,
    "mflops": 1917.9022943655377,
    "slowdown": 7.45,
    "slowdown_vs": "fftw"
@@ -1422,6 +1536,7 @@
    "route": "RealFFTPlan(N=32768, inner=MixedRadixPlan(N=16384 \u2192 [4, 4, 4, 4, 4, 4, 4]))",
    "plan_ns": 1962900,
    "exec_ns_median": 3001250.0,
+   "exec_ns_min": 2210500.0,
    "mflops": 409.42940441482716,
    "slowdown": 36.55602923264312,
    "slowdown_vs": "fftw-rfft"
@@ -1434,6 +1549,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 296500.0,
+   "exec_ns_min": 295300.0,
    "mflops": 4144.3507588532875,
    "slowdown": 3.6114494518879416,
    "slowdown_vs": "fftw-rfft"
@@ -1446,6 +1562,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 639850.0,
+   "exec_ns_min": 634000.0,
    "mflops": 3840.9002109869502,
    "slowdown": 3.7200581395348835,
    "slowdown_vs": "fftw"
@@ -1458,6 +1575,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 292450.0,
+   "exec_ns_min": 281900.0,
    "mflops": 4201.743887844076,
    "slowdown": 3.562119366626066,
    "slowdown_vs": "fftw-rfft"
@@ -1470,6 +1588,7 @@
    "route": null,
    "plan_ns": 925449100,
    "exec_ns_median": 172000.0,
+   "exec_ns_min": 169400.0,
    "mflops": 14288.372093023256,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -1482,6 +1601,7 @@
    "route": null,
    "plan_ns": 901066800,
    "exec_ns_median": 82100.0,
+   "exec_ns_min": 79000.0,
    "mflops": 14967.113276492082,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -1494,6 +1614,7 @@
    "route": "MixedRadixPlan(N=65536 \u2192 [4, 4, 4, 4, 4, 4, 4, 4])",
    "plan_ns": 5027400,
    "exec_ns_median": 6331800.0,
+   "exec_ns_min": 5958700.0,
    "mflops": 828.0236267727976,
    "slowdown": 15.797904191616766,
    "slowdown_vs": "fftw"
@@ -1506,6 +1627,7 @@
    "route": null,
    "plan_ns": 11344900,
    "exec_ns_median": 5950400.0,
+   "exec_ns_min": 5598200.0,
    "mflops": 881.0970691045981,
    "slowdown": 14.84630738522954,
    "slowdown_vs": "fftw"
@@ -1518,6 +1640,7 @@
    "route": null,
    "plan_ns": 83733200,
    "exec_ns_median": 152835700.0,
+   "exec_ns_min": 138455000.0,
    "mflops": 34.304027135021464,
    "slowdown": 381.3265968063872,
    "slowdown_vs": "fftw"
@@ -1530,6 +1653,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1927400.0,
+   "exec_ns_min": 1864800.0,
    "mflops": 2720.182629448999,
    "slowdown": 4.808882235528942,
    "slowdown_vs": "fftw"
@@ -1542,6 +1666,7 @@
    "route": "RealFFTPlan(N=65536, inner=MixedRadixPlan(N=32768 \u2192 [4, 4, 4, 4, 4, 4, 4, 2]))",
    "plan_ns": 4383700,
    "exec_ns_median": 5435900.0,
+   "exec_ns_min": 4532700.0,
    "mflops": 482.24581026141027,
    "slowdown": 24.574593128390596,
    "slowdown_vs": "fftw-rfft"
@@ -1554,6 +1679,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1110600.0,
+   "exec_ns_min": 1057900.0,
    "mflops": 2360.3817756167837,
    "slowdown": 5.020795660036167,
    "slowdown_vs": "fftw-rfft"
@@ -1566,6 +1692,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1809700.0,
+   "exec_ns_min": 1701000.0,
    "mflops": 2897.09896667956,
    "slowdown": 4.5152195608782435,
    "slowdown_vs": "fftw"
@@ -1578,6 +1705,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1011800.0,
+   "exec_ns_min": 970400.0,
    "mflops": 2590.8677604269615,
    "slowdown": 4.574141048824593,
    "slowdown_vs": "fftw-rfft"
@@ -1590,6 +1718,7 @@
    "route": null,
    "plan_ns": 2097188750.0,
    "exec_ns_median": 400800.0,
+   "exec_ns_min": 397600.0,
    "mflops": 13081.037924151697,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -1602,6 +1731,7 @@
    "route": null,
    "plan_ns": 1612621400.0,
    "exec_ns_median": 221200.0,
+   "exec_ns_min": 210600.0,
    "mflops": 11850.994575045208,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -1614,6 +1744,7 @@
    "route": "MixedRadixPlan(N=131072 \u2192 [4, 4, 4, 4, 4, 4, 4, 4, 2])",
    "plan_ns": 17013600,
    "exec_ns_median": 23147350.0,
+   "exec_ns_min": 18220600.0,
    "mflops": 481.3129796715391,
    "slowdown": 26.54664831699065,
    "slowdown_vs": "fftw"
@@ -1626,6 +1757,7 @@
    "route": null,
    "plan_ns": 32933300,
    "exec_ns_median": 23608950.0,
+   "exec_ns_min": 20138800.0,
    "mflops": 471.90239294843695,
    "slowdown": 27.076036469981076,
    "slowdown_vs": "fftw"
@@ -1638,6 +1770,7 @@
    "route": null,
    "plan_ns": 157478200,
    "exec_ns_median": 372417950.0,
+   "exec_ns_min": 318538900.0,
    "mflops": 29.915636450928318,
    "slowdown": 427.1092952577556,
    "slowdown_vs": "fftw"
@@ -1650,6 +1783,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 5878100.0,
+   "exec_ns_min": 4561800.0,
    "mflops": 1895.3607458192273,
    "slowdown": 6.741326910946729,
    "slowdown_vs": "fftw"
@@ -1662,6 +1796,7 @@
    "route": "RealFFTPlan(N=131072, inner=MixedRadixPlan(N=65536 \u2192 [4, 4, 4, 4, 4, 4, 4, 4]))",
    "plan_ns": 10529400,
    "exec_ns_median": 14268300.0,
+   "exec_ns_min": 10897200.0,
    "mflops": 390.41511602643624,
    "slowdown": 34.26585014409222,
    "slowdown_vs": "fftw-rfft"
@@ -1674,6 +1809,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 2324350.0,
+   "exec_ns_min": 2060300.0,
    "mflops": 2396.60980489169,
    "slowdown": 5.582012487992315,
    "slowdown_vs": "fftw-rfft"
@@ -1686,6 +1822,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 3006200.0,
+   "exec_ns_min": 2727600.0,
    "mflops": 3706.0475018295524,
    "slowdown": 3.4476747519926603,
    "slowdown_vs": "fftw"
@@ -1698,6 +1835,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 2928500.0,
+   "exec_ns_min": 2360700.0,
    "mflops": 1902.188833873997,
    "slowdown": 7.032901056676272,
    "slowdown_vs": "fftw-rfft"
@@ -1710,6 +1848,7 @@
    "route": null,
    "plan_ns": 4234571100,
    "exec_ns_median": 871950.0,
+   "exec_ns_min": 816000.0,
    "mflops": 12777.24640174322,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -1722,6 +1861,7 @@
    "route": null,
    "plan_ns": 3235797700,
    "exec_ns_median": 416400.0,
+   "exec_ns_min": 397100.0,
    "mflops": 13377.90585975024,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -1734,6 +1874,7 @@
    "route": "MixedRadixPlan(N=262144 \u2192 [4, 4, 4, 4, 4, 4, 4, 4, 4])",
    "plan_ns": 22657200,
    "exec_ns_median": 51353450.0,
+   "exec_ns_min": 44936200.0,
    "mflops": 459.4230767358376,
    "slowdown": 22.554603948437535,
    "slowdown_vs": "fftw"
@@ -1746,6 +1887,7 @@
    "route": null,
    "plan_ns": 48460500,
    "exec_ns_median": 46890500.0,
+   "exec_ns_min": 40812600.0,
    "mflops": 503.1501050319361,
    "slowdown": 20.594461646573116,
    "slowdown_vs": "fftw"
@@ -1758,6 +1900,7 @@
    "route": null,
    "plan_ns": 299115300,
    "exec_ns_median": 808477600.0,
+   "exec_ns_min": 757111300.0,
    "mflops": 29.181958782778892,
    "slowdown": 355.08601796341435,
    "slowdown_vs": "fftw"
@@ -1770,6 +1913,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 10150550.0,
+   "exec_ns_min": 8711800.0,
    "mflops": 2324.3036091640356,
    "slowdown": 4.458154906998704,
    "slowdown_vs": "fftw"
@@ -1782,6 +1926,7 @@
    "route": "RealFFTPlan(N=262144, inner=MixedRadixPlan(N=131072 \u2192 [4, 4, 4, 4, 4, 4, 4, 4, 2]))",
    "plan_ns": 22481200,
    "exec_ns_median": 31780700.0,
+   "exec_ns_min": 28783200.0,
    "mflops": 371.1837687653198,
    "slowdown": 26.058297802558215,
    "slowdown_vs": "fftw-rfft"
@@ -1794,6 +1939,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 5351500.0,
+   "exec_ns_min": 4190600.0,
    "mflops": 2204.331495842287,
    "slowdown": 4.387914070186946,
    "slowdown_vs": "fftw-rfft"
@@ -1806,6 +1952,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 6217600.0,
+   "exec_ns_min": 5408700.0,
    "mflops": 3794.5445187853834,
    "slowdown": 2.7307903463117906,
    "slowdown_vs": "fftw"
@@ -1818,6 +1965,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 5850100.0,
+   "exec_ns_min": 5099300.0,
    "mflops": 2016.45783832755,
    "slowdown": 4.796736634962283,
    "slowdown_vs": "fftw-rfft"
@@ -1830,6 +1978,7 @@
    "route": null,
    "plan_ns": 9283417700,
    "exec_ns_median": 2276850.0,
+   "exec_ns_min": 2115100.0,
    "mflops": 10362.105540549443,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -1842,6 +1991,7 @@
    "route": null,
    "plan_ns": 6421912600,
    "exec_ns_median": 1219600.0,
+   "exec_ns_min": 876200.0,
    "mflops": 9672.41718596261,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -1854,6 +2004,7 @@
    "route": "MixedRadixPlan(N=524288 \u2192 [4, 4, 4, 4, 4, 4, 4, 4, 4, 2])",
    "plan_ns": 57094600,
    "exec_ns_median": 100709350.0,
+   "exec_ns_min": 89550800.0,
    "mflops": 494.5654003327397,
    "slowdown": 12.66577163482701,
    "slowdown_vs": "fftw"
@@ -1866,6 +2017,7 @@
    "route": null,
    "plan_ns": 95912800,
    "exec_ns_median": 104856900.0,
+   "exec_ns_min": 92559400.0,
    "mflops": 475.00317098827065,
    "slowdown": 13.187390741136669,
    "slowdown_vs": "fftw"
@@ -1878,6 +2030,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 20804600.0,
+   "exec_ns_min": 17765900.0,
    "mflops": 2394.055160877883,
    "slowdown": 2.6165029617798345,
    "slowdown_vs": "fftw"
@@ -1890,6 +2043,7 @@
    "route": "RealFFTPlan(N=524288, inner=MixedRadixPlan(N=262144 \u2192 [4, 4, 4, 4, 4, 4, 4, 4, 4]))",
    "plan_ns": 34984700,
    "exec_ns_median": 66570850.0,
+   "exec_ns_min": 58133300.0,
    "mflops": 374.0928649701784,
    "slowdown": 22.345210123523092,
    "slowdown_vs": "fftw-rfft"
@@ -1902,6 +2056,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 9300800.0,
+   "exec_ns_min": 8483400.0,
    "mflops": 2677.584723894719,
    "slowdown": 3.1219119226638026,
    "slowdown_vs": "fftw-rfft"
@@ -1914,6 +2069,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 13281900.0,
+   "exec_ns_min": 11527900.0,
    "mflops": 3750.0176932517184,
    "slowdown": 1.670406097116195,
    "slowdown_vs": "fftw"
@@ -1926,6 +2082,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 12450350.0,
+   "exec_ns_min": 10613400.0,
    "mflops": 2000.2393507009845,
    "slowdown": 4.179091702470462,
    "slowdown_vs": "fftw-rfft"
@@ -1938,6 +2095,7 @@
    "route": null,
    "plan_ns": 2532135600,
    "exec_ns_median": 7951300.0,
+   "exec_ns_min": 7507300.0,
    "mflops": 6264.052419101279,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -1950,6 +2108,7 @@
    "route": null,
    "plan_ns": 13537902300,
    "exec_ns_median": 2979200.0,
+   "exec_ns_min": 2274200.0,
    "mflops": 8359.183673469388,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -1962,6 +2121,7 @@
    "route": "MixedRadixPlan(N=1048576 \u2192 [4, 4, 4, 4, 4, 4, 4, 4, 4, 4])",
    "plan_ns": 89833500,
    "exec_ns_median": 203389650.0,
+   "exec_ns_min": 182166500.0,
    "mflops": 515.5503242175794,
    "slowdown": 11.43627914037988,
    "slowdown_vs": "fftw"
@@ -1974,6 +2134,7 @@
    "route": null,
    "plan_ns": 211445000,
    "exec_ns_median": 223641050.0,
+   "exec_ns_min": 202129500.0,
    "mflops": 468.8656219419467,
    "slowdown": 12.574983412615408,
    "slowdown_vs": "fftw"
@@ -1986,6 +2147,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 42637450.0,
+   "exec_ns_min": 37416500.0,
    "mflops": 2459.284033168025,
    "slowdown": 2.397436546225386,
    "slowdown_vs": "fftw"
@@ -1998,6 +2160,7 @@
    "route": "RealFFTPlan(N=1048576, inner=MixedRadixPlan(N=524288 \u2192 [4, 4, 4, 4, 4, 4, 4, 4, 4, 2]))",
    "plan_ns": 95749700,
    "exec_ns_median": 137920850.0,
+   "exec_ns_min": 115822200.0,
    "mflops": 380.13686835601726,
    "slowdown": 23.94874978294843,
    "slowdown_vs": "fftw-rfft"
@@ -2010,6 +2173,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 20210750.0,
+   "exec_ns_min": 17616600.0,
    "mflops": 2594.104622539985,
    "slowdown": 3.5094200382010765,
    "slowdown_vs": "fftw-rfft"
@@ -2022,6 +2186,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 26124000.0,
+   "exec_ns_min": 23315800.0,
    "mflops": 4013.84167815036,
    "slowdown": 1.4689113052865963,
    "slowdown_vs": "fftw"
@@ -2034,6 +2199,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 26074800.0,
+   "exec_ns_min": 22050600.0,
    "mflops": 2010.7076564345655,
    "slowdown": 4.527661052266018,
    "slowdown_vs": "fftw-rfft"
@@ -2046,6 +2212,7 @@
    "route": null,
    "plan_ns": 6383607100,
    "exec_ns_median": 17784600.0,
+   "exec_ns_min": 16126100.0,
    "mflops": 5895.977418665587,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -2058,6 +2225,7 @@
    "route": null,
    "plan_ns": 23916118800,
    "exec_ns_median": 5759000.0,
+   "exec_ns_min": 5265000.0,
    "mflops": 9103.802743531864,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -2070,6 +2238,7 @@
    "route": "MixedRadixPlan(N=27 \u2192 [3, 3, 3])",
    "plan_ns": 35100,
    "exec_ns_median": 49683.333333333336,
+   "exec_ns_min": 48433.333333333336,
    "mflops": 12.920023068609222,
    "slowdown": 174.25105947683764,
    "slowdown_vs": "fftw"
@@ -2082,6 +2251,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7340.909090909091,
+   "exec_ns_min": 7304.545454545455,
    "mflops": 87.44282279520434,
    "slowdown": 25.746283527958234,
    "slowdown_vs": "fftw"
@@ -2094,6 +2264,7 @@
    "route": "RealFFTPlan(N=27, inner=MixedRadixPlan(N=27 \u2192 [3, 3, 3]))",
    "plan_ns": 36700,
    "exec_ns_median": 51800.0,
+   "exec_ns_min": 51400.0,
    "mflops": 6.1960406640161025,
    "slowdown": 102.5170731707317,
    "slowdown_vs": "fftw-rfft"
@@ -2106,6 +2277,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7066.0,
+   "exec_ns_min": 7008.0,
    "mflops": 45.422432266633756,
    "slowdown": 13.9842787456446,
    "slowdown_vs": "fftw-rfft"
@@ -2118,6 +2290,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7085.416666666666,
+   "exec_ns_min": 6750.0,
    "mflops": 90.5959159483072,
    "slowdown": 24.850211895367526,
    "slowdown_vs": "fftw"
@@ -2130,6 +2303,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7443.478260869566,
+   "exec_ns_min": 7295.652173913043,
    "mflops": 43.11894186395318,
    "slowdown": 14.731343735797608,
    "slowdown_vs": "fftw-rfft"
@@ -2142,6 +2316,7 @@
    "route": null,
    "plan_ns": 3558600,
    "exec_ns_median": 285.125,
+   "exec_ns_min": 281.25,
    "mflops": 2251.32770817034,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -2154,6 +2329,7 @@
    "route": null,
    "plan_ns": 3837100,
    "exec_ns_median": 505.28169014084506,
+   "exec_ns_min": 344.36619718309856,
    "mflops": 635.1999541217679,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -2166,6 +2342,7 @@
    "route": "MixedRadixPlan(N=81 \u2192 [3, 3, 3, 3])",
    "plan_ns": 50800,
    "exec_ns_median": 72425.0,
+   "exec_ns_min": 71700.0,
    "mflops": 35.45238869407349,
    "slowdown": 166.39359129383314,
    "slowdown_vs": "fftw"
@@ -2178,6 +2355,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 8200.0,
+   "exec_ns_min": 8047.619047619048,
    "mflops": 313.12673794735036,
    "slowdown": 18.83917775090689,
    "slowdown_vs": "fftw"
@@ -2190,6 +2368,7 @@
    "route": "RealFFTPlan(N=81, inner=MixedRadixPlan(N=81 \u2192 [3, 3, 3, 3]))",
    "plan_ns": 51700,
    "exec_ns_median": 75150.0,
+   "exec_ns_min": 74400.0,
    "mflops": 17.083428151485517,
    "slowdown": 91.54138469547111,
    "slowdown_vs": "fftw-rfft"
@@ -2202,6 +2381,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7735.416666666666,
+   "exec_ns_min": 7695.833333333333,
    "mflops": 165.9664476919972,
    "slowdown": 9.422631441957314,
    "slowdown_vs": "fftw-rfft"
@@ -2214,6 +2394,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7329.166666666666,
+   "exec_ns_min": 7091.666666666667,
    "mflops": 350.3316772486558,
    "slowdown": 16.838472390165254,
    "slowdown_vs": "fftw"
@@ -2226,6 +2407,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7931.818181818182,
+   "exec_ns_min": 7831.818181818182,
    "mflops": 161.8569155464241,
    "slowdown": 9.661871184515642,
    "slowdown_vs": "fftw-rfft"
@@ -2238,6 +2420,7 @@
    "route": null,
    "plan_ns": 8430800,
    "exec_ns_median": 435.2631578947368,
+   "exec_ns_min": 431.9298245614035,
    "mflops": 5899.050274751776,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -2250,6 +2433,7 @@
    "route": null,
    "plan_ns": 6423600,
    "exec_ns_median": 820.9401709401709,
+   "exec_ns_min": 541.8803418803419,
    "mflops": 1563.8406683325766,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -2262,6 +2446,7 @@
    "route": "MixedRadixPlan(N=243 \u2192 [3, 3, 3, 3, 3])",
    "plan_ns": 232300,
    "exec_ns_median": 161200.0,
+   "exec_ns_min": 101100.0,
    "mflops": 59.731061984373596,
    "slowdown": 136.67451719265193,
    "slowdown_vs": "fftw"
@@ -2274,6 +2459,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 17642.85714285714,
+   "exec_ns_min": 17400.0,
    "mflops": 545.7532821309082,
    "slowdown": 14.958616513020658,
    "slowdown_vs": "fftw"
@@ -2286,6 +2472,7 @@
    "route": "RealFFTPlan(N=243, inner=MixedRadixPlan(N=243 \u2192 [3, 3, 3, 3, 3]))",
    "plan_ns": 131900,
    "exec_ns_median": 165700.0,
+   "exec_ns_min": 164300.0,
    "mflops": 29.0544574287297,
    "slowdown": 105.36479250334672,
    "slowdown_vs": "fftw-rfft"
@@ -2298,6 +2485,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 15120.833333333332,
+   "exec_ns_min": 14975.0,
    "mflops": 318.3900972790639,
    "slowdown": 9.614987728692547,
    "slowdown_vs": "fftw-rfft"
@@ -2310,6 +2498,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 13857.692307692309,
+   "exec_ns_min": 13753.846153846154,
    "mflops": 694.8232777932461,
    "slowdown": 11.749338744157399,
    "slowdown_vs": "fftw"
@@ -2322,6 +2511,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 9850.0,
+   "exec_ns_min": 9007.692307692309,
    "mflops": 488.7638168467525,
    "slowdown": 6.2633868808567605,
    "slowdown_vs": "fftw-rfft"
@@ -2334,6 +2524,7 @@
    "route": null,
    "plan_ns": 11171000,
    "exec_ns_median": 1179.4444444444443,
+   "exec_ns_min": 1167.7777777777778,
    "mflops": 8163.714058118627,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -2346,6 +2537,7 @@
    "route": null,
    "plan_ns": 8337600,
    "exec_ns_median": 1572.6315789473683,
+   "exec_ns_min": 1395.7894736842106,
    "mflops": 3061.3168782754265,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -2358,6 +2550,7 @@
    "route": "MixedRadixPlan(N=729 \u2192 [3, 3, 3, 3, 3, 3])",
    "plan_ns": 123900,
    "exec_ns_median": 140200.0,
+   "exec_ns_min": 139000.0,
    "mflops": 247.2405840996554,
    "slowdown": 36.6471211586012,
    "slowdown_vs": "fftw"
@@ -2370,6 +2563,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 18271.428571428572,
+   "exec_ns_min": 18171.428571428572,
    "mflops": 1897.1220424972776,
    "slowdown": 4.776000403693798,
    "slowdown_vs": "fftw"
@@ -2382,6 +2576,7 @@
    "route": "RealFFTPlan(N=729, inner=MixedRadixPlan(N=729 \u2192 [3, 3, 3, 3, 3, 3]))",
    "plan_ns": 158000,
    "exec_ns_median": 145350.0,
+   "exec_ns_min": 144400.0,
    "mflops": 119.24021290255138,
    "slowdown": 32.841059602649004,
    "slowdown_vs": "fftw-rfft"
@@ -2394,6 +2589,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 14223.076923076924,
+   "exec_ns_min": 14130.76923076923,
    "mflops": 1218.5524299081446,
    "slowdown": 3.2136285996823593,
    "slowdown_vs": "fftw-rfft"
@@ -2406,6 +2602,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 14473.076923076922,
+   "exec_ns_min": 14384.615384615385,
    "mflops": 2395.0076459209777,
    "slowdown": 3.7831426785859845,
    "slowdown_vs": "fftw"
@@ -2418,6 +2615,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 11931.25,
+   "exec_ns_min": 11806.25,
    "mflops": 1452.6193772979227,
    "slowdown": 2.6958024931827036,
    "slowdown_vs": "fftw-rfft"
@@ -2430,6 +2628,7 @@
    "route": null,
    "plan_ns": 14567500,
    "exec_ns_median": 3825.675675675676,
+   "exec_ns_min": 3672.972972972973,
    "mflops": 9060.655640823401,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -2442,6 +2641,7 @@
    "route": null,
    "plan_ns": 10066100,
    "exec_ns_median": 4425.862068965517,
+   "exec_ns_min": 4389.6551724137935,
    "mflops": 3915.9749389652466,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -2454,6 +2654,7 @@
    "route": "MixedRadixPlan(N=2187 \u2192 [3, 3, 3, 3, 3, 3, 3])",
    "plan_ns": 234000,
    "exec_ns_median": 239650.0,
+   "exec_ns_min": 237600.0,
    "mflops": 506.24224751805093,
    "slowdown": 18.454895489548953,
    "slowdown_vs": "fftw"
@@ -2466,6 +2667,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 41925.0,
+   "exec_ns_min": 41850.0,
    "mflops": 2893.7615889731874,
    "slowdown": 3.2285478547854782,
    "slowdown_vs": "fftw"
@@ -2478,6 +2680,7 @@
    "route": "RealFFTPlan(N=2187, inner=MixedRadixPlan(N=2187 \u2192 [3, 3, 3, 3, 3, 3, 3]))",
    "plan_ns": 297100,
    "exec_ns_median": 246350.0,
+   "exec_ns_min": 242900.0,
    "mflops": 246.23696898254695,
    "slowdown": 16.73223615464995,
    "slowdown_vs": "fftw-rfft"
@@ -2490,6 +2693,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 28108.333333333332,
+   "exec_ns_min": 27733.333333333332,
    "mflops": 2158.095842591774,
    "slowdown": 1.9091344479275514,
    "slowdown_vs": "fftw-rfft"
@@ -2502,6 +2706,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 33600.0,
+   "exec_ns_min": 33200.0,
    "mflops": 3610.742696955384,
    "slowdown": 2.5874587458745872,
    "slowdown_vs": "fftw"
@@ -2514,6 +2719,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 21387.5,
+   "exec_ns_min": 21200.0,
    "mflops": 2836.2584364161517,
    "slowdown": 1.4526515151515154,
    "slowdown_vs": "fftw-rfft"
@@ -2526,6 +2732,7 @@
    "route": null,
    "plan_ns": 20752400,
    "exec_ns_median": 12985.714285714286,
+   "exec_ns_min": 12928.57142857143,
    "mflops": 9342.647770340003,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -2538,6 +2745,7 @@
    "route": null,
    "plan_ns": 13142300,
    "exec_ns_median": 14723.076923076922,
+   "exec_ns_min": 14484.615384615385,
    "mflops": 4120.09511502119,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -2550,6 +2758,7 @@
    "route": "MixedRadixPlan(N=6561 \u2192 [3, 3, 3, 3, 3, 3, 3, 3])",
    "plan_ns": 551700,
    "exec_ns_median": 504650.0,
+   "exec_ns_min": 489800.0,
    "mflops": 824.2495961344699,
    "slowdown": 11.097306212204508,
    "slowdown_vs": "fftw"
@@ -2562,6 +2771,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 116500.0,
+   "exec_ns_min": 116200.0,
    "mflops": 3570.451147547298,
    "slowdown": 2.561847168774052,
    "slowdown_vs": "fftw"
@@ -2574,6 +2784,7 @@
    "route": "RealFFTPlan(N=6561, inner=MixedRadixPlan(N=6561 \u2192 [3, 3, 3, 3, 3, 3, 3, 3]))",
    "plan_ns": 536100,
    "exec_ns_median": 603650.0,
+   "exec_ns_min": 517100.0,
    "mflops": 344.53537537419055,
    "slowdown": 12.298471986417658,
    "slowdown_vs": "fftw-rfft"
@@ -2586,6 +2797,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 70300.0,
+   "exec_ns_min": 70050.0,
    "mflops": 2958.4463633660043,
    "slowdown": 1.4322580645161291,
    "slowdown_vs": "fftw-rfft"
@@ -2598,6 +2810,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 95850.0,
+   "exec_ns_min": 95500.0,
    "mflops": 4339.671973805532,
    "slowdown": 2.1077515118196812,
    "slowdown_vs": "fftw"
@@ -2610,6 +2823,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 53666.66666666667,
+   "exec_ns_min": 53233.333333333336,
    "mflops": 3875.380981576958,
    "slowdown": 1.0933786078098473,
    "slowdown_vs": "fftw-rfft"
@@ -2622,6 +2836,7 @@
    "route": null,
    "plan_ns": 33968600,
    "exec_ns_median": 45475.0,
+   "exec_ns_min": 42525.0,
    "mflops": 9146.950163590109,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -2634,6 +2849,7 @@
    "route": null,
    "plan_ns": 15978300,
    "exec_ns_median": 49083.33333333333,
+   "exec_ns_min": 48800.0,
    "mflops": 4237.258662369374,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -2646,6 +2862,7 @@
    "route": "MixedRadixPlan(N=19683 \u2192 [3, 3, 3, 3, 3, 3, 3, 3, 3])",
    "plan_ns": 2062300,
    "exec_ns_median": 2128400.0,
+   "exec_ns_min": 1477900.0,
    "mflops": 659.5831425372361,
    "slowdown": 14.381081081081081,
    "slowdown_vs": "fftw"
@@ -2658,6 +2875,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 377400.0,
+   "exec_ns_min": 375100.0,
    "mflops": 3719.8112362910792,
    "slowdown": 2.55,
    "slowdown_vs": "fftw"
@@ -2670,6 +2888,7 @@
    "route": "RealFFTPlan(N=19683, inner=MixedRadixPlan(N=19683 \u2192 [3, 3, 3, 3, 3, 3, 3, 3, 3]))",
    "plan_ns": 2355400,
    "exec_ns_median": 2243000.0,
+   "exec_ns_min": 1840400.0,
    "mflops": 312.9417656210997,
    "slowdown": 13.651856360316494,
    "slowdown_vs": "fftw-rfft"
@@ -2682,6 +2901,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 211850.0,
+   "exec_ns_min": 210700.0,
    "mflops": 3313.3272612137202,
    "slowdown": 1.2894096165550821,
    "slowdown_vs": "fftw-rfft"
@@ -2694,6 +2914,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 455450.0,
+   "exec_ns_min": 299200.0,
    "mflops": 3082.350994788129,
    "slowdown": 3.077364864864865,
    "slowdown_vs": "fftw"
@@ -2706,6 +2927,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 164750.0,
+   "exec_ns_min": 163300.0,
    "mflops": 4260.566799927931,
    "slowdown": 1.0027388922702374,
    "slowdown_vs": "fftw-rfft"
@@ -2718,6 +2940,7 @@
    "route": null,
    "plan_ns": 79356200,
    "exec_ns_median": 148000.0,
+   "exec_ns_min": 146500.0,
    "mflops": 9485.518652542252,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -2730,6 +2953,7 @@
    "route": null,
    "plan_ns": 25795900,
    "exec_ns_median": 164300.0,
+   "exec_ns_min": 163500.0,
    "mflops": 4272.236033403084,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -2742,6 +2966,7 @@
    "route": "MixedRadixPlan(N=59049 \u2192 [3, 3, 3, 3, 3, 3, 3, 3, 3, 3])",
    "plan_ns": 5433700,
    "exec_ns_median": 9139500.0,
+   "exec_ns_min": 6146600.0,
    "mflops": 512.0107812521667,
    "slowdown": 17.88376871147637,
    "slowdown_vs": "fftw"
@@ -2754,6 +2979,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1948800.0,
+   "exec_ns_min": 1680600.0,
    "mflops": 2401.2328280245165,
    "slowdown": 3.8133255063105373,
    "slowdown_vs": "fftw"
@@ -2766,6 +2992,7 @@
    "route": "RealFFTPlan(N=59049, inner=MixedRadixPlan(N=59049 \u2192 [3, 3, 3, 3, 3, 3, 3, 3, 3, 3]))",
    "plan_ns": 5820700,
    "exec_ns_median": 8868200.0,
+   "exec_ns_min": 6849200.0,
    "mflops": 263.837223746317,
    "slowdown": 12.077902621722846,
    "slowdown_vs": "fftw-rfft"
@@ -2778,6 +3005,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 665200.0,
+   "exec_ns_min": 654200.0,
    "mflops": 3517.380137743669,
    "slowdown": 0.9059584610146408,
    "slowdown_vs": "fftw-rfft"
@@ -2790,6 +3018,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1007650.0,
+   "exec_ns_min": 931100.0,
    "mflops": 4643.99596611341,
    "slowdown": 1.9717248801487135,
    "slowdown_vs": "fftw"
@@ -2802,6 +3031,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 534850.0,
+   "exec_ns_min": 531700.0,
    "mflops": 4374.612073716161,
    "slowdown": 0.7284303711270004,
    "slowdown_vs": "fftw-rfft"
@@ -2814,6 +3044,7 @@
    "route": null,
    "plan_ns": 238308500,
    "exec_ns_median": 511050.0,
+   "exec_ns_min": 508700.0,
    "mflops": 9156.682389696072,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -2826,6 +3057,7 @@
    "route": null,
    "plan_ns": 61800900,
    "exec_ns_median": 734250.0,
+   "exec_ns_min": 641000.0,
    "mflops": 3186.60029639372,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -2838,6 +3070,7 @@
    "route": "MixedRadixPlan(N=177147 \u2192 [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])",
    "plan_ns": 20188800,
    "exec_ns_median": 38682450.0,
+   "exec_ns_min": 33626800.0,
    "mflops": 399.21009052784365,
    "slowdown": 12.71716939261938,
    "slowdown_vs": "fftw"
@@ -2850,6 +3083,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7678300.0,
+   "exec_ns_min": 5768300.0,
    "mflops": 2011.1775218914065,
    "slowdown": 2.5243034437412675,
    "slowdown_vs": "fftw"
@@ -2862,6 +3096,7 @@
    "route": "RealFFTPlan(N=177147, inner=MixedRadixPlan(N=177147 \u2192 [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]))",
    "plan_ns": 21213500,
    "exec_ns_median": 37777900.0,
+   "exec_ns_min": 33924000.0,
    "mflops": 204.3843671344726,
    "slowdown": 11.256823599523242,
    "slowdown_vs": "fftw-rfft"
@@ -2874,6 +3109,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 4540150.0,
+   "exec_ns_min": 3155900.0,
    "mflops": 1700.6513404115267,
    "slowdown": 1.3528456495828367,
    "slowdown_vs": "fftw-rfft"
@@ -2886,6 +3122,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 5819000.0,
+   "exec_ns_min": 4574800.0,
    "mflops": 2653.7934982537868,
    "slowdown": 1.9130434782608696,
    "slowdown_vs": "fftw"
@@ -2898,6 +3135,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 4280350.0,
+   "exec_ns_min": 3151700.0,
    "mflops": 1803.8740250608928,
    "slowdown": 1.275432061978546,
    "slowdown_vs": "fftw-rfft"
@@ -2910,6 +3148,7 @@
    "route": null,
    "plan_ns": 914546900,
    "exec_ns_median": 3041750.0,
+   "exec_ns_min": 2659200.0,
    "mflops": 5076.822344485505,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -2922,6 +3161,7 @@
    "route": null,
    "plan_ns": 199510200,
    "exec_ns_median": 3356000.0,
+   "exec_ns_min": 2261300.0,
    "mflops": 2300.718767332954,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -2934,6 +3174,7 @@
    "route": "MixedRadixPlan(N=531441 \u2192 [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])",
    "plan_ns": 51061200,
    "exec_ns_median": 139847300.0,
+   "exec_ns_min": 128588100.0,
    "mflops": 361.38590720553856,
    "slowdown": 14.678278667016532,
    "slowdown_vs": "fftw"
@@ -2946,6 +3187,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 20638000.0,
+   "exec_ns_min": 18452600.0,
    "mflops": 2448.82466230958,
    "slowdown": 2.1661506166360533,
    "slowdown_vs": "fftw"
@@ -2958,6 +3200,7 @@
    "route": "RealFFTPlan(N=531441, inner=MixedRadixPlan(N=531441 \u2192 [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]))",
    "plan_ns": 50372100,
    "exec_ns_median": 144405800.0,
+   "exec_ns_min": 123594800.0,
    "mflops": 174.98896644298605,
    "slowdown": 16.04241515303005,
    "slowdown_vs": "fftw-rfft"
@@ -2970,6 +3213,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 10576000.0,
+   "exec_ns_min": 9599300.0,
    "mflops": 2389.3174820700224,
    "slowdown": 1.1749152918957952,
    "slowdown_vs": "fftw-rfft"
@@ -2982,6 +3226,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 15690000.0,
+   "exec_ns_min": 14104200.0,
    "mflops": 3221.086257536336,
    "slowdown": 1.6468118604040933,
    "slowdown_vs": "fftw"
@@ -2994,6 +3239,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 10273700.0,
+   "exec_ns_min": 9507000.0,
    "mflops": 2459.622306508128,
    "slowdown": 1.1413320002221852,
    "slowdown_vs": "fftw-rfft"
@@ -3006,6 +3252,7 @@
    "route": null,
    "plan_ns": 2950126200,
    "exec_ns_median": 9527500.0,
+   "exec_ns_min": 8798400.0,
    "mflops": 5304.523052295473,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -3018,6 +3265,7 @@
    "route": null,
    "plan_ns": 571406600.0,
    "exec_ns_median": 9001500.0,
+   "exec_ns_min": 7867900.0,
    "mflops": 2807.2456468780265,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -3030,6 +3278,7 @@
    "route": "MixedRadixPlan(N=25 \u2192 [5, 5])",
    "plan_ns": 25000,
    "exec_ns_median": 79200.0,
+   "exec_ns_min": 78450.0,
    "mflops": 7.32931848133637,
    "slowdown": 304.3693017888055,
    "slowdown_vs": "fftw"
@@ -3042,6 +3291,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7034.0,
+   "exec_ns_min": 7004.0,
    "mflops": 82.52516686406604,
    "slowdown": 27.03199076745528,
    "slowdown_vs": "fftw"
@@ -3054,6 +3304,7 @@
    "route": "RealFFTPlan(N=25, inner=MixedRadixPlan(N=25 \u2192 [5, 5]))",
    "plan_ns": 24300,
    "exec_ns_median": 81850.0,
+   "exec_ns_min": 81400.0,
    "mflops": 3.546011140634334,
    "slowdown": 327.4,
    "slowdown_vs": "fftw-rfft"
@@ -3066,6 +3317,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7003.846153846154,
+   "exec_ns_min": 6938.461538461538,
    "mflops": 41.44023233599081,
    "slowdown": 28.015384615384615,
    "slowdown_vs": "fftw-rfft"
@@ -3078,6 +3330,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 6544.0,
+   "exec_ns_min": 6500.0,
    "mflops": 88.70446572766512,
    "slowdown": 25.148897864974032,
    "slowdown_vs": "fftw"
@@ -3090,6 +3343,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7322.916666666666,
+   "exec_ns_min": 7237.5,
    "mflops": 39.63461897389523,
    "slowdown": 29.291666666666664,
    "slowdown_vs": "fftw-rfft"
@@ -3102,6 +3356,7 @@
    "route": null,
    "plan_ns": 2294500,
    "exec_ns_median": 260.2102102102102,
+   "exec_ns_min": 257.35735735735733,
    "mflops": 2230.81954875214,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -3114,6 +3369,7 @@
    "route": null,
    "plan_ns": 146400,
    "exec_ns_median": 250.0,
+   "exec_ns_min": 247.3684210526316,
    "mflops": 1160.964047443681,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -3126,6 +3382,7 @@
    "route": "MixedRadixPlan(N=125 \u2192 [5, 5, 5])",
    "plan_ns": 42200,
    "exec_ns_median": 129000.0,
+   "exec_ns_min": 127600.0,
    "mflops": 33.74895486754887,
    "slowdown": 194.86404833836858,
    "slowdown_vs": "fftw"
@@ -3138,6 +3395,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 9128.947368421053,
+   "exec_ns_min": 9057.894736842105,
    "mflops": 476.90221032206557,
    "slowdown": 13.789950707584673,
    "slowdown_vs": "fftw"
@@ -3150,6 +3408,7 @@
    "route": "RealFFTPlan(N=125, inner=MixedRadixPlan(N=125 \u2192 [5, 5, 5]))",
    "plan_ns": 42900,
    "exec_ns_median": 131300.0,
+   "exec_ns_min": 130800.0,
    "mflops": 16.578884912086078,
    "slowdown": 122.01826846703734,
    "slowdown_vs": "fftw-rfft"
@@ -3162,6 +3421,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7960.869565217391,
+   "exec_ns_min": 7904.347826086957,
    "mflops": 273.4384191480543,
    "slowdown": 7.398107538764375,
    "slowdown_vs": "fftw-rfft"
@@ -3174,6 +3434,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7493.478260869565,
+   "exec_ns_min": 7439.130434782609,
    "mflops": 580.9872300088048,
    "slowdown": 11.319453566268225,
    "slowdown_vs": "fftw"
@@ -3186,6 +3447,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 8140.476190476191,
+   "exec_ns_min": 8052.380952380952,
    "mflops": 267.4054364907572,
    "slowdown": 7.565017587654602,
    "slowdown_vs": "fftw-rfft"
@@ -3198,6 +3460,7 @@
    "route": null,
    "plan_ns": 6182200,
    "exec_ns_median": 662.0,
+   "exec_ns_min": 654.0,
    "mflops": 6576.457972679463,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -3210,6 +3473,7 @@
    "route": null,
    "plan_ns": 11360600,
    "exec_ns_median": 1076.068376068376,
+   "exec_ns_min": 933.3333333333334,
    "mflops": 2022.9268300870342,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -3222,6 +3486,7 @@
    "route": "MixedRadixPlan(N=625 \u2192 [5, 5, 5, 5])",
    "plan_ns": 141700,
    "exec_ns_median": 200700.0,
+   "exec_ns_min": 198300.0,
    "mflops": 144.61435568556067,
    "slowdown": 64.87042812588602,
    "slowdown_vs": "fftw"
@@ -3234,6 +3499,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 16640.90909090909,
+   "exec_ns_min": 16563.636363636364,
    "mflops": 1744.1415626714686,
    "slowdown": 5.378689073897465,
    "slowdown_vs": "fftw"
@@ -3246,6 +3512,7 @@
    "route": "RealFFTPlan(N=625, inner=MixedRadixPlan(N=625 \u2192 [5, 5, 5, 5]))",
    "plan_ns": 86000,
    "exec_ns_median": 204950.0,
+   "exec_ns_min": 204400.0,
    "mflops": 70.80776088336674,
    "slowdown": 47.15559390278976,
    "slowdown_vs": "fftw-rfft"
@@ -3258,6 +3525,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 13011.538461538461,
+   "exec_ns_min": 12953.846153846154,
    "mflops": 1115.321653618671,
    "slowdown": 2.9937390765691023,
    "slowdown_vs": "fftw-rfft"
@@ -3270,6 +3538,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 13439.285714285714,
+   "exec_ns_min": 12985.714285714286,
    "mflops": 2159.6461153616174,
    "slowdown": 4.3438575883996915,
    "slowdown_vs": "fftw"
@@ -3282,6 +3551,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 11964.285714285714,
+   "exec_ns_min": 11842.857142857143,
    "mflops": 1212.9475122545923,
    "slowdown": 2.7527835983401125,
    "slowdown_vs": "fftw-rfft"
@@ -3294,6 +3564,7 @@
    "route": null,
    "plan_ns": 11440500,
    "exec_ns_median": 3093.8596491228072,
+   "exec_ns_min": 3061.40350877193,
    "mflops": 9381.19516647148,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -3306,6 +3577,7 @@
    "route": null,
    "plan_ns": 15560800,
    "exec_ns_median": 4346.25,
+   "exec_ns_min": 4327.5,
    "mflops": 3338.982017381884,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -3318,6 +3590,7 @@
    "route": "MixedRadixPlan(N=3125 \u2192 [5, 5, 5, 5, 5])",
    "plan_ns": 367400,
    "exec_ns_median": 389400.0,
+   "exec_ns_min": 350400.0,
    "mflops": 465.8465136442609,
    "slowdown": 14.142857142857144,
    "slowdown_vs": "fftw"
@@ -3330,6 +3603,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 87950.0,
+   "exec_ns_min": 57650.0,
    "mflops": 2062.542722149803,
    "slowdown": 3.194309927360775,
    "slowdown_vs": "fftw"
@@ -3342,6 +3616,7 @@
    "route": "RealFFTPlan(N=3125, inner=MixedRadixPlan(N=3125 \u2192 [5, 5, 5, 5, 5]))",
    "plan_ns": 232300,
    "exec_ns_median": 367300.0,
+   "exec_ns_min": 357500.0,
    "mflops": 246.93796952501387,
    "slowdown": 16.53573438379291,
    "slowdown_vs": "fftw-rfft"
@@ -3354,6 +3629,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 52033.333333333336,
+   "exec_ns_min": 47433.333333333336,
    "mflops": 1743.1194658527404,
    "slowdown": 2.342524854623898,
    "slowdown_vs": "fftw-rfft"
@@ -3366,6 +3642,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 52150.0,
+   "exec_ns_min": 46500.0,
    "mflops": 3478.439739464529,
    "slowdown": 1.8940677966101696,
    "slowdown_vs": "fftw"
@@ -3378,6 +3655,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 45158.33333333333,
+   "exec_ns_min": 31983.333333333332,
    "mflops": 2008.4956532172935,
    "slowdown": 2.033014443819171,
    "slowdown_vs": "fftw-rfft"
@@ -3390,6 +3668,7 @@
    "route": null,
    "plan_ns": 23479300,
    "exec_ns_median": 27533.333333333332,
+   "exec_ns_min": 20566.666666666668,
    "mflops": 6588.400692968833,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -3402,6 +3681,7 @@
    "route": null,
    "plan_ns": 24789200,
    "exec_ns_median": 22212.5,
+   "exec_ns_min": 21987.5,
    "mflops": 4083.300673338777,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -3414,6 +3694,7 @@
    "route": "MixedRadixPlan(N=15625 \u2192 [5, 5, 5, 5, 5, 5])",
    "plan_ns": 1533800,
    "exec_ns_median": 1067500.0,
+   "exec_ns_min": 1025600.0,
    "mflops": 1019.5820088791112,
    "slowdown": 7.369692785640318,
    "slowdown_vs": "fftw"
@@ -3426,6 +3707,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 306600.0,
+   "exec_ns_min": 297700.0,
    "mflops": 3549.9145286316084,
    "slowdown": 2.1166724197445634,
    "slowdown_vs": "fftw"
@@ -3438,6 +3720,7 @@
    "route": "RealFFTPlan(N=15625, inner=MixedRadixPlan(N=15625 \u2192 [5, 5, 5, 5, 5, 5]))",
    "plan_ns": 1007900,
    "exec_ns_median": 1952000.0,
+   "exec_ns_min": 1457800.0,
    "mflops": 278.7919555528819,
    "slowdown": 15.131782945736434,
    "slowdown_vs": "fftw-rfft"
@@ -3450,6 +3733,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 158350.0,
+   "exec_ns_min": 157500.0,
    "mflops": 3436.7028559471146,
    "slowdown": 1.2275193798449613,
    "slowdown_vs": "fftw-rfft"
@@ -3462,6 +3746,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 234150.0,
+   "exec_ns_min": 232500.0,
    "mflops": 4648.318575607308,
    "slowdown": 1.6164998274076632,
    "slowdown_vs": "fftw"
@@ -3474,6 +3759,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 158250.0,
+   "exec_ns_min": 156600.0,
    "mflops": 3438.8745481151695,
    "slowdown": 1.2267441860465116,
    "slowdown_vs": "fftw-rfft"
@@ -3486,6 +3772,7 @@
    "route": null,
    "plan_ns": 75590500,
    "exec_ns_median": 144850.0,
+   "exec_ns_min": 143800.0,
    "mflops": 7514.006175205047,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -3498,6 +3785,7 @@
    "route": null,
    "plan_ns": 48436700,
    "exec_ns_median": 129000.0,
+   "exec_ns_min": 128700.0,
    "mflops": 4218.61935844361,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -3510,6 +3798,7 @@
    "route": "MixedRadixPlan(N=78125 \u2192 [5, 5, 5, 5, 5, 5, 5])",
    "plan_ns": 5448900,
    "exec_ns_median": 15976500.0,
+   "exec_ns_min": 13352200.0,
    "mflops": 397.39756107142557,
    "slowdown": 19.779015784586814,
    "slowdown_vs": "fftw"
@@ -3522,6 +3811,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 3745150.0,
+   "exec_ns_min": 2846700.0,
    "mflops": 1695.2651120669748,
    "slowdown": 4.636521200866604,
    "slowdown_vs": "fftw"
@@ -3534,6 +3824,7 @@
    "route": "RealFFTPlan(N=78125, inner=MixedRadixPlan(N=78125 \u2192 [5, 5, 5, 5, 5, 5, 5]))",
    "plan_ns": 5660300,
    "exec_ns_median": 15145900.0,
+   "exec_ns_min": 11823900.0,
    "mflops": 209.59540649474877,
    "slowdown": 16.49880174291939,
    "slowdown_vs": "fftw-rfft"
@@ -3546,6 +3837,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1384800.0,
+   "exec_ns_min": 1273400.0,
    "mflops": 2292.396784538428,
    "slowdown": 1.5084967320261438,
    "slowdown_vs": "fftw-rfft"
@@ -3558,6 +3850,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 2447550.0,
+   "exec_ns_min": 2148900.0,
    "mflops": 2594.0316375386124,
    "slowdown": 3.03008356545961,
    "slowdown_vs": "fftw"
@@ -3570,6 +3863,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1270950.0,
+   "exec_ns_min": 1196900.0,
    "mflops": 2497.746620424734,
    "slowdown": 1.3844771241830065,
    "slowdown_vs": "fftw-rfft"
@@ -3582,6 +3876,7 @@
    "route": null,
    "plan_ns": 326313000,
    "exec_ns_median": 807750.0,
+   "exec_ns_min": 798700.0,
    "mflops": 7860.13263318803,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -3594,6 +3889,7 @@
    "route": null,
    "plan_ns": 128547200,
    "exec_ns_median": 918000.0,
+   "exec_ns_min": 803100.0,
    "mflops": 3458.073057983459,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -3606,6 +3902,7 @@
    "route": "MixedRadixPlan(N=390625 \u2192 [5, 5, 5, 5, 5, 5, 5, 5])",
    "plan_ns": 30166900,
    "exec_ns_median": 112470650.0,
+   "exec_ns_min": 102247900.0,
    "mflops": 322.5741691953859,
    "slowdown": 13.635533167239508,
    "slowdown_vs": "fftw"
@@ -3618,6 +3915,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 14306800.0,
+   "exec_ns_min": 13578300.0,
    "mflops": 2535.8659156914914,
    "slowdown": 1.7345044766529063,
    "slowdown_vs": "fftw"
@@ -3630,6 +3928,7 @@
    "route": "RealFFTPlan(N=390625, inner=MixedRadixPlan(N=390625 \u2192 [5, 5, 5, 5, 5, 5, 5, 5]))",
    "plan_ns": 27255100,
    "exec_ns_median": 119541650.0,
+   "exec_ns_min": 97408300.0,
    "mflops": 151.74680323809747,
    "slowdown": 16.44551826604943,
    "slowdown_vs": "fftw-rfft"
@@ -3642,6 +3941,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7167800.0,
+   "exec_ns_min": 6657100.0,
    "mflops": 2530.771400054063,
    "slowdown": 0.9860846477139064,
    "slowdown_vs": "fftw-rfft"
@@ -3654,6 +3954,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 11994150.0,
+   "exec_ns_min": 10475600.0,
    "mflops": 3024.818472556624,
    "slowdown": 1.4541271890741785,
    "slowdown_vs": "fftw"
@@ -3666,6 +3967,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 8672950.0,
+   "exec_ns_min": 7952400.0,
    "mflops": 2091.5678334716004,
    "slowdown": 1.1931503174461235,
    "slowdown_vs": "fftw-rfft"
@@ -3678,6 +3980,7 @@
    "route": null,
    "plan_ns": 1971036600.0,
    "exec_ns_median": 8248350.0,
+   "exec_ns_min": 5846300.0,
    "mflops": 4398.470782958413,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -3690,6 +3993,7 @@
    "route": null,
    "plan_ns": 632405900.0,
    "exec_ns_median": 7268950.0,
+   "exec_ns_min": 5817200.0,
    "mflops": 2495.554824466741,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -3702,6 +4006,7 @@
    "route": "MixedRadixPlan(N=360 \u2192 [4, 2, 3, 3, 5])",
    "plan_ns": 205300,
    "exec_ns_median": 124650.0,
+   "exec_ns_min": 123600.0,
    "mflops": 122.62603749212525,
    "slowdown": 74.18615916955018,
    "slowdown_vs": "fftw"
@@ -3714,6 +4019,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 12226.666666666666,
+   "exec_ns_min": 12153.333333333334,
    "mflops": 1250.163760092155,
    "slowdown": 7.27677047289504,
    "slowdown_vs": "fftw"
@@ -3726,6 +4032,7 @@
    "route": "RealFFTPlan(N=360, inner=MixedRadixPlan(N=180 \u2192 [4, 3, 3, 5]))",
    "plan_ns": 135600,
    "exec_ns_median": 184150.0,
+   "exec_ns_min": 179300.0,
    "mflops": 41.50240448925716,
    "slowdown": 239.47434390912653,
    "slowdown_vs": "fftw-rfft"
@@ -3738,6 +4045,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 10880.0,
+   "exec_ns_min": 10786.666666666666,
    "mflops": 702.4510833360944,
    "slowdown": 14.148687818253036,
    "slowdown_vs": "fftw-rfft"
@@ -3750,6 +4058,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 9752.777777777777,
+   "exec_ns_min": 9677.777777777777,
    "mflops": 1567.2802068987835,
    "slowdown": 5.8044213763936945,
    "slowdown_vs": "fftw"
@@ -3762,6 +4071,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 9696.875,
+   "exec_ns_min": 9637.5,
    "mflops": 788.1578123567342,
    "slowdown": 12.610115550332942,
    "slowdown_vs": "fftw-rfft"
@@ -3774,6 +4084,7 @@
    "route": null,
    "plan_ns": 197528300,
    "exec_ns_median": 1680.2325581395348,
+   "exec_ns_min": 1624.4186046511627,
    "mflops": 9097.154735722032,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -3786,6 +4097,7 @@
    "route": null,
    "plan_ns": 236226200,
    "exec_ns_median": 768.9759036144578,
+   "exec_ns_min": 760.2409638554217,
    "mflops": 9938.761085716047,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -3798,6 +4110,7 @@
    "route": "MixedRadixPlan(N=1000 \u2192 [4, 2, 5, 5, 5])",
    "plan_ns": 117300,
    "exec_ns_median": 201550.0,
+   "exec_ns_min": 199300.0,
    "mflops": 247.2285855783202,
    "slowdown": 71.24344355758267,
    "slowdown_vs": "fftw"
@@ -3810,6 +4123,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 21072.222222222223,
+   "exec_ns_min": 21000.0,
    "mflops": 2364.6733077236695,
    "slowdown": 7.4485620169770685,
    "slowdown_vs": "fftw"
@@ -3822,6 +4136,7 @@
    "route": "RealFFTPlan(N=1000, inner=MixedRadixPlan(N=500 \u2192 [4, 5, 5, 5]))",
    "plan_ns": 104600,
    "exec_ns_median": 194050.0,
+   "exec_ns_min": 193300.0,
    "mflops": 128.39196450221704,
    "slowdown": 98.36899498968464,
    "slowdown_vs": "fftw-rfft"
@@ -3834,6 +4149,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 15675.0,
+   "exec_ns_min": 15550.0,
    "mflops": 1589.4392798504127,
    "slowdown": 7.946065428824049,
    "slowdown_vs": "fftw-rfft"
@@ -3846,6 +4162,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 16572.727272727272,
+   "exec_ns_min": 16381.818181818182,
    "mflops": 3006.682038707706,
    "slowdown": 5.858090598113403,
    "slowdown_vs": "fftw"
@@ -3858,6 +4175,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 13792.307692307691,
+   "exec_ns_min": 13592.307692307691,
    "mflops": 1806.402617130607,
    "slowdown": 6.991679702555033,
    "slowdown_vs": "fftw-rfft"
@@ -3870,6 +4188,7 @@
    "route": null,
    "plan_ns": 121929900,
    "exec_ns_median": 2829.032258064516,
+   "exec_ns_min": 2809.6774193548385,
    "mflops": 17613.415782470052,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -3882,6 +4201,7 @@
    "route": null,
    "plan_ns": 174919900,
    "exec_ns_median": 1972.6744186046512,
+   "exec_ns_min": 1968.6046511627908,
    "mflops": 12629.788512834357,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -3894,6 +4214,7 @@
    "route": "MixedRadixPlan(N=1500 \u2192 [4, 3, 5, 5, 5])",
    "plan_ns": 152200,
    "exec_ns_median": 248450.0,
+   "exec_ns_min": 223300.0,
    "mflops": 318.49708549154485,
    "slowdown": 48.3951039747302,
    "slowdown_vs": "fftw"
@@ -3906,6 +4227,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 29616.666666666668,
+   "exec_ns_min": 29416.666666666668,
    "mflops": 2671.826704233235,
    "slowdown": 5.768974291480215,
    "slowdown_vs": "fftw"
@@ -3918,6 +4240,7 @@
    "route": "RealFFTPlan(N=1500, inner=MixedRadixPlan(N=750 \u2192 [2, 3, 5, 5, 5]))",
    "plan_ns": 148300,
    "exec_ns_median": 226150.0,
+   "exec_ns_min": 223700.0,
    "mflops": 174.95158277774556,
    "slowdown": 71.99413571628037,
    "slowdown_vs": "fftw-rfft"
@@ -3930,6 +4253,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 20100.0,
+   "exec_ns_min": 20033.333333333332,
    "mflops": 1968.4229077207542,
    "slowdown": 6.398771292934935,
    "slowdown_vs": "fftw-rfft"
@@ -3942,6 +4266,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 30781.25,
+   "exec_ns_min": 23725.0,
    "mflops": 2570.7403334943942,
    "slowdown": 5.995821268754936,
    "slowdown_vs": "fftw"
@@ -3954,6 +4279,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 22393.75,
+   "exec_ns_min": 16762.5,
    "mflops": 1766.801024624601,
    "slowdown": 7.128979335381179,
    "slowdown_vs": "fftw-rfft"
@@ -3966,6 +4292,7 @@
    "route": null,
    "plan_ns": 182248200,
    "exec_ns_median": 5133.783783783783,
+   "exec_ns_min": 4970.27027027027,
    "mflops": 15413.699568011847,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -3978,6 +4305,7 @@
    "route": null,
    "plan_ns": 188374800,
    "exec_ns_median": 3141.2280701754385,
+   "exec_ns_min": 3103.5087719298244,
    "mflops": 12595.487994279074,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -3990,6 +4318,7 @@
    "route": "MixedRadixPlan(N=4800 \u2192 [4, 4, 4, 3, 5, 5])",
    "plan_ns": 363100,
    "exec_ns_median": 385100.0,
+   "exec_ns_min": 382500.0,
    "mflops": 762.1180175847861,
    "slowdown": 26.34201525914233,
    "slowdown_vs": "fftw"
@@ -4002,6 +4331,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 77025.0,
+   "exec_ns_min": 76800.0,
    "mflops": 3810.3427273210145,
    "slowdown": 5.268745067087608,
    "slowdown_vs": "fftw"
@@ -4014,6 +4344,7 @@
    "route": "RealFFTPlan(N=4800, inner=MixedRadixPlan(N=2400 \u2192 [4, 4, 2, 3, 5, 5]))",
    "plan_ns": 325300,
    "exec_ns_median": 343000.0,
+   "exec_ns_min": 321000.0,
    "mflops": 427.83039150422906,
    "slowdown": 39.70782800441014,
    "slowdown_vs": "fftw-rfft"
@@ -4026,6 +4357,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 61925.0,
+   "exec_ns_min": 46175.0,
    "mflops": 2369.7347482591936,
    "slowdown": 7.168825799338478,
    "slowdown_vs": "fftw-rfft"
@@ -4038,6 +4370,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 78825.0,
+   "exec_ns_min": 76350.0,
    "mflops": 3723.3320465829515,
    "slowdown": 5.391870560378847,
    "slowdown_vs": "fftw"
@@ -4050,6 +4383,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 52450.0,
+   "exec_ns_min": 41333.333333333336,
    "mflops": 2797.823151305063,
    "slowdown": 6.071940463065049,
    "slowdown_vs": "fftw-rfft"
@@ -4062,6 +4396,7 @@
    "route": null,
    "plan_ns": 723577000,
    "exec_ns_median": 14619.23076923077,
+   "exec_ns_min": 14500.0,
    "mflops": 20075.72444848574,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -4074,6 +4409,7 @@
    "route": null,
    "plan_ns": 1041934250.0,
    "exec_ns_median": 8638.095238095239,
+   "exec_ns_min": 8604.761904761905,
    "mflops": 16988.21560090938,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -4086,6 +4422,7 @@
    "route": "MixedRadixPlan(N=10000 \u2192 [4, 4, 5, 5, 5, 5])",
    "plan_ns": 989700,
    "exec_ns_median": 1092400.0,
+   "exec_ns_min": 1074600.0,
    "mflops": 608.1889591518423,
    "slowdown": 27.551071878940732,
    "slowdown_vs": "fftw"
@@ -4098,6 +4435,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 189200.0,
+   "exec_ns_min": 174600.0,
    "mflops": 3511.551897343935,
    "slowdown": 4.771752837326607,
    "slowdown_vs": "fftw"
@@ -4110,6 +4448,7 @@
    "route": "RealFFTPlan(N=10000, inner=MixedRadixPlan(N=5000 \u2192 [4, 2, 5, 5, 5, 5]))",
    "plan_ns": 534200,
    "exec_ns_median": 542950.0,
+   "exec_ns_min": 535400.0,
    "mflops": 611.8294677018808,
    "slowdown": 24.13111111111111,
    "slowdown_vs": "fftw-rfft"
@@ -4122,6 +4461,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 95475.0,
+   "exec_ns_min": 94900.0,
    "mflops": 3479.369567831749,
    "slowdown": 4.243333333333333,
    "slowdown_vs": "fftw-rfft"
@@ -4134,6 +4474,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 141800.0,
+   "exec_ns_min": 140700.0,
    "mflops": 4685.371078825616,
    "slowdown": 3.5762925598991173,
    "slowdown_vs": "fftw"
@@ -4146,6 +4487,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 85350.0,
+   "exec_ns_min": 85050.0,
    "mflops": 3892.1243056676767,
    "slowdown": 3.7933333333333334,
    "slowdown_vs": "fftw-rfft"
@@ -4158,6 +4500,7 @@
    "route": null,
    "plan_ns": 453683400,
    "exec_ns_median": 39650.0,
+   "exec_ns_min": 39225.0,
    "mflops": 16756.257729570552,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -4170,6 +4513,7 @@
    "route": null,
    "plan_ns": 513297700.0,
    "exec_ns_median": 22500.0,
+   "exec_ns_min": 22385.714285714286,
    "mflops": 14764.124866166054,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -4182,6 +4526,7 @@
    "route": "MixedRadixPlan(N=48000 \u2192 [4, 4, 4, 2, 3, 5, 5, 5])",
    "plan_ns": 3516200,
    "exec_ns_median": 6328550.0,
+   "exec_ns_min": 5492100.0,
    "mflops": 589.7368636562843,
    "slowdown": 27.6476627348187,
    "slowdown_vs": "fftw"
@@ -4194,6 +4539,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1597000.0,
+   "exec_ns_min": 1328400.0,
    "mflops": 2336.9938813349895,
    "slowdown": 6.976845784185234,
    "slowdown_vs": "fftw"
@@ -4206,6 +4552,7 @@
    "route": "RealFFTPlan(N=48000, inner=MixedRadixPlan(N=24000 \u2192 [4, 4, 4, 3, 5, 5, 5]))",
    "plan_ns": 2780900,
    "exec_ns_median": 4202500.0,
+   "exec_ns_min": 3117600.0,
    "mflops": 444.04273985627344,
    "slowdown": 35.226320201173515,
    "slowdown_vs": "fftw-rfft"
@@ -4218,6 +4565,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 674650.0,
+   "exec_ns_min": 471700.0,
    "mflops": 2766.011434441546,
    "slowdown": 5.655071248952221,
    "slowdown_vs": "fftw-rfft"
@@ -4230,6 +4578,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1136800.0,
+   "exec_ns_min": 722100.0,
    "mflops": 3283.0570271745055,
    "slowdown": 4.966360856269113,
    "slowdown_vs": "fftw"
@@ -4242,6 +4591,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 629600.0,
+   "exec_ns_min": 418800.0,
    "mflops": 2963.92886633734,
    "slowdown": 5.27745180217938,
    "slowdown_vs": "fftw-rfft"
@@ -4254,6 +4604,7 @@
    "route": null,
    "plan_ns": 4023842100,
    "exec_ns_median": 228900.0,
+   "exec_ns_min": 228100.0,
    "mflops": 16304.84590865871,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -4266,6 +4617,7 @@
    "route": null,
    "plan_ns": 3516844400,
    "exec_ns_median": 119300.0,
+   "exec_ns_min": 118600.0,
    "mflops": 15641.99173718348,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -4278,6 +4630,7 @@
    "route": "MixedRadixPlan(N=100000 \u2192 [4, 4, 2, 5, 5, 5, 5, 5])",
    "plan_ns": 7013100,
    "exec_ns_median": 14008450.0,
+   "exec_ns_min": 11285600.0,
    "mflops": 592.843622043724,
    "slowdown": 24.492438150187954,
    "slowdown_vs": "fftw"
@@ -4290,6 +4643,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 3382850.0,
+   "exec_ns_min": 3219800.0,
    "mflops": 2454.9773821536296,
    "slowdown": 5.914590436226943,
    "slowdown_vs": "fftw"
@@ -4302,6 +4656,7 @@
    "route": "RealFFTPlan(N=100000, inner=MixedRadixPlan(N=50000 \u2192 [4, 4, 5, 5, 5, 5, 5]))",
    "plan_ns": 4756000,
    "exec_ns_median": 8652750.0,
+   "exec_ns_min": 7026100.0,
    "mflops": 479.89484483074204,
    "slowdown": 29.326385358413827,
    "slowdown_vs": "fftw-rfft"
@@ -4314,6 +4669,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1147500.0,
+   "exec_ns_min": 1090300.0,
    "mflops": 3618.6580554328566,
    "slowdown": 3.889171326893747,
    "slowdown_vs": "fftw-rfft"
@@ -4326,6 +4682,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 2750900.0,
+   "exec_ns_min": 2299300.0,
    "mflops": 3018.946612824314,
    "slowdown": 4.809686161377742,
    "slowdown_vs": "fftw"
@@ -4338,6 +4695,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 1472000.0,
+   "exec_ns_min": 1326800.0,
    "mflops": 2820.930787098643,
    "slowdown": 4.988984917810541,
    "slowdown_vs": "fftw-rfft"
@@ -4350,6 +4708,7 @@
    "route": null,
    "plan_ns": 3653264600,
    "exec_ns_median": 571950.0,
+   "exec_ns_min": 561700.0,
    "mflops": 14520.185745639315,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -4362,6 +4721,7 @@
    "route": null,
    "plan_ns": 2782339600,
    "exec_ns_median": 295050.0,
+   "exec_ns_min": 287700.0,
    "mflops": 14073.581151022549,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -4374,6 +4734,7 @@
    "route": "BluesteinPlan(N=17, M=64)",
    "plan_ns": 114200,
    "exec_ns_median": 105350.0,
+   "exec_ns_min": 104500.0,
    "mflops": 3.2979054722950054,
    "slowdown": 287.4358869315854,
    "slowdown_vs": "fftw"
@@ -4386,6 +4747,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7289.583333333334,
+   "exec_ns_min": 7166.666666666667,
    "mflops": 47.66175590826345,
    "slowdown": 19.888826300696437,
    "slowdown_vs": "fftw"
@@ -4398,6 +4760,7 @@
    "route": "RealFFTPlan(N=17, inner=BluesteinPlan(N=17, M=64))",
    "plan_ns": 140100,
    "exec_ns_median": 121000.0,
+   "exec_ns_min": 107100.0,
    "mflops": 1.4356790971333837,
    "slowdown": 318.52583086541625,
    "slowdown_vs": "fftw-rfft"
@@ -4410,6 +4773,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7078.0,
+   "exec_ns_min": 7036.0,
    "mflops": 24.543256676058125,
    "slowdown": 18.632444883185258,
    "slowdown_vs": "fftw-rfft"
@@ -4422,6 +4786,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 6613.461538461539,
+   "exec_ns_min": 6553.846153846154,
    "mflops": 52.53441627893719,
    "slowdown": 18.044102354016324,
    "slowdown_vs": "fftw"
@@ -4434,6 +4799,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 7500.0,
+   "exec_ns_min": 7459.090909090909,
    "mflops": 23.162289433751923,
    "slowdown": 19.743336623889437,
    "slowdown_vs": "fftw-rfft"
@@ -4446,6 +4812,7 @@
    "route": null,
    "plan_ns": 48700,
    "exec_ns_median": 366.5165165165165,
+   "exec_ns_min": 360.36036036036035,
    "mflops": 947.936384445644,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -4458,6 +4825,7 @@
    "route": null,
    "plan_ns": 49000,
    "exec_ns_median": 379.875,
+   "exec_ns_min": 379.25,
    "mflops": 457.30087727052165,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -4470,6 +4838,7 @@
    "route": "BluesteinPlan(N=97, M=256)",
    "plan_ns": 167200,
    "exec_ns_median": 158850.0,
+   "exec_ns_min": 157000.0,
    "mflops": 20.150819820338416,
    "slowdown": 85.42348754448399,
    "slowdown_vs": "fftw"
@@ -4482,6 +4851,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 15718.181818181818,
+   "exec_ns_min": 15636.363636363636,
    "mflops": 203.64681904608634,
    "slowdown": 8.452640281821777,
    "slowdown_vs": "fftw"
@@ -4494,6 +4864,7 @@
    "route": "RealFFTPlan(N=97, inner=BluesteinPlan(N=97, M=256))",
    "plan_ns": 164500,
    "exec_ns_median": 160200.0,
+   "exec_ns_min": 159100.0,
    "mflops": 9.99050477047677,
    "slowdown": 58.4704875962361,
    "slowdown_vs": "fftw-rfft"
@@ -4506,6 +4877,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 12683.333333333332,
+   "exec_ns_min": 12626.666666666666,
    "mflops": 126.18755828360412,
    "slowdown": 4.629217754966257,
    "slowdown_vs": "fftw-rfft"
@@ -4518,6 +4890,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 15166.666666666668,
+   "exec_ns_min": 14675.0,
    "mflops": 211.05215792048946,
    "slowdown": 8.15605641228417,
    "slowdown_vs": "fftw"
@@ -4530,6 +4903,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 11856.666666666668,
+   "exec_ns_min": 11793.333333333334,
    "mflops": 134.98556628313565,
    "slowdown": 4.327497386180021,
    "slowdown_vs": "fftw-rfft"
@@ -4542,6 +4916,7 @@
    "route": null,
    "plan_ns": 183685600,
    "exec_ns_median": 1859.5588235294117,
+   "exec_ns_min": 1786.764705882353,
    "mflops": 1721.3533059338197,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -4554,6 +4929,7 @@
    "route": null,
    "plan_ns": 623100,
    "exec_ns_median": 2739.84375,
+   "exec_ns_min": 2735.9375,
    "mflops": 584.1496852622996,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -4566,6 +4942,7 @@
    "route": "BluesteinPlan(N=1009, M=2048)",
    "plan_ns": 475600,
    "exec_ns_median": 422150.0,
+   "exec_ns_min": 417400.0,
    "mflops": 119.25285861942811,
    "slowdown": 14.383304940374787,
    "slowdown_vs": "fftw"
@@ -4578,6 +4955,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 99600.0,
+   "exec_ns_min": 99200.0,
    "mflops": 505.447733596301,
    "slowdown": 3.393526405451448,
    "slowdown_vs": "fftw"
@@ -4590,6 +4968,7 @@
    "route": "RealFFTPlan(N=1009, inner=BluesteinPlan(N=1009, M=2048))",
    "plan_ns": 483300,
    "exec_ns_median": 616150.0,
+   "exec_ns_min": 420700.0,
    "mflops": 40.85254748534576,
    "slowdown": 23.163533834586467,
    "slowdown_vs": "fftw-rfft"
@@ -4602,6 +4981,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 100600.0,
+   "exec_ns_min": 100300.0,
    "mflops": 250.2117011242126,
    "slowdown": 3.781954887218045,
    "slowdown_vs": "fftw-rfft"
@@ -4614,6 +4994,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 61033.333333333336,
+   "exec_ns_min": 60700.0,
    "mflops": 824.837699609911,
    "slowdown": 2.0795002839295855,
    "slowdown_vs": "fftw"
@@ -4626,6 +5007,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 63300.0,
+   "exec_ns_min": 63066.666666666664,
    "mflops": 397.65082358761117,
    "slowdown": 2.3796992481203008,
    "slowdown_vs": "fftw-rfft"
@@ -4638,6 +5020,7 @@
    "route": null,
    "plan_ns": 133525300,
    "exec_ns_median": 29350.0,
+   "exec_ns_min": 29100.0,
    "mflops": 1715.250230534636,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -4650,6 +5033,7 @@
    "route": null,
    "plan_ns": 619165200.0,
    "exec_ns_median": 26600.0,
+   "exec_ns_min": 26457.14285714286,
    "mflops": 946.2893659058567,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -4662,6 +5046,7 @@
    "route": "BluesteinPlan(N=8191, M=16384)",
    "plan_ns": 2942200,
    "exec_ns_median": 2995650.0,
+   "exec_ns_min": 2467600.0,
    "mflops": 177.72696642300969,
    "slowdown": 13.672523961661343,
    "slowdown_vs": "fftw"
@@ -4674,6 +5059,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 905000.0,
+   "exec_ns_min": 885900.0,
    "mflops": 588.2958971989934,
    "slowdown": 4.130534002738475,
    "slowdown_vs": "fftw"
@@ -4686,6 +5072,7 @@
    "route": "RealFFTPlan(N=8191, inner=BluesteinPlan(N=8191, M=16384))",
    "plan_ns": 2997000,
    "exec_ns_median": 2686350.0,
+   "exec_ns_min": 2453100.0,
    "mflops": 99.09501497665774,
    "slowdown": 10.917902865271286,
    "slowdown_vs": "fftw-rfft"
@@ -4698,6 +5085,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 898050.0,
+   "exec_ns_min": 888700.0,
    "mflops": 296.4243566422187,
    "slowdown": 3.649867913025808,
    "slowdown_vs": "fftw-rfft"
@@ -4710,6 +5098,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 476250.0,
+   "exec_ns_min": 467200.0,
    "mflops": 1117.9166130500557,
    "slowdown": 2.1736649931538112,
    "slowdown_vs": "fftw"
@@ -4722,6 +5111,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 546000.0,
+   "exec_ns_min": 533100.0,
    "mflops": 487.5529184661988,
    "slowdown": 2.2190611664295874,
    "slowdown_vs": "fftw-rfft"
@@ -4734,6 +5124,7 @@
    "route": null,
    "plan_ns": 1003270100.0,
    "exec_ns_median": 219100.0,
+   "exec_ns_min": 203600.0,
    "mflops": 2429.976207051981,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -4746,6 +5137,7 @@
    "route": null,
    "plan_ns": 866329900,
    "exec_ns_median": 246050.0,
+   "exec_ns_min": 245600.0,
    "mflops": 1081.9097479477525,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -4758,6 +5150,7 @@
    "route": "BluesteinPlan(N=65537, M=262144)",
    "plan_ns": 110973100,
    "exec_ns_median": 100948300.0,
+   "exec_ns_min": 85642900.0,
    "mflops": 51.937152121732,
    "slowdown": 39.6023224338479,
    "slowdown_vs": "fftw"
@@ -4770,6 +5163,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 14275800.0,
+   "exec_ns_min": 12538500.0,
    "mflops": 367.2625851812325,
    "slowdown": 5.60043937937663,
    "slowdown_vs": "fftw"
@@ -4782,6 +5176,7 @@
    "route": "RealFFTPlan(N=65537, inner=BluesteinPlan(N=65537, M=262144))",
    "plan_ns": 108852000,
    "exec_ns_median": 99895950.0,
+   "exec_ns_min": 91448800.0,
    "mflops": 26.242141015377697,
    "slowdown": 35.11034373681991,
    "slowdown_vs": "fftw-rfft"
@@ -4794,6 +5189,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 13768850.0,
+   "exec_ns_min": 12861500.0,
    "mflops": 190.39234262593604,
    "slowdown": 4.839325882187544,
    "slowdown_vs": "fftw-rfft"
@@ -4806,6 +5202,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 13691650.0,
+   "exec_ns_min": 11181400.0,
    "mflops": 382.9317294504489,
    "slowdown": 5.37127557325278,
    "slowdown_vs": "fftw"
@@ -4818,6 +5215,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 12797400.0,
+   "exec_ns_min": 11394400.0,
    "mflops": 204.8450159223842,
    "slowdown": 4.497891185153944,
    "slowdown_vs": "fftw-rfft"
@@ -4830,6 +5228,7 @@
    "route": null,
    "plan_ns": 4019143400,
    "exec_ns_median": 2549050.0,
+   "exec_ns_min": 2009300.0,
    "mflops": 2056.8318446206385,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -4842,6 +5241,7 @@
    "route": null,
    "plan_ns": 540565250.0,
    "exec_ns_median": 2845200.0,
+   "exec_ns_min": 2629100.0,
    "mflops": 921.370591440011,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -4854,6 +5254,7 @@
    "route": "BluesteinPlan(N=131071, M=262144)",
    "plan_ns": 110416500,
    "exec_ns_median": 100423100.0,
+   "exec_ns_min": 87039600.0,
    "mflops": 110.94088697274147,
    "slowdown": 16.9072420092093,
    "slowdown_vs": "fftw"
@@ -4866,6 +5267,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 28922800.0,
+   "exec_ns_min": 26064600.0,
    "mflops": 385.1987977150315,
    "slowdown": 4.869445169328159,
    "slowdown_vs": "fftw"
@@ -4878,6 +5280,7 @@
    "route": "RealFFTPlan(N=131071, inner=BluesteinPlan(N=131071, M=262144))",
    "plan_ns": 100009900,
    "exec_ns_median": 98626600.0,
+   "exec_ns_min": 90482700.0,
    "mflops": 56.480846883864565,
    "slowdown": 6.184978819338837,
    "slowdown_vs": "fftw-rfft"
@@ -4890,6 +5293,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 28586150.0,
+   "exec_ns_min": 25858600.0,
    "mflops": 194.8675807436873,
    "slowdown": 1.7926678226405748,
    "slowdown_vs": "fftw-rfft"
@@ -4902,6 +5306,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 28690550.0,
+   "exec_ns_min": 25938400.0,
    "mflops": 388.3169819523262,
    "slowdown": 4.830343538760701,
    "slowdown_vs": "fftw"
@@ -4914,6 +5319,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 29514850.0,
+   "exec_ns_min": 27274400.0,
    "mflops": 188.73597166430312,
    "slowdown": 1.8509075858436048,
    "slowdown_vs": "fftw-rfft"
@@ -4926,6 +5332,7 @@
    "route": null,
    "plan_ns": 3301943700,
    "exec_ns_median": 5939650.0,
+   "exec_ns_min": 5410100.0,
    "mflops": 1875.7044247644749,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -4938,6 +5345,7 @@
    "route": null,
    "plan_ns": 1187886150.0,
    "exec_ns_median": 15946150.0,
+   "exec_ns_min": 14556600.0,
    "mflops": 349.33284167502234,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -4950,6 +5358,7 @@
    "route": "BluesteinPlan(N=2018, M=4096)",
    "plan_ns": 1182100,
    "exec_ns_median": 720150.0,
+   "exec_ns_min": 706900.0,
    "mflops": 153.8223821875764,
    "slowdown": 8.371403661726243,
    "slowdown_vs": "fftw"
@@ -4962,6 +5371,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 209900.0,
+   "exec_ns_min": 208600.0,
    "mflops": 527.7522083486572,
    "slowdown": 2.4399883754722462,
    "slowdown_vs": "fftw"
@@ -4974,6 +5384,7 @@
    "route": "RealFFTPlan(N=2018, inner=BluesteinPlan(N=1009, M=2048))",
    "plan_ns": 519400,
    "exec_ns_median": 467450.0,
+   "exec_ns_min": 462700.0,
    "mflops": 118.4888100677967,
    "slowdown": 11.727785908425675,
    "slowdown_vs": "fftw-rfft"
@@ -4986,6 +5397,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 211600.0,
+   "exec_ns_min": 210400.0,
    "mflops": 261.7561165699035,
    "slowdown": 5.30880200710851,
    "slowdown_vs": "fftw-rfft"
@@ -4998,6 +5410,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 116400.0,
+   "exec_ns_min": 116100.0,
    "mflops": 951.6768774259721,
    "slowdown": 1.3530950305143854,
    "slowdown_vs": "fftw"
@@ -5010,6 +5423,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 65516.66666666667,
+   "exec_ns_min": 65433.333333333336,
    "mflops": 845.3970124577701,
    "slowdown": 1.6437382395985787,
    "slowdown_vs": "fftw-rfft"
@@ -5022,6 +5436,7 @@
    "route": null,
    "plan_ns": 144212100,
    "exec_ns_median": 86025.0,
+   "exec_ns_min": 84450.0,
    "mflops": 1287.7092535005308,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -5034,6 +5449,7 @@
    "route": null,
    "plan_ns": 128888700,
    "exec_ns_median": 39858.33333333333,
+   "exec_ns_min": 30066.666666666668,
    "mflops": 1389.6113970192328,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"
@@ -5046,6 +5462,7 @@
    "route": "BluesteinPlan(N=131074, M=524288)",
    "plan_ns": 216616000,
    "exec_ns_median": 217436450.0,
+   "exec_ns_min": 195319700.0,
    "mflops": 51.239359486693594,
    "slowdown": 42.19527080786323,
    "slowdown_vs": "fftw"
@@ -5058,6 +5475,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 29212750.0,
+   "exec_ns_min": 25422000.0,
    "mflops": 381.38499206889037,
    "slowdown": 5.6689662533232426,
    "slowdown_vs": "fftw"
@@ -5070,6 +5488,7 @@
    "route": "RealFFTPlan(N=131074, inner=BluesteinPlan(N=65537, M=262144))",
    "plan_ns": 107347500,
    "exec_ns_median": 105355150.0,
+   "exec_ns_min": 92393700.0,
    "mflops": 52.874987255300184,
    "slowdown": 49.12463572144639,
    "slowdown_vs": "fftw-rfft"
@@ -5082,6 +5501,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 29752300.0,
+   "exec_ns_min": 25755200.0,
    "mflops": 187.23433864038205,
    "slowdown": 13.872799757536194,
    "slowdown_vs": "fftw-rfft"
@@ -5094,6 +5514,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 18589600.0,
+   "exec_ns_min": 16977300.0,
    "mflops": 599.3299709009596,
    "slowdown": 3.6074595874328073,
    "slowdown_vs": "fftw"
@@ -5106,6 +5527,7 @@
    "route": null,
    "plan_ns": null,
    "exec_ns_median": 13951400.0,
+   "exec_ns_min": 12181800.0,
    "mflops": 399.28983568174084,
    "slowdown": 6.50521064043084,
    "slowdown_vs": "fftw-rfft"
@@ -5118,6 +5540,7 @@
    "route": null,
    "plan_ns": 6751236200,
    "exec_ns_median": 5153100.0,
+   "exec_ns_min": 4374500.0,
    "mflops": 2162.0586495624916,
    "slowdown": 1.0,
    "slowdown_vs": "fftw"
@@ -5130,6 +5553,7 @@
    "route": null,
    "plan_ns": 4157671100,
    "exec_ns_median": 2144650.0,
+   "exec_ns_min": 2065500.0,
    "mflops": 2597.464487692742,
    "slowdown": 1.0,
    "slowdown_vs": "fftw-rfft"

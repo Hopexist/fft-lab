@@ -46,6 +46,22 @@ export function median(values: readonly number[]): number {
   return s.length % 2 ? hi : ((s[mid - 1] ?? NaN) + hi) / 2;
 }
 
+/**
+ * Within-run spread of a benchmark file: per row, median sample / fastest sample - 1, read at
+ * the median row and the 90th-percentile row (same indexing as docs/BENCHMARKS.md's figures).
+ * Null when no row records its fastest sample.
+ */
+export function withinRunSpread(
+  rows: ReadonlyArray<{ exec_ns_median: number; exec_ns_min?: number }>,
+): { median: number; p90: number } | null {
+  const s = rows
+    .filter((r) => r.exec_ns_min !== undefined && r.exec_ns_min > 0)
+    .map((r) => r.exec_ns_median / (r.exec_ns_min ?? NaN) - 1)
+    .sort((a, b) => a - b);
+  if (s.length === 0) return null;
+  return { median: s[s.length >> 1] ?? NaN, p90: s[Math.floor(0.9 * s.length)] ?? NaN };
+}
+
 /** Time `fn` with `now()` (ms): median ms per call over calibrated batches. */
 export function measure(
   fn: () => void,

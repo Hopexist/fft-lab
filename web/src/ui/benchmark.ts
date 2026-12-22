@@ -10,6 +10,7 @@
  */
 
 import type { BenchRequest, BenchResponse, ImplInfo } from '../bench/bench.worker';
+import { withinRunSpread } from '../bench/stats';
 import {
   formatMflops,
   formatMs,
@@ -66,6 +67,8 @@ const FAMILIES: Record<string, string> = {
   prime: 'Primes',
   '2x_prime': '2 × prime',
 };
+
+const pct = (x: number): string => `${(100 * x).toFixed(1)}%`;
 
 function h<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -358,6 +361,7 @@ interface NativeResult {
   family: string;
   n: number;
   exec_ns_median: number;
+  exec_ns_min?: number; // absent in files exported before Phase 7
   mflops: number;
   slowdown: number | null;
 }
@@ -424,6 +428,21 @@ function showNative(body: HTMLElement, data: NativeFile): void {
       `${data.methodology.min_sample_ns / 1e6} ms. All libraries here compute in float64 (complex128). ` +
       'Run it yourself with python -m benchmarks.bench.',
   });
+  const spread = withinRunSpread(data.results);
+  const noise = h(
+    'p',
+    { className: 'hint' },
+    (spread
+      ? `Within-run spread (median ÷ fastest sample) was ${pct(spread.median)} at the median row and ` +
+        `${pct(spread.p90)} at the 90th percentile. `
+      : '') +
+      'Between runs on this machine, a single size can still move by about 1.5×, so trust the ranges more than any one point. Method and caveats: ',
+    h('a', {
+      href: 'https://github.com/Hopexist/fft-lab/blob/main/docs/BENCHMARKS.md',
+      textContent: 'docs/BENCHMARKS.md',
+    }),
+    '.',
+  );
 
   const family = h('select', { id: 'native-family' });
   for (const [value, text] of Object.entries(FAMILIES)) family.append(new Option(text, value));
@@ -494,6 +513,7 @@ function showNative(body: HTMLElement, data: NativeFile): void {
   body.replaceChildren(
     dl,
     method,
+    noise,
     h('div', { className: 'bench-controls' }, kindSet, familyBox),
     legend.element,
     pair.element,
