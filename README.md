@@ -6,7 +6,7 @@
 
 **Live demo: https://hopexist.github.io/fft-lab/**
 
-The Fast Fourier Transform, written from scratch twice: a Python library (`fftlab`) and a TypeScript port that runs a spectrogram, a live benchmark and an interactive explainer in the browser. No FFT library is called in either core. numpy, scipy, FFTW, fft.js and KissFFT appear only in tests and benchmarks, as references.
+The Fast Fourier Transform, written from scratch twice: a Python library (`fftlab`) and a TypeScript port that runs a spectrogram, a live benchmark and an interactive explainer in the browser. No FFT library is called in either core (NumPy is used only for arrays). `numpy.fft`, `scipy.fft`, FFTW, fft.js and KissFFT appear only in tests and benchmarks, as references.
 
 All seven phases of [the spec](FFT_PROJECT_PROMPT.md) are done. The stretch goals (a WASM/SIMD build, a WebGPU FFT, …) are not started.
 
@@ -53,8 +53,8 @@ The latest run had other apps open, so its medians are upper bounds (BENCHMARKS.
 
 ## What I learned
 
-- **One measurement made a routing decision the data didn't support.** In Phase 2, a single timing showed radix-2 beating Stockham at 2¹⁶ (6.9 vs 9.3 ms), so I special-cased powers of 2 to radix-2. The Phase 3 benchmark took medians of 30 over every size and found no consistent winner. The ratios ran from 0.91 to 1.71, and the biggest one didn't reproduce. I removed the special case. The latest run agrees: the ratios still flip sign from one size to the next.
-- **Benchmark medians are fragile; the fastest samples aren't.** My re-run with a game client open moved the medians up by 11–33%, while the fastest samples stayed within 1–6% of the clean run. Now I record within-run spread with every run and say so when it's bad.
+- **One measurement made a routing decision the data didn't support.** In Phase 2, a single timing showed radix-2 beating Stockham at 2¹⁶ (6.9 vs 9.3 ms), so I special-cased powers of 2 to radix-2. The Phase 3 benchmark took medians of 30 over every size and found no consistent winner. The ratios ran from 0.91 to 1.71, and the biggest one didn't reproduce. I removed the special case. The latest run agrees: from one size to the next, the ratio lands on either side of 1.
+- **Benchmark medians are fragile; the fastest samples aren't.** A re-run with other apps open moved the medians up by 11–33%, while the fastest samples stayed within 1–6% of the clean run. BENCHMARKS.md now reports the within-run spread of the run it quotes, and says so when it's bad.
 - **The accuracy gap to numpy was the twiddles.** `np.exp(-2j·π·m/N)` rounds the angle before taking cos and sin, so about half my twiddles aren't correctly rounded. Swapping exact twiddles into a copy of a plan brought my error below numpy's.
 - **Summation order matters as much as the algorithm.** A naive DFT summed left to right shows the textbook √N error growth. The same DFT as one BLAS matrix product barely grows at all, because BLAS sums in blocks.
 - **NumPy has a floor.** Each array operation costs about 0.8 µs however small it is, so below N = 128 the pure-Python loops beat my vectorized stages.
@@ -103,7 +103,7 @@ Web (Node, current LTS; CI uses `lts/*`):
 ```bash
 cd web
 npm ci
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5173/fft-lab/
 npm test && npm run lint && npm run build
 ```
 
