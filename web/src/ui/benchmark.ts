@@ -242,6 +242,11 @@ function livePanel(): HTMLElement {
           // A line from a prime to the next power of 2 would suggest a trend; plot other sizes as lone markers.
           joined: (n: number) => (n & (n - 1)) === 0,
         }));
+    // Empty live charts only push the recorded native results below the fold; show them once a run starts.
+    const empty = results.length === 0;
+    legend.element.hidden = empty;
+    pair.element.hidden = empty;
+    tableBox.hidden = empty;
     pair.time.setSeries(series((r) => r.msPerCall));
     pair.mflops.setSeries(series((r) => r.mflops));
     const rows = [...results]
@@ -421,7 +426,7 @@ function showNative(body: HTMLElement, data: NativeFile): void {
       'FFTW',
       `pyfftw ${String(m.pyfftw)}, ${String(m.fftw_threads)} thread, ${String(m.fftw_planner)}`,
     ],
-    ['Measured', data.created_utc.slice(0, 10)],
+    ['Measured', `${data.created_utc.slice(0, 10)} UTC`],
   ];
   const dl = h('dl', { className: 'facts' });
   for (const [k, v] of facts) dl.append(h('dt', { textContent: k }), h('dd', { textContent: v }));
