@@ -153,6 +153,7 @@ label.inline {
   display: inline-flex;
   gap: 6px;
   align-items: center;
+  min-height: 24px; /* keeps stacked checkboxes 24px apart (WCAG 2.5.8 target spacing) */
   margin: 0 16px 0 0;
   color: var(--text);
 }
