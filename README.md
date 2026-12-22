@@ -37,11 +37,11 @@ Derivations, the Stockham indexing and a measured error-growth plot are in [docs
 All measured on one laptop (AMD Ryzen AI 9 HX 370). Full tables and method: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 **Native (Python, complex FFT, 49 sizes).** fftlab is a vectorized-NumPy FFT:
-- **2.3–15× slower than `numpy.fft`**, median 6.3×
-- **9–282× slower than FFTW**, median 24×
-- Peak throughput: 1,201 MFLOPS, against 4,286 for numpy and 18,049 for FFTW. The same radix-2 algorithm as pure-Python loops peaks at 48.
+- **2.8–14× slower than `numpy.fft`**, median 5.7×
+- **7–304× slower than FFTW**, median 26×
+- Peak throughput: 1,320 MFLOPS, against 4,702 for numpy and 21,386 for FFTW. The same radix-2 algorithm as pure-Python loops peaks at 49.
 
-The latest run had other apps open, so its medians are upper bounds (BENCHMARKS.md gives the spread).
+Single sizes vary by up to about 1.5× between runs, so the ranges and medians are the numbers to trust (BENCHMARKS.md has the details).
 
 **Browser (Edge 159, complex FFT).** On powers of 2:
 - fft.js (plain JavaScript, float64) is **1.3–1.6× faster** than my TypeScript code.
@@ -54,7 +54,7 @@ The latest run had other apps open, so its medians are upper bounds (BENCHMARKS.
 ## What I learned
 
 - **One measurement made a routing decision the data didn't support.** In Phase 2, a single timing showed radix-2 beating Stockham at 2¹⁶ (6.9 vs 9.3 ms), so I special-cased powers of 2 to radix-2. The Phase 3 benchmark took medians of 30 over every size and found no consistent winner. The ratios ran from 0.91 to 1.71, and the biggest one didn't reproduce. I removed the special case. The latest run agrees: from one size to the next, the ratio lands on either side of 1.
-- **Benchmark medians are fragile; the fastest samples aren't.** A re-run with other apps open moved the medians up by 11–33%, while the fastest samples stayed within 1–6% of the clean run. BENCHMARKS.md now reports the within-run spread of the run it quotes, and says so when it's bad.
+- **Benchmark noise hides in two places.** With other apps busy, the medians rose 11–33% while the fastest samples stayed within 1–6%; within-run spread catches that. A clean re-run then showed the other kind: at some sizes even the fastest samples moved 0.53–1.63× against the Phase 3 run, and within-run spread can't see that. BENCHMARKS.md now reports both.
 - **The accuracy gap to numpy was the twiddles.** `np.exp(-2j·π·m/N)` rounds the angle before taking cos and sin, so about half my twiddles aren't correctly rounded. Swapping exact twiddles into a copy of a plan brought my error below numpy's.
 - **Summation order matters as much as the algorithm.** A naive DFT summed left to right shows the textbook √N error growth. The same DFT as one BLAS matrix product barely grows at all, because BLAS sums in blocks.
 - **NumPy has a floor.** Each array operation costs about 0.8 µs however small it is, so below N = 128 the pure-Python loops beat my vectorized stages.
