@@ -20,6 +20,7 @@ import {
   checkLengths,
   conjugateKernel,
   conjugateScaleKernel,
+  twiddle,
   type FFTPlan,
   type Kind,
 } from './util';
@@ -47,10 +48,8 @@ export class BluesteinPlan implements FFTPlan {
     this.chirpRe = new Float64Array(n);
     this.chirpIm = new Float64Array(n);
     for (let k = 0; k < n; k++) {
-      // c[k] has period 2N in k^2, so reduce first: k^2 itself loses phase precision.
-      const theta = (Math.PI * ((k * k) % (2 * n))) / n;
-      this.chirpRe[k] = Math.cos(theta);
-      this.chirpIm[k] = -Math.sin(theta);
+      // c[k] = exp(-iπk²/N) = W_2N^(k² mod 2N): reduce in integers first, k² itself loses phase.
+      twiddle((k * k) % (2 * n), 2 * n, this.chirpRe, this.chirpIm, k);
     }
     this.kernelRe = new Float64Array(this.m);
     this.kernelIm = new Float64Array(this.m);

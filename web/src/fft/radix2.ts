@@ -19,6 +19,7 @@ import {
   checkLengths,
   conjugateKernel,
   conjugateScaleKernel,
+  twiddle,
   type FFTPlan,
   type Kind,
 } from './util';
@@ -39,9 +40,7 @@ export class Radix2Plan implements FFTPlan {
     this.twRe = new Float64Array(n / 2);
     this.twIm = new Float64Array(n / 2);
     for (let k = 0; k < n / 2; k++) {
-      const theta = (2 * Math.PI * k) / n;
-      this.twRe[k] = Math.cos(theta);
-      this.twIm[k] = -Math.sin(theta);
+      twiddle(k, n, this.twRe, this.twIm, k);
     }
     const bits = Math.log2(n);
     this.bitrev = new Uint32Array(n);

@@ -23,6 +23,7 @@ import {
   checkLengths,
   conjugateKernel,
   conjugateScaleKernel,
+  twiddle,
   type FFTPlan,
   type Kind,
 } from './util';
@@ -41,10 +42,13 @@ interface Stage {
 }
 
 const SQRT3_2 = Math.sqrt(3) / 2;
-const C1 = Math.cos((2 * Math.PI) / 5);
-const C2 = Math.cos((4 * Math.PI) / 5);
-const S1 = Math.sin((2 * Math.PI) / 5);
-const S2 = Math.sin((4 * Math.PI) / 5);
+const W5 = { re: new Float64Array(3), im: new Float64Array(3) }; // W_5^1, W_5^2
+twiddle(1, 5, W5.re, W5.im, 1);
+twiddle(2, 5, W5.re, W5.im, 2);
+const C1 = W5.re[1]!; // cos(2π/5)
+const C2 = W5.re[2]!; // cos(4π/5)
+const S1 = -W5.im[1]!; // sin(2π/5)
+const S2 = -W5.im[2]!; // sin(4π/5)
 
 export class StockhamPlan implements FFTPlan {
   readonly kind: Kind = 'complex';
@@ -75,10 +79,7 @@ export class StockhamPlan implements FFTPlan {
       const twIm = new Float64Array(L * p);
       for (let k = 0; k < L; k++) {
         for (let s = 0; s < p; s++) {
-          // (s*k) mod size keeps the angle small, so large products don't lose phase.
-          const theta = (2 * Math.PI * ((s * k) % size)) / size;
-          twRe[k * p + s] = Math.cos(theta);
-          twIm[k * p + s] = -Math.sin(theta);
+          twiddle(s * k, size, twRe, twIm, k * p + s);
         }
       }
       let dftRe: Float64Array | null = null;
@@ -89,9 +90,7 @@ export class StockhamPlan implements FFTPlan {
         dftIm = new Float64Array(p * p);
         for (let t = 0; t < p; t++) {
           for (let s = 0; s < p; s++) {
-            const theta = (2 * Math.PI * ((t * s) % p)) / p;
-            dftRe[t * p + s] = Math.cos(theta);
-            dftIm[t * p + s] = -Math.sin(theta);
+            twiddle(t * s, p, dftRe, dftIm, t * p + s);
           }
         }
       }

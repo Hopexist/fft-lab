@@ -43,3 +43,31 @@ export function conjugateScaleKernel(re: Float64Array, im: Float64Array, scale: 
     im[i] = -im[i]! * scale;
   }
 }
+
+// Per octant o of the angle: does cos come from sin(phi)? And the signs of cos and sin.
+const SWAP = [false, true, true, false, false, true, true, false];
+const COS_SIGN = [1, 1, -1, -1, -1, -1, 1, 1];
+const SIN_SIGN = [1, 1, 1, 1, -1, -1, -1, -1];
+
+/**
+ * re[i] = cos(2πk/n), im[i] = -sin(2πk/n): the twiddle W_n^k for an integer k.
+ *
+ * Math.cos(2πk/n) would round the angle first, and that error grows with the angle (up to
+ * 6-10 eps in the twiddle). Instead, 8k = o*n + r is split exactly in integers: the angle
+ * is (π/4)(o + r/n), so the part inside octant o, phi = (π/4)·r/n (or (π/4)(n-r)/n in odd
+ * octants), lies in [0, π/4] and is the only thing rounded. cos/sin of every other angle
+ * follow from c = cos(phi), s = sin(phi) by symmetry. Same method as python/fftlab/twiddles.py.
+ */
+export function twiddle(k: number, n: number, re: Float64Array, im: Float64Array, i: number): void {
+  const a = ((k % n) + n) % n;
+  const o = Math.floor((8 * a) / n); // exact for n < 2^40: 8a/n is never within an ulp of an integer from below
+  const r = 8 * a - o * n;
+  const num = o % 2 === 0 ? r : n - r;
+  const phi = (Math.PI * num) / (4 * n);
+  // At phi = π/4 exactly, cos and sin of the rounded π/4 differ by an ulp; both are √½.
+  const c = num === n ? Math.SQRT1_2 : Math.cos(phi);
+  const s = num === n ? Math.SQRT1_2 : Math.sin(phi);
+  const swap = SWAP[o]!;
+  re[i] = COS_SIGN[o]! * (swap ? s : c);
+  im[i] = -SIN_SIGN[o]! * (swap ? c : s);
+}

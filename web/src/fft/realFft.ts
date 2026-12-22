@@ -20,7 +20,7 @@
  * bins like numpy.fft.irfft, writes the signal into `re` and zeros `im`.
  */
 
-import { checkLengths, type FFTPlan, type Kind } from './util';
+import { checkLengths, twiddle, type FFTPlan, type Kind } from './util';
 
 export class RealPlan implements FFTPlan {
   readonly kind: Kind = 'real';
@@ -49,9 +49,7 @@ export class RealPlan implements FFTPlan {
     this.twRe = new Float64Array(even ? this.h + 1 : 0);
     this.twIm = new Float64Array(even ? this.h + 1 : 0);
     for (let k = 0; even && k <= this.h; k++) {
-      const theta = (2 * Math.PI * k) / n;
-      this.twRe[k] = Math.cos(theta);
-      this.twIm[k] = -Math.sin(theta);
+      twiddle(k, n, this.twRe, this.twIm, k);
     }
   }
 
