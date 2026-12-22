@@ -1,11 +1,17 @@
 :root {
   color-scheme: dark;
-  --bg: #0e1014;
-  --panel: #161a21;
-  --border: #2a303b;
-  --text: #e7eaee;
-  --muted: #a3acb8;
-  --accent: #8ab4ff;
+  --bg: #0d1a13;
+  --panel: #12221a;
+  --raised: #172b21;
+  --border: #24392d;
+  --border-strong: #335040;
+  --grid: #1c3026;
+  --axis: #4a6656;
+  --text: #e6efe9;
+  --muted: #9db3a5;
+  --accent: #5ad38f;
+  --on-accent: #0b1510;
+  --scrim: rgba(13, 26, 19, 0.85);
   font-family:
     system-ui,
     -apple-system,
@@ -181,7 +187,7 @@ button {
   min-height: 36px;
   padding: 4px 10px;
   color: var(--text);
-  background: #1f242d;
+  background: var(--raised);
   border: 1px solid var(--border);
   border-radius: 6px;
 }
@@ -289,7 +295,7 @@ body.dragging .drop-hint {
   place-items: center;
   position: fixed;
   inset: 0;
-  background: rgba(14, 16, 20, 0.8);
+  background: var(--scrim);
   border: 3px dashed var(--accent);
   font-size: 1.4rem;
   pointer-events: none;
@@ -383,7 +389,7 @@ body.dragging .drop-hint {
 }
 
 .chart-grid line {
-  stroke: #262b34;
+  stroke: var(--grid);
 }
 
 .chart-grid text,
@@ -394,7 +400,7 @@ body.dragging .drop-hint {
 }
 
 .chart-axis {
-  stroke: #474b54;
+  stroke: var(--axis);
 }
 
 .chart-end {
@@ -419,7 +425,7 @@ body.dragging .drop-hint {
 .chart-tip {
   position: absolute;
   pointer-events: none;
-  background: #1f242d;
+  background: var(--raised);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 8px;
@@ -518,7 +524,7 @@ table.data th {
 }
 
 .bf-stage line {
-  stroke: #2f3540;
+  stroke: var(--border-strong);
   stroke-width: 1.5;
 }
 
@@ -590,7 +596,7 @@ table.data th {
   min-height: 36px;
   padding: 4px 8px;
   color: var(--text);
-  background: #1f242d;
+  background: var(--raised);
   border: 1px solid var(--border);
   border-radius: 6px;
 }

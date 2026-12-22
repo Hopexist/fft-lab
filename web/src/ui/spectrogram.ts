@@ -56,9 +56,10 @@ interface Rect {
   h: number;
 }
 
-const BACKGROUND = '#0e1014';
-const TEXT = '#c9d1db';
-const FRAME = 'rgba(255, 255, 255, 0.35)';
+// Canvas paint can't read CSS; these mirror --panel, the axis text and --text in style.css.
+const BACKGROUND = '#12221a';
+const TEXT = '#c4d4c9';
+const FRAME = 'rgba(230, 239, 233, 0.3)';
 const FONT = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
 
 function context2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
@@ -332,12 +333,12 @@ export class SpectrogramView {
     if (!live) return;
     if (this.playhead !== null) {
       const px = Math.round(x + (Math.min(this.playhead, g.duration) / g.duration) * w) + 0.5;
-      ctx.strokeStyle = '#ffffff';
+      ctx.strokeStyle = '#e6efe9';
       ctx.lineWidth = 1.5;
       this.line(ctx, px, y, px, y + h);
     }
     if (this.cursor && this.inside(this.cursor.x, this.cursor.y)) {
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+      ctx.strokeStyle = 'rgba(230, 239, 233, 0.6)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
       this.line(ctx, this.cursor.x, y, this.cursor.x, y + h);
