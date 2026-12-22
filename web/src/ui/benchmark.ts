@@ -198,7 +198,11 @@ function livePanel(): HTMLElement {
     ],
     () => {},
   );
-  const runButton = h('button', { type: 'button', textContent: 'Run benchmark' });
+  const runButton = h('button', {
+    type: 'button',
+    className: 'primary',
+    textContent: 'Run benchmark',
+  });
   const stopButton = h('button', { type: 'button', textContent: 'Stop', disabled: true });
   const status = h('p', {
     className: 'status-line',

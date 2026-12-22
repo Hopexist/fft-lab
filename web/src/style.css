@@ -44,6 +44,10 @@
   color: var(--text);
 }
 
+html {
+  scrollbar-gutter: stable; /* tabs don't shift between short and long pages */
+}
+
 body {
   margin: 0;
 }
@@ -328,6 +332,14 @@ button:disabled {
   flex: none;
 }
 
+.icon-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 [data-playing='false'] .i-pause,
 [data-playing='true'] .i-play {
   display: none;
@@ -466,8 +478,10 @@ body.dragging .drop-hint {
 }
 
 .tab-page h2 {
-  margin: 0 0 4px;
-  font-size: 1.15rem;
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 .bench-controls {
@@ -475,6 +489,7 @@ body.dragging .drop-hint {
   flex-wrap: wrap;
   gap: 4px 32px;
   align-items: flex-end;
+  margin-top: 12px;
 }
 
 .bench-controls .row {
@@ -728,7 +743,7 @@ table.data th {
 
 .tone {
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 4px 12px 12px;
 }
 
@@ -748,13 +763,14 @@ table.data th {
 
 .tone input[type='number'] {
   font: inherit;
+  font-variant-numeric: tabular-nums;
   width: 100%;
   min-height: 36px;
-  padding: 4px 8px;
+  padding: 4px 10px;
   color: var(--text);
   background: var(--raised);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
 }
 
 .tone > label.inline {

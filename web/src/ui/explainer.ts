@@ -41,6 +41,19 @@ function html<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/** A 14px stroked chevron icon for the step buttons; decorative, so hidden from AT. */
+function chevron(d: string): SVGSVGElement {
+  const icon = document.createElementNS(SVG, 'svg');
+  for (const [k, v] of Object.entries({
+    viewBox: '0 0 16 16',
+    class: 'icon icon-stroke',
+    'aria-hidden': 'true',
+  }))
+    icon.setAttribute(k, v);
+  svgEl('path', { d }, icon);
+  return icon;
+}
+
 /** W with subscript `size` and superscript `k`, as HTML. */
 function twiddle(k: number, size: number): HTMLElement {
   return html(
@@ -77,8 +90,8 @@ function butterflyPanel(): HTMLElement {
 
   const size = html('select', { id: 'bf-size' });
   size.append(new Option('8 points', '8'), new Option('16 points', '16'));
-  const prev = html('button', { type: 'button', textContent: '◀ Previous' });
-  const next = html('button', { type: 'button', textContent: 'Next ▶' });
+  const prev = html('button', { type: 'button' }, chevron('M10 3.5 5.5 8l4.5 4.5'), 'Previous');
+  const next = html('button', { type: 'button' }, 'Next', chevron('M6 3.5 10.5 8 6 12.5'));
   const stepLabel = html('p', { className: 'status-line' });
   stepLabel.setAttribute('aria-live', 'polite');
   const controls = html(
