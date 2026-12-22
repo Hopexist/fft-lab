@@ -8,6 +8,8 @@
 
 The Fast Fourier Transform, written from scratch twice: a Python library (`fftlab`) and a TypeScript port that runs a spectrogram, a live benchmark and an interactive explainer in the browser. No FFT library is called in either core. numpy, scipy, FFTW, fft.js and KissFFT appear only in tests and benchmarks, as references.
 
+All seven phases of [the spec](FFT_PROJECT_PROMPT.md) are done. The stretch goals (a WASM/SIMD build, a WebGPU FFT, …) are not started.
+
 [![The spectrogram tab showing a log chirp, with the planner line above the plot](docs/img/screenshot.png)](https://hopexist.github.io/fft-lab/)
 
 ## Features
