@@ -50,3 +50,18 @@ plan.forward(re, im); // in place on Float64Arrays, unscaled
 plan.inverse(re, im); // in place, scaled by 1/N
 const spectrum = rfft(samples); // copies its input; bins 0..N/2
 ```
+
+## Lighthouse
+
+Measured on the live site (https://hopexist.github.io/fft-lab/) on 2026-12-21, after commit 316dc59. Accessibility, Best Practices and SEO came from Lighthouse in Edge 159 through Chrome DevTools. Performance came from the Lighthouse 13.9.1 CLI with headless Edge: one run each, default throttling, with the `desktop` preset for the desktop column.
+
+| Tab         | Device  | Performance | Accessibility | Best Practices | SEO | LCP   | TBT    | CLS   |
+| ----------- | ------- | ----------- | ------------- | -------------- | --- | ----- | ------ | ----- |
+| Spectrogram | desktop | 100         | 100           | 100            | 100 | 0.3 s | 0 ms   | 0.028 |
+| Spectrogram | mobile  | 98          | 100           | 100            | 100 | 1.0 s | 180 ms | 0.021 |
+| Benchmark   | desktop | 100         | 100           | 100            | 100 | 0.3 s | 0 ms   | 0     |
+| Benchmark   | mobile  | 97          | 100           | 100            | 100 | 2.6 s | 20 ms  | 0     |
+| Explainer   | desktop | 100         | 100           | 100            | 100 | 0.5 s | 0 ms   | 0     |
+| Explainer   | mobile  | 97          | 100           | 100            | 100 | 2.4 s | 120 ms | 0     |
+
+The first pass scored Benchmark/mobile 96 for Accessibility. The size checkboxes were 13 px targets about 21 px apart, short of WCAG 2.5.8's 24 px spacing. That is fixed in 316dc59.
